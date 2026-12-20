@@ -409,7 +409,7 @@ export const portfolioConfig = {
       issuer: "TCS iON / IndiaAI Mission",
       date: "Oct 2026",
       category: "AI & Machine Learning",
-      image: '',
+      image: '/assets/certificates/yuva-ai-for-all-tcs.webp',
       verifyUrl: '',
       description: "Completed the YUVA AI For All course offered by the IndiaAI Mission through TCS iON.",
       covers: []
@@ -453,7 +453,7 @@ export const portfolioConfig = {
       issuer: "Unstop",
       date: "Jun 2026",
       category: "Professional Development",
-      image: '',
+      image: '/assets/certificates/quizoff-2026.webp',
       verifyUrl: '',
       description: "Participation certificate. Credential ID: 2d4186ac-6c1c-4869-a46c-01d7bcccc115.",
       covers: []
@@ -530,7 +530,7 @@ export const portfolioConfig = {
       issuer: "Google",
       date: "May 2026",
       category: "Cloud & DevOps",
-      image: '',
+      image: '/assets/certificates/google-deploy-kubernetes.webp',
       verifyUrl: '',
       description: "Credential ID: 24543925.",
       covers: []
@@ -541,7 +541,7 @@ export const portfolioConfig = {
       issuer: "Google",
       date: "May 2026",
       category: "AI & Machine Learning",
-      image: '',
+      image: '/assets/certificates/google-introduction-generative-ai.webp',
       verifyUrl: '',
       description: "Credential ID: 24508712.",
       covers: []
@@ -666,6 +666,39 @@ export const portfolioConfig = {
       verifyUrl: '',
       description: "Credential ID: K7UFTP90V5TT.",
       covers: []
+    },
+    {
+      id: 'certificate-25',
+      title: "AI Prompt War – Certificate of Participation",
+      issuer: "Zeal College of Engineering & Research, Pune",
+      date: "Oct 31, 2026",
+      category: "Prompt Engineering",
+      image: "/assets/certificates/ai-prompt-war.webp",
+      verifyUrl: '',
+      description: "Participation certificate for AI Prompt War, organized by Zeal College of Engineering & Research, Pune, on October 31, 2026.",
+      covers: ["Prompt Engineering", "Artificial Intelligence", "Event Participation"]
+    },
+    {
+      id: 'certificate-26',
+      title: "ML UNLOCKED – Certificate of Completion",
+      issuer: "Indian Data Club (IDC) – ZCOER Chapter",
+      date: "Oct 14, 2026",
+      category: "AI & Machine Learning",
+      image: "/assets/certificates/ml-unlocked.webp",
+      verifyUrl: '',
+      description: "Certificate of completion for ML UNLOCKED, organized by the Indian Data Club (IDC) – ZCOER Chapter.",
+      covers: ["Machine Learning", "Artificial Intelligence", "Technical Workshop"]
+    },
+    {
+      id: 'certificate-27',
+      title: "Fund My Crazy: Grand Ideation Night – Certificate of Participation",
+      issuer: "Google Gemini / CampusCrew",
+      date: "Sep 5, 2026",
+      category: "Innovation & AI",
+      image: "/assets/certificates/fund-my-crazy.webp",
+      verifyUrl: '',
+      description: "Participation certificate recognizing Pushkar's participation in Fund My Crazy: Grand Ideation Night, hosted by CampusCrew in recognition of a selected student idea.",
+      covers: ["Innovation", "Ideation", "Google Gemini"]
     }
   ] as Certificate[],
 
