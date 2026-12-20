@@ -1,8 +1,64 @@
-const ALLOWED_ORIGIN = 'https://pushkar-patil-ai-ml-engineer-builde.vercel.app';
+const DEFAULT_ALLOWED_ORIGINS = [
+  'https://pushkar-patil-ai-ml-engineer-builde.vercel.app',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+];
+
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
-export default async function handler(req: any, res: any) {
-  res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
+interface ChatRequest {
+  method?: string;
+  headers: Record<string, string | string[] | undefined>;
+  socket?: { remoteAddress?: string };
+  ip?: string;
+  body?: { question?: unknown };
+}
+
+interface ChatResponse {
+  setHeader(name: string, value: string): void;
+  status(code: number): ChatResponse;
+  json(payload: unknown): void;
+  end(): void;
+}
+
+function getAllowedOrigins(hostHeader?: string): Set<string> {
+  const allowed = new Set(DEFAULT_ALLOWED_ORIGINS);
+
+  const envOrigins = [
+    process.env.ALLOWED_ORIGIN,
+    process.env.RENDER_EXTERNAL_URL,
+  ];
+
+  for (const raw of envOrigins) {
+    if (!raw) continue;
+    for (const part of raw.split(',')) {
+      const trimmed = part.trim().replace(/\/+$/, '');
+      if (trimmed) allowed.add(trimmed);
+    }
+  }
+
+  if (hostHeader) {
+    allowed.add(`https://${hostHeader}`);
+    allowed.add(`http://${hostHeader}`);
+  }
+
+  return allowed;
+}
+
+export default async function handler(req: ChatRequest, res: ChatResponse) {
+  const originHeader =
+    typeof req.headers.origin === 'string'
+      ? req.headers.origin.replace(/\/+$/, '')
+      : '';
+  const hostHeader =
+    typeof req.headers.host === 'string' ? req.headers.host : undefined;
+  const allowedOrigins = getAllowedOrigins(hostHeader);
+
+  if (originHeader && allowedOrigins.has(originHeader)) {
+    res.setHeader('Access-Control-Allow-Origin', originHeader);
+    res.setHeader('Vary', 'Origin');
+  }
+
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
@@ -20,11 +76,21 @@ export default async function handler(req: any, res: any) {
   }
 
   // Rate limiting: 20 requests per IP per hour
+  const forwarded = req.headers['x-forwarded-for'];
+  const forwardedIp = Array.isArray(forwarded) ? forwarded[0] : forwarded;
   const ip =
-    (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
+    req.ip ||
+    forwardedIp?.split(',')[0]?.trim() ||
     req.socket?.remoteAddress ||
     'unknown';
   const now = Date.now();
+
+  if (rateLimitMap.size > 1000) {
+    for (const [key, value] of rateLimitMap.entries()) {
+      if (now >= value.resetAt) rateLimitMap.delete(key);
+    }
+  }
+
   const entry = rateLimitMap.get(ip);
   if (entry && now < entry.resetAt) {
     if (entry.count >= 20) {
@@ -35,7 +101,8 @@ export default async function handler(req: any, res: any) {
     rateLimitMap.set(ip, { count: 1, resetAt: now + 60 * 60 * 1000 });
   }
 
-  const question = typeof req.body?.question === 'string' ? req.body.question.trim() : '';
+  const question =
+    typeof req.body?.question === 'string' ? req.body.question.trim() : '';
   if (!question || question.length > 500) {
     return res.status(400).json({ error: 'Question must be 1-500 characters' });
   }
