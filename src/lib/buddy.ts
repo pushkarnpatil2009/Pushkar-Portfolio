@@ -3,17 +3,28 @@ import { portfolioConfig } from '../data/portfolioData';
 export function getBuddyReply(rawQuery: string): string {
   const q = rawQuery.toLowerCase().trim();
   if (!q) {
-    return "Ask me anything about Pushkar's projects, skills, education, or learning journey!";
+    return "Ask me anything about Pushkar's projects, education, skills, certificates, or how to get in touch!";
   }
 
   // Greeting
   if (/^(hi|hello|hey|hola|namaste|yo)\b/.test(q)) {
-    return "Hi! I'm Pushkar's AI Buddy. Ask me about Pushkar Career OS, skills, education at Zeal College of Engineering & Research, Pune, or how to find his work.";
+    return [
+      "Hi! I'm Pushkar's AI Buddy.",
+      'You can ask me about:',
+      '• Featured project: Pushkar Career OS (https://pushkarpatil09.ai.studio)',
+      '• Education: B.Tech AI & DS at Zeal College, Pune (Class XII 75%, Class X 91%)',
+      '• Skills, 27 certificates, internship status, or contact info',
+    ].join('\n');
   }
 
   // Thanks
   if (/\b(thanks|thank you|thx|ty)\b/.test(q)) {
-    return "You're welcome! Let me know if you'd like to know more about Pushkar's projects or background.";
+    return "You're welcome! Let me know if you'd like links to Pushkar Career OS, his certificates, or contact details.";
+  }
+
+  // Upcoming / Coming soon project
+  if (/\b(coming soon|upcoming|next project|building|working on)\b/.test(q)) {
+    return `Beside Pushkar Career OS, Pushkar has a dedicated project slot (${portfolioConfig.upcomingProject.title}): "${portfolioConfig.upcomingProject.message}" You can follow updates on his GitHub: ${portfolioConfig.urls.github}`;
   }
 
   // Specific projects
@@ -23,112 +34,126 @@ export function getBuddyReply(rawQuery: string): string {
     if (
       q.includes(titleLower) ||
       q.includes(idLower) ||
-      (project.id === 'pushkar-career-os' && (q.includes('career os') || q.includes('careeros'))) ||
-      (project.id === 'personal-portfolio' && q.includes('portfolio website'))
+      (project.id === 'pushkar-career-os' && (q.includes('career os') || q.includes('careeros')))
     ) {
-      const links: string[] = [];
-      if (project.githubUrl) links.push(`GitHub: ${project.githubUrl}`);
-      if (project.liveUrl) links.push(`Live Demo: ${project.liveUrl}`);
-      return `${project.title} (${project.tags.join(', ')}). ${project.summary}${
-        links.length ? ` ${links.join(' | ')}` : ''
-      }`;
+      return [
+        `${project.title} — ${project.tagline}`,
+        `${project.summary}`,
+        `Technologies: ${project.tags.join(', ')}`,
+        project.githubUrl ? `GitHub: ${project.githubUrl}` : '',
+        project.liveUrl ? `Live Demo: ${project.liveUrl}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
     }
   }
 
   // All projects
   if (/\b(project|projects|work|built|portfolio)\b/.test(q)) {
-    const names = portfolioConfig.projects.map((p) => p.title).join(' and ');
-    const count = portfolioConfig.projects.length;
-    return `Pushkar currently showcases ${count} ${count === 1 ? 'project' : 'projects'}: ${names}. Ask me about either of them for details!`;
+    const featured = portfolioConfig.projects[0];
+    return [
+      `Featured Project: ${featured.title} (${featured.type})`,
+      featured.summary,
+      `Live Demo: ${featured.liveUrl} | GitHub: ${featured.githubUrl}`,
+      `Next Project: ${portfolioConfig.upcomingProject.title} — ${portfolioConfig.upcomingProject.message}`,
+    ].join('\n');
   }
 
   // Education / College / Zeal / B.Tech / 10th / 12th / Scores
-  if (/\b(education|college|university|zeal|pune|cgpa|gpa|degree|school|b\.?tech|studying|study|10th|ssc|class x|12th|hsc|class xii|score|scores|marks|percentage|board)\b/.test(q)) {
-    const { degree, institution, period, cgpa, schooling } = portfolioConfig.education;
-    const schoolingText = schooling
-      .map((s) => `${s.level} (${s.board}, ${s.year}): ${s.score}`)
-      .join('; ');
-    return `Pushkar is pursuing his ${degree} at ${institution} (${period}). CGPA: ${cgpa}.${
-      schoolingText ? ` Schooling scores — ${schoolingText}.` : ''
-    }`;
+  if (/\b(education|college|university|zeal|pune|cgpa|gpa|degree|school|b\.?tech|studying|study|10th|ssc|class x|12th|hsc|class xii|score|scores|marks|percentage|board|academic)\b/.test(q)) {
+    const { degree, institution, period, schooling } = portfolioConfig.education;
+    return [
+      'Education Background:',
+      `• ${degree} — ${institution} (${period})`,
+      ...schooling.map((s) => `• ${s.level}: ${s.board} (${s.year}) — ${s.score}`),
+    ].join('\n');
   }
 
   // Skills
-  if (/\b(skill|skills|tech|stack|language|languages|framework|tool|tools|learning|areas|technologies)\b/.test(q)) {
-    const top = portfolioConfig.skillGroups
-      .map((g) => `${g.category}: ${g.skills.map((s) => s.name).join(', ')}`)
-      .join(' | ');
-    return `Pushkar's current technical areas and tools include ${top}.`;
+  if (/\b(skill|skills|tech|stack|language|languages|framework|tool|tools|areas|technologies)\b/.test(q)) {
+    return [
+      'Technical Skills by Category:',
+      ...portfolioConfig.skillGroups.map(
+        (g) => `• ${g.category}: ${g.skills.map((s) => s.name).join(', ')}`
+      ),
+    ].join('\n');
+  }
+
+  // Currently learning & Goals
+  if (/\b(learning|currently learning|goal|goals|aim|ambition|career goal)\b/.test(q)) {
+    return [
+      'Currently Learning & Focus Areas:',
+      ...portfolioConfig.currentlyLearning.map((l) => `• ${l.topic}: ${l.detail}`),
+      'Goals:',
+      ...portfolioConfig.professionalGoals.map((g) => `• ${g}`),
+    ].join('\n');
   }
 
   // Experience / Internships
-  if (/\b(intern|internship|internships|experience|work history|company|job)\b/.test(q)) {
+  if (/\b(intern|internship|internships|experience|work history|company|job|opportunity|opportunities)\b/.test(q)) {
     if (portfolioConfig.experience.length === 0) {
-      return "There are no internships or work experience entries listed on Pushkar's portfolio yet. He is a first-year B.Tech student building foundations through coursework and personal projects.";
+      return [
+        `${portfolioConfig.upcomingOpportunity.title} (${portfolioConfig.upcomingOpportunity.badge})`,
+        portfolioConfig.upcomingOpportunity.message,
+        `Contact: ${portfolioConfig.contact.email} | LinkedIn: ${portfolioConfig.urls.linkedin}`,
+      ].join('\n');
     }
     const list = portfolioConfig.experience
-      .map((e) => `${e.role} at ${e.company} (${e.dates})`)
-      .join('; ');
-    return `Experience listed on the portfolio: ${list}.`;
+      .map((e) => `• ${e.role} at ${e.company} (${e.dates})`)
+      .join('\n');
+    return `Experience listed on the portfolio:\n${list}`;
   }
 
-  // Certificates
-  if (/\b(cert|certificate|certificates|certification|certifications|badge|badges|coursera|google)\b/.test(q)) {
-    if (portfolioConfig.certificates.length === 0) {
-      return "No certificates are listed on Pushkar's portfolio yet.";
-    }
+  // Certificates & Verification
+  if (/\b(cert|certificate|certificates|certification|certifications|badge|badges|coursera|google|verify|verification)\b/.test(q)) {
     const count = portfolioConfig.certificates.length;
-    const issuers = Array.from(new Set(portfolioConfig.certificates.map((c) => c.issuer))).slice(0, 6).join(', ');
-    const sample = portfolioConfig.certificates
-      .slice(0, 4)
-      .map((c) => c.title)
-      .join(', ');
-    return `Pushkar has ${count} certificates and badges listed across ${issuers}, including ${sample}. Open the Certificates book section to browse all ${count}.`;
+    const verified = portfolioConfig.certificates.filter((c) => c.verifyUrl);
+    return [
+      `Pushkar has ${count} certificates and badges across Google, TCS iON / IndiaAI Mission, NIELIT, Intel, Microsoft, Unstop, Google Cloud Skills Boost, CampusCrew, and Zeal College.`,
+      verified.length > 0 ? 'Coursera Verification Links:' : '',
+      ...verified.map((c) => `• ${c.title}: ${c.verifyUrl}`),
+    ]
+      .filter(Boolean)
+      .join('\n');
   }
 
   // Achievements & Publications
   if (/\b(achievement|achievements|pack|student developer|award|awards|hack2skill|article|publication|blog|pulse)\b/.test(q)) {
-    if (portfolioConfig.achievements.length === 0) {
-      return "No achievements are listed on Pushkar's portfolio yet.";
-    }
-    const list = portfolioConfig.achievements
-      .map((a) => `${a.title} — ${a.description}${a.proofUrl ? ` (${a.proofUrl})` : ''}`)
-      .join(' ');
-    return list;
+    return [
+      'Verified Achievements & Publications:',
+      ...portfolioConfig.achievements.map(
+        (a) => `• ${a.title} (${a.subtitle}) — ${a.description}${a.proofUrl ? ` ${a.proofUrl}` : ''}`
+      ),
+    ].join('\n');
   }
 
   // Resume
   if (/\b(resume|cv|pdf)\b/.test(q)) {
     if (portfolioConfig.contact.resumeUrl) {
-      return `You can view or download Pushkar's resume at ${portfolioConfig.contact.resumeUrl}.`;
+      return `You can view Pushkar's resume at ${portfolioConfig.contact.resumeUrl}.`;
     }
-    return "A resume link has not been published on Pushkar's portfolio yet.";
+    return `Use the Resume button in the Hero section to open Pushkar's academic & technical summary, or email ${portfolioConfig.contact.email} to request a copy.`;
   }
 
-  // Contact / Email / Socials
-  if (/\b(contact|email|mail|reach|github|social|connect|collaborate|collaboration)\b/.test(q)) {
-    const parts: string[] = [];
-    if (portfolioConfig.contact.email) {
-      parts.push(`email him at ${portfolioConfig.contact.email}`);
-    }
-    if (portfolioConfig.urls.github) {
-      parts.push(`check out his GitHub (${portfolioConfig.urls.github})`);
-    }
-    if (portfolioConfig.urls.linkedin) {
-      parts.push(`connect on LinkedIn (${portfolioConfig.urls.linkedin})`);
-    }
-    if (parts.length > 0) {
-      return `You can ${parts.join(', or ')}.`;
-    }
-    return "No public contact details are listed on this portfolio yet.";
+  // Coding profiles / Contact / Email / Socials
+  if (/\b(contact|email|mail|reach|github|linkedin|social|profile|profiles|connect|collaborate|collaboration|website|render)\b/.test(q)) {
+    return [
+      'Direct Links & Contact:',
+      `• Email: ${portfolioConfig.contact.email}`,
+      `• LinkedIn: ${portfolioConfig.urls.linkedin}`,
+      `• GitHub: ${portfolioConfig.urls.github}`,
+      `• Featured App (Pushkar Career OS): ${portfolioConfig.urls.careerOsLive}`,
+    ].join('\n');
   }
 
   // Location
   if (/\b(location|where|based|city|india|maharashtra)\b/.test(q)) {
-    return `Pushkar is based in ${portfolioConfig.personal.location} and studying at ${portfolioConfig.education.institution}.`;
+    return `Pushkar is based in ${portfolioConfig.personal.location} and studying B.Tech AI & Data Science at ${portfolioConfig.education.institution}.`;
   }
 
-  return portfolioConfig.urls.github
-    ? `I don't have that on Pushkar's portfolio yet. You can check his GitHub at ${portfolioConfig.urls.github}.`
-    : "I don't have that on Pushkar's portfolio yet.";
+  return [
+    "I can only answer using verified details from Pushkar's portfolio.",
+    'Try asking about Pushkar Career OS, his 10th/12th/B.Tech education, skills, 27 certificates, internship status, or contact links.',
+    `GitHub: ${portfolioConfig.urls.github} | LinkedIn: ${portfolioConfig.urls.linkedin}`,
+  ].join('\n');
 }

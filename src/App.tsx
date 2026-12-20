@@ -2,26 +2,25 @@ import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
-import { EducationSkills } from './components/EducationSkills';
-import { JourneySection } from './components/JourneySection';
 import { ExperienceSection } from './components/ExperienceSection';
+import { JourneySection } from './components/JourneySection';
+import { EducationSkills } from './components/EducationSkills';
 import { CertificatesBook } from './components/CertificatesBook';
+import { HighlightsSection } from './components/HighlightsSection';
 import { ContactSection } from './components/ContactSection';
 import { ClosingSection } from './components/ClosingSection';
 import { AiBuddy } from './components/AiBuddy';
 import { BackgroundFX } from './components/BackgroundFX';
 import { CustomCursor } from './components/CustomCursor';
-import { portfolioConfig } from './data/portfolioData';
 
 const SLIDES = [
   { id: 'hero', label: 'Hero' },
-  { id: 'work', label: 'Projects 1' },
-  ...(portfolioConfig.projects.length > 1 ? [{ id: 'work-2', label: 'Projects 2' }] : []),
-  ...(portfolioConfig.projects.length > 3 ? [{ id: 'work-3', label: 'Projects 3' }] : []),
+  { id: 'work', label: 'Projects' },
+  { id: 'experience', label: 'Internships & Experience' },
+  { id: 'education', label: 'Education' },
   { id: 'skills', label: 'Skills' },
-  { id: 'journey', label: 'Journey' },
-  { id: 'experience', label: 'Experience' },
   { id: 'certificates', label: 'Certificates' },
+  { id: 'highlights', label: 'Achievements & Focus' },
   { id: 'contact', label: 'Contact' },
   { id: 'closing', label: 'Closing' },
 ];
@@ -29,17 +28,16 @@ const SLIDES = [
 export const App: React.FC = () => {
   const [activeSlide, setActiveSlide] = useState('hero');
 
-  // Track active slide with IntersectionObserver (threshold 0.6)
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
             setActiveSlide(entry.target.id);
           }
         }
       },
-      { threshold: 0.6 }
+      { threshold: [0.25, 0.5] }
     );
 
     for (const slide of SLIDES) {
@@ -50,7 +48,6 @@ export const App: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Keyboard navigation: PageDown, PageUp, ArrowDown, ArrowUp
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const tag = document.activeElement?.tagName;
@@ -84,11 +81,18 @@ export const App: React.FC = () => {
 
   return (
     <div className="relative min-h-screen bg-[#0B0B0B] text-[#F5F2ED] selection:bg-[#8B0D1A] selection:text-[#F5F2ED]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[1200] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#8B0D1A] focus:text-[#F5F2ED] focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider"
+      >
+        Skip to main content
+      </a>
+
       <CustomCursor />
       <BackgroundFX />
       <Navbar />
 
-      {/* Right-edge Vertical Dot Indicator (Desktop 1024px+) */}
+      {/* Right-edge Vertical Dot Indicator */}
       <nav
         aria-label="Slide navigation"
         className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-3"
@@ -112,13 +116,14 @@ export const App: React.FC = () => {
         })}
       </nav>
 
-      <main>
+      <main id="main-content">
         <Hero />
         <ProjectsSection />
-        <EducationSkills />
-        <JourneySection />
         <ExperienceSection />
+        <JourneySection />
+        <EducationSkills />
         <CertificatesBook />
+        <HighlightsSection />
         <ContactSection />
         <ClosingSection />
       </main>

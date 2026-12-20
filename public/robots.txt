@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pushkar-patil-ai-ml-engineer-builde.vercel.app/sitemap.xml
+Sitemap: https://pushkar-patil.onrender.com/sitemap.xml

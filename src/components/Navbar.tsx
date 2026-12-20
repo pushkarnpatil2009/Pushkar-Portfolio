@@ -6,6 +6,17 @@ interface NavbarProps {
   onOpenAiBuddy?: () => void;
 }
 
+const SECTION_IDS = [
+  'hero',
+  'work',
+  'experience',
+  'education',
+  'skills',
+  'certificates',
+  'highlights',
+  'contact',
+];
+
 export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -15,21 +26,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
-    const sections = ['hero', 'work', 'work-2', 'work-3', 'skills', 'journey', 'experience', 'certificates', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
             setActiveSection(entry.target.id);
           }
         }
       },
-      { threshold: 0.6 }
+      { threshold: [0.25, 0.5] }
     );
 
-    for (const id of sections) {
+    for (const id of SECTION_IDS) {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     }
@@ -40,11 +50,27 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, [mobileMenuOpen]);
+
   const navLinks = [
-    { label: 'Work', href: '#work', id: 'work' },
-    { label: 'Skills', href: '#skills', id: 'skills' },
-    { label: 'Process', href: '#journey', id: 'journey' },
+    { label: 'Projects', href: '#work', id: 'work' },
     { label: 'Experience', href: '#experience', id: 'experience' },
+    { label: 'Education', href: '#education', id: 'education' },
+    { label: 'Skills', href: '#skills', id: 'skills' },
+    { label: 'Certificates', href: '#certificates', id: 'certificates' },
     { label: 'Contact', href: '#contact', id: 'contact' },
   ];
 
@@ -53,8 +79,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
     const target = document.getElementById(id);
     if (target) {
       e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setMobileMenuOpen(false);
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -62,131 +88,149 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#0B0B0B]/85 backdrop-blur-md border-b border-[#F5F2ED]/10 py-3 shadow-[0_4px_30px_rgba(0,0,0,0.8)]'
-          : 'bg-transparent py-5'
+          ? 'bg-[#0B0B0B]/90 backdrop-blur-md border-b border-[#F5F2ED]/10 py-3 shadow-[0_4px_30px_rgba(0,0,0,0.8)]'
+          : 'bg-transparent py-4 sm:py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between">
-        {/* Left: Micro Headline */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between gap-4">
+        {/* Left: Brand */}
         <a
           href="#hero"
-          className="flex flex-col group text-left tracking-wider"
+          onClick={(e) => handleNavClick(e, '#hero')}
+          className="flex flex-col group text-left tracking-wider shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E] rounded"
           aria-label="Pushkar Patil - Home"
         >
-          <span className="text-[11px] sm:text-xs font-mono font-medium text-[#8B0D1A] group-hover:text-[#A8111F] transition-colors flex items-center gap-1.5">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#8B0D1A] animate-ping" />
+          <span className="text-[10px] sm:text-[11px] font-mono font-medium text-[#E03A4E] group-hover:text-[#F5F2ED] transition-colors flex items-center gap-1.5 whitespace-nowrap">
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#E03A4E]" />
             {portfolioConfig.personal.metaHeadline}
           </span>
-          <span className="text-sm font-semibold tracking-widest text-[#F5F2ED] uppercase opacity-90">
+          <span className="text-sm font-semibold tracking-widest text-[#F5F2ED] uppercase opacity-95 whitespace-nowrap">
             PUSHKAR PATIL
           </span>
         </a>
 
         {/* Center: Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8 text-xs font-mono tracking-widest uppercase text-[#F5F2ED]/70">
-          {navLinks.map((link) => (
-            <a
-              key={link.id}
-              href={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
-              className={`transition-colors hover:text-[#F5F2ED] relative py-1 ${
-                activeSection === link.id || (link.id === 'work' && (activeSection === 'work-2' || activeSection === 'work-3'))
-                  ? 'text-[#F5F2ED] font-semibold'
-                  : ''
-              }`}
-            >
-              {link.label}
-              {activeSection === link.id && (
-                <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#8B0D1A]" />
-              )}
-            </a>
-          ))}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden lg:flex items-center gap-6 xl:gap-7 text-xs font-mono tracking-widest uppercase text-[#F5F2ED]/75"
+        >
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className={`transition-colors hover:text-[#F5F2ED] relative py-1 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E] rounded ${
+                  isActive ? 'text-[#F5F2ED] font-semibold' : ''
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#E03A4E]" />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-3">
-          {/* AI Buddy Trigger Button */}
+        <div className="flex items-center gap-3 shrink-0">
           {onOpenAiBuddy && (
             <button
+              type="button"
               onClick={onOpenAiBuddy}
-              className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#8B0D1A]/50 bg-[#8B0D1A]/10 text-xs font-mono text-[#F5F2ED] hover:bg-[#8B0D1A]/20 transition-all cursor-pointer"
+              className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#8B0D1A]/50 bg-[#8B0D1A]/10 text-xs font-mono text-[#F5F2ED] hover:bg-[#8B0D1A]/20 transition-all cursor-pointer whitespace-nowrap"
               aria-label="Open AI Buddy"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#8B0D1A]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#E03A4E]" />
               <span>Ask AI Buddy</span>
             </button>
           )}
 
-          {/* Status Badge */}
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-medium tracking-wider uppercase text-[#F5F2ED] border border-[#F5F2ED]/20 hover:border-[#8B0D1A] hover:bg-[#8B0D1A]/10 rounded-full transition-all group"
+            onClick={(e) => handleNavClick(e, '#contact')}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-medium tracking-wider uppercase text-[#F5F2ED] border border-[#F5F2ED]/20 hover:border-[#8B0D1A] hover:bg-[#8B0D1A]/10 rounded-full transition-all group whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
           >
             <span>{portfolioConfig.personal.statusBadge}</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#8B0D1A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#E03A4E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>
 
-          {/* Mobile Menu Button */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-[#F5F2ED] hover:text-[#8B0D1A] transition-colors focus:outline-none"
-            aria-label="Toggle Navigation Menu"
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="lg:hidden p-2 text-[#F5F2ED] hover:text-[#E03A4E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E] rounded-lg cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Full-screen Mobile Menu */}
+      {/* Full-screen Mobile / Tablet Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-[65px] bg-[#0B0B0B]/98 backdrop-blur-xl border-t border-[#F5F2ED]/10 p-8 flex flex-col justify-between z-50 animate-fadeIn">
-          <div className="flex flex-col gap-6 pt-6">
-            <span className="text-xs font-mono text-[#8B0D1A] tracking-widest uppercase">
+        <div className="lg:hidden fixed inset-0 top-[68px] bg-[#0B0B0B]/98 backdrop-blur-xl border-t border-[#F5F2ED]/10 p-6 sm:p-8 flex flex-col justify-between z-50 overflow-y-auto animate-fadeIn">
+          <div className="flex flex-col gap-4 pt-2">
+            <span className="text-xs font-mono text-[#E03A4E] tracking-widest uppercase">
               Navigation
             </span>
-            {navLinks.map((link) => (
+            {navLinks.map((link, idx) => (
               <a
                 key={link.id}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="text-3xl font-display uppercase tracking-wider text-[#F5F2ED] hover:text-[#8B0D1A] transition-colors flex items-center justify-between py-2 border-b border-[#F5F2ED]/5"
+                className="text-2xl sm:text-3xl font-display uppercase tracking-wider text-[#F5F2ED] hover:text-[#E03A4E] transition-colors flex items-center justify-between py-2 border-b border-[#F5F2ED]/10"
               >
                 <span>{link.label}</span>
-                <span className="text-xs font-mono text-[#8B0D1A]">0{navLinks.indexOf(link) + 1}</span>
+                <span className="text-xs font-mono text-[#E03A4E]">0{idx + 1}</span>
               </a>
             ))}
             {onOpenAiBuddy && (
               <button
+                type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenAiBuddy();
                 }}
-                className="mt-2 flex items-center justify-center gap-2 py-3 rounded-lg border border-[#8B0D1A] bg-[#8B0D1A]/15 text-[#F5F2ED] font-mono text-sm tracking-wider uppercase"
+                className="mt-2 flex items-center justify-center gap-2 py-3 rounded-lg border border-[#8B0D1A] bg-[#8B0D1A]/15 text-[#F5F2ED] font-mono text-sm tracking-wider uppercase cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-[#8B0D1A]" />
+                <Sparkles className="w-4 h-4 text-[#E03A4E]" />
                 <span>Chat with AI Buddy</span>
               </button>
             )}
           </div>
 
-          <div className="pt-8 border-t border-[#F5F2ED]/10 flex flex-col gap-3">
+          <div className="pt-6 mt-6 border-t border-[#F5F2ED]/10 flex flex-col gap-3">
             <span className="text-xs font-mono text-[#F5F2ED]/50 uppercase">Connect Directly</span>
-            <div className="flex gap-6 text-sm font-mono text-[#F5F2ED]">
+            <div className="flex flex-wrap gap-5 text-sm font-mono text-[#F5F2ED]">
               {portfolioConfig.urls.github && (
-                <a href={portfolioConfig.urls.github} target="_blank" rel="noreferrer" className="hover:text-[#8B0D1A]">
+                <a
+                  href={portfolioConfig.urls.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#E03A4E]"
+                >
                   GitHub
                 </a>
               )}
               {portfolioConfig.urls.linkedin && (
-                <a href={portfolioConfig.urls.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#8B0D1A]">
+                <a
+                  href={portfolioConfig.urls.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#E03A4E]"
+                >
                   LinkedIn
                 </a>
               )}
-              {portfolioConfig.urls.leetcode && (
-                <a href={portfolioConfig.urls.leetcode} target="_blank" rel="noreferrer" className="hover:text-[#8B0D1A]">
-                  LeetCode
-                </a>
-              )}
+              <a
+                href={`mailto:${portfolioConfig.contact.email}`}
+                className="hover:text-[#E03A4E]"
+              >
+                Email
+              </a>
             </div>
           </div>
         </div>

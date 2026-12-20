@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { MessageCircle, X, Send, Trash2 } from 'lucide-react';
 import { getBuddyReply } from '../lib/buddy';
-
 import { portfolioConfig } from '../data/portfolioData';
 
 interface ChatMessage {
@@ -16,7 +15,53 @@ const SUGGESTION_CHIPS = portfolioConfig.aiBuddyKnowledge.suggestedQuestions;
 const INITIAL_MESSAGE: ChatMessage = {
   id: 'welcome',
   sender: 'bot',
-  text: "Hi! I'm Pushkar's AI Buddy. Ask me anything about his projects, skills, education, or learning journey.",
+  text: "Hi! I'm Pushkar's AI Buddy. Ask me anything about Pushkar Career OS, his education scores, skills, 27 certificates, or internship readiness.",
+};
+
+// Safely renders line breaks, bullets, URLs, and emails as interactive React links without HTML injection
+const renderRichText = (text: string): React.ReactNode => {
+  const tokenRegex = /(https?:\/\/[^\s)]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+  const lines = text.split('\n');
+
+  return (
+    <div className="space-y-1.5">
+      {lines.map((line, lineIdx) => {
+        if (!line.trim()) return null;
+        const parts = line.split(tokenRegex);
+        return (
+          <p key={lineIdx} className="leading-relaxed">
+            {parts.map((part, partIdx) => {
+              if (/^https?:\/\//.test(part)) {
+                return (
+                  <a
+                    key={partIdx}
+                    href={part}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#E03A4E] hover:text-[#F5F2ED] underline underline-offset-2 break-all"
+                  >
+                    {part.replace(/^https?:\/\//, '')}
+                  </a>
+                );
+              }
+              if (/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(part)) {
+                return (
+                  <a
+                    key={partIdx}
+                    href={`mailto:${part}`}
+                    className="text-[#E03A4E] hover:text-[#F5F2ED] underline underline-offset-2"
+                  >
+                    {part}
+                  </a>
+                );
+              }
+              return <React.Fragment key={partIdx}>{part}</React.Fragment>;
+            })}
+          </p>
+        );
+      })}
+    </div>
+  );
 };
 
 export const AiBuddy: React.FC = () => {
@@ -85,7 +130,7 @@ export const AiBuddy: React.FC = () => {
     }
 
     if (!replyText) {
-      await new Promise((r) => setTimeout(r, reducedMotion ? 0 : 500));
+      await new Promise((r) => setTimeout(r, reducedMotion ? 0 : 420));
       replyText = getBuddyReply(trimmed);
     }
 
@@ -104,6 +149,10 @@ export const AiBuddy: React.FC = () => {
         @keyframes buddyRingSpin {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
+        }
+        @keyframes buddyMsgIn {
+          from { opacity: 0; transform: translateY(6px); }
+          to { opacity: 1; transform: translateY(0); }
         }
       `}</style>
 
@@ -154,7 +203,7 @@ export const AiBuddy: React.FC = () => {
           role="dialog"
           aria-label="Pushkar's AI Buddy"
           onWheel={(e) => e.stopPropagation()}
-          className="fixed bottom-20 right-3 sm:right-5 z-[900] w-[calc(100vw-24px)] sm:w-[360px] max-h-[70dvh] rounded-2xl bg-[#101010] border border-[#F5F2ED]/10 shadow-[0_24px_60px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden"
+          className="fixed bottom-20 right-3 sm:right-5 z-[900] w-[calc(100vw-24px)] sm:w-[390px] max-h-[75dvh] rounded-2xl bg-[#101010] border border-[#F5F2ED]/15 shadow-[0_24px_60px_rgba(0,0,0,0.88)] flex flex-col overflow-hidden"
         >
           {/* Header */}
           <div className="px-4 py-3 border-b border-[#F5F2ED]/10 flex items-center justify-between bg-[#141414]">
@@ -165,7 +214,7 @@ export const AiBuddy: React.FC = () => {
                   Pushkar&apos;s AI Buddy
                 </h3>
                 <span className="font-mono text-[10px] text-[#F5F2ED]/50 uppercase tracking-wider">
-                  Online
+                  Verified Portfolio Assistant
                 </span>
               </div>
             </div>
@@ -193,23 +242,25 @@ export const AiBuddy: React.FC = () => {
           {/* Messages */}
           <div
             ref={scrollRef}
-            className="flex-1 overflow-y-auto p-4 space-y-3 min-h-[200px]"
+            aria-live="polite"
+            className="flex-1 overflow-y-auto p-4 space-y-3 min-h-[220px]"
           >
             {messages.map((msg) => (
               <div
                 key={msg.id}
-                className={`flex ${
-                  msg.sender === 'user' ? 'justify-end' : 'justify-start'
-                }`}
+                style={{
+                  animation: reducedMotion ? 'none' : 'buddyMsgIn 220ms ease-out both',
+                }}
+                className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed break-words ${
+                  className={`max-w-[88%] rounded-xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed break-words ${
                     msg.sender === 'user'
                       ? 'bg-[#8B0D1A] text-[#F5F2ED]'
                       : 'bg-[#1A1A1A] text-[#F5F2ED]/90 border border-[#F5F2ED]/10'
                   }`}
                 >
-                  {msg.text}
+                  {msg.sender === 'bot' ? renderRichText(msg.text) : msg.text}
                 </div>
               </div>
             ))}
@@ -225,14 +276,14 @@ export const AiBuddy: React.FC = () => {
             )}
           </div>
 
-          {/* Suggestion Chips */}
-          <div className="px-3 py-2 border-t border-[#F5F2ED]/10 flex flex-wrap gap-1.5">
+          {/* Quick Questions */}
+          <div className="px-3 py-2 border-t border-[#F5F2ED]/10 flex flex-wrap gap-1.5 bg-[#0D0D0D]">
             {SUGGESTION_CHIPS.map((chip) => (
               <button
                 key={chip}
                 type="button"
                 onClick={() => sendQuestion(chip)}
-                className="font-mono text-[10px] px-2.5 py-1 rounded-full border border-[#F5F2ED]/15 text-[#F5F2ED]/80 hover:border-[#8B0D1A] hover:text-[#F5F2ED] transition-colors cursor-pointer"
+                className="font-mono text-[10px] px-2.5 py-1 rounded-full border border-[#F5F2ED]/15 text-[#F5F2ED]/80 hover:border-[#8B0D1A] hover:text-[#F5F2ED] hover:bg-[#8B0D1A]/15 transition-colors cursor-pointer"
               >
                 {chip}
               </button>
@@ -252,7 +303,7 @@ export const AiBuddy: React.FC = () => {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about projects, skills..."
+              placeholder="Ask about Career OS, education, skills..."
               maxLength={500}
               className="flex-1 rounded-lg bg-[#0B0B0B] border border-[#F5F2ED]/10 px-3 py-2 text-base sm:text-xs text-[#F5F2ED] placeholder:text-[#F5F2ED]/35 focus:outline-none focus:border-[#8B0D1A]"
             />
@@ -260,7 +311,7 @@ export const AiBuddy: React.FC = () => {
               type="submit"
               disabled={!input.trim() || typing}
               aria-label="Send question"
-              className="px-3 py-2 rounded-lg bg-[#8B0D1A] hover:bg-[#A8111F] disabled:opacity-40 text-[#F5F2ED] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1 cursor-pointer"
+              className="px-3 py-2 rounded-lg bg-[#8B0D1A] hover:bg-[#A8111F] disabled:opacity-40 text-[#F5F2ED] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1 cursor-pointer whitespace-nowrap"
             >
               SEND
               <Send className="w-3 h-3" />

@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://pushkar-patil-ai-ml-engineer-builde.vercel.app/';
+export const SITE_URL = 'https://pushkar-patil.onrender.com/';
 
 export interface Project {
   id: string;
@@ -22,6 +22,16 @@ export interface Project {
     concurrencyProtection: string;
     metrics: string[];
   };
+}
+
+export interface UpcomingProjectPlaceholder {
+  id: string;
+  number: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  message: string;
+  statusLabel: string;
 }
 
 export interface Experience {
@@ -48,6 +58,7 @@ export interface Skill {
   name: string;
   label?: string;
   description?: string;
+  level?: string;
   highlight?: boolean;
 }
 
@@ -96,11 +107,25 @@ export interface ExperienceItem {
   dates: string;
   bullets: string[];
   tech: string[];
+  certificateUrl?: string;
 }
 
 export interface EditorialPillar {
   title: string;
   descriptions: string[];
+}
+
+export interface ProfileLink {
+  id: string;
+  platform: string;
+  handle: string;
+  note: string;
+  url: string;
+}
+
+export interface LearningFocus {
+  topic: string;
+  detail: string;
 }
 
 export const portfolioConfig = {
@@ -111,19 +136,17 @@ export const portfolioConfig = {
     email: 'pushkarnpatil2009@gmail.com',
     phone: '',
     summary:
-      'First-year B.Tech student in Artificial Intelligence and Data Science at Zeal College of Engineering & Research, Pune. Interested in building practical AI-powered products and web applications, while developing foundations in Python, C++, machine learning, data analysis and full-stack development.',
+      'First-year B.Tech student in Artificial Intelligence & Data Science at Zeal College of Engineering & Research, Pune (2026–Present). Focused on Python, C++, machine learning foundations, generative AI workflows, and modern web applications.',
     pitch:
-      'An aspiring AI & ML engineer who enjoys turning ideas into useful digital products, learning by building, and exploring the intersection of artificial intelligence and web development.',
-    statusBadge: 'OPEN TO LEARNING + COLLABORATIONS',
-    metaHeadline: 'AI & ML ENGINEER / ZEAL COLLEGE, PUNE',
-    fixedRole: 'AI & ML ENGINEER',
+      'First-year B.Tech AI & Data Science student at Zeal College of Engineering & Research, Pune — building practical AI-enabled web applications while strengthening foundations in Python, machine learning, and data science.',
+    statusBadge: 'Open to Internships',
+    metaHeadline: 'AI & DATA SCIENCE · PUNE',
+    fixedRole: 'AI & ML Engineer',
     typewriterRoles: [
-      'AI & ML ENGINEER',
-      'AI & DATA SCIENCE STUDENT',
-      'PYTHON DEVELOPER',
-      'WEB APPLICATION BUILDER',
-      'ASPIRING FULL-STACK DEVELOPER',
-      'LIFELONG LEARNER'
+      'AI & ML Engineer',
+      'AI & Data Science Student',
+      'Python Developer',
+      'Web Application Builder'
     ],
     photo: {
       src: '/assets/pushkar-cutout.png',
@@ -132,14 +155,14 @@ export const portfolioConfig = {
   },
 
   urls: {
+    website: 'https://pushkar-patil.onrender.com/',
     github: 'https://github.com/pushkarnpatil2009',
+    githubRepo: 'https://github.com/pushkarnpatil2009/MAKE',
     linkedin: 'https://www.linkedin.com/in/pushkar-patil-229b6b40b/',
     leetcode: '',
     resumePdf: '',
     careerOsGithub: 'https://github.com/pushkarnpatil2009/MAKE',
-    careerOsLive: 'https://pushkarpatil09.ai.studio',
-    portfolioGithub: 'https://github.com/pushkarnpatil2009/MAKE',
-    portfolioLive: 'https://pushkar-patil-ai-ml-engineer-builde.vercel.app/'
+    careerOsLive: 'https://pushkarpatil09.ai.studio'
   },
 
   editorialPillars: [
@@ -148,23 +171,23 @@ export const portfolioConfig = {
       descriptions: [
         'Exploring practical ways to use AI in everyday workflows',
         'Building an AI-enabled personal career and productivity workspace',
-        'Learning how to turn AI prototypes into useful applications'
+        'Turning AI prototypes into usable web applications'
       ]
     },
     {
       title: 'WEB DEVELOPMENT',
       descriptions: [
         'Creating responsive personal and web application experiences',
-        'Learning frontend and backend development fundamentals',
-        'Using GitHub and modern deployment platforms for projects'
+        'Developing installable Progressive Web App features',
+        'Shipping cleanly with Git, GitHub, Vercel, and Render'
       ]
     },
     {
       title: 'CONTINUOUS TECHNICAL LEARNING',
       descriptions: [
-        'Developing programming foundations with Python and C++',
-        'Studying AI, machine learning and data analysis',
-        'Improving through practical projects and experimentation'
+        'Strengthening programming foundations with Python, C, and C++',
+        'Studying AI, machine learning, and Looker data workflows',
+        'Improving through coursework, certifications, and hands-on builds'
       ]
     }
   ] as EditorialPillar[],
@@ -184,35 +207,33 @@ export const portfolioConfig = {
       imageWebp: '/assets/projects/pushkar-career-os.webp',
       tags: ['Google AI Studio', 'AI Workflows', 'Progressive Web App', 'Service Worker', 'Web Notifications'],
       summary:
-        'A personal AI-enabled workspace created to bring career planning, study planning and productivity workflows together. The app includes a progressive web app experience and browser notification functionality to help surface updates when the workspace is opened.',
+        'A personal AI-enabled workspace created to bring career planning, study planning and productivity workflows together. Includes an installable Progressive Web App experience and browser notification workflow to surface updates when the workspace opens.',
       bullets: [
-        'Career & Study Workspace: Brings personal learning and career-planning workflows into one application.',
-        'Installable PWA: Implemented a Progressive Web App experience with a service worker for supported browsers.',
-        'Notification Workflow: Added web-push notification functionality and a startup catch-up sweep to surface relevant updates when the app starts.'
-      ]
-    },
-    {
-      id: 'personal-portfolio',
-      number: '02',
-      title: 'Personal Portfolio Website',
-      tagline: 'A Personal Showcase for AI, Data Science and Web Development',
-      type: 'Personal Website',
-      category: 'Web Application',
-      isFeatured: false,
-      githubUrl: 'https://github.com/pushkarnpatil2009/MAKE',
-      liveUrl: 'https://pushkar-patil-ai-ml-engineer-builde.vercel.app/',
-      image: '/assets/projects/pushkar-portfolio.png',
-      imageWebp: '/assets/projects/pushkar-portfolio.webp',
-      tags: ['Web Development', 'Portfolio', 'Vercel', 'GitHub'],
-      summary:
-        'A deployed personal website intended to present Pushkar’s background, AI and Data Science interests, learning journey and project work in one place.',
-      bullets: [
-        'Personal Branding: Presents education, technical interests and project work through a dedicated website.',
-        'Project Showcase: Provides a central place to share deployed applications and future builds.',
-        'Live Deployment: Published on Vercel for public access.'
+        'Career & Study Workspace: Combines personal learning and career-planning workflows in one unified interface.',
+        'Installable PWA: Implemented Progressive Web App support with a service worker for supported browsers.',
+        'Notification Workflow: Added web-push notification support and a startup catch-up sweep for timely updates.'
       ]
     }
   ] as Project[],
+
+  // Easy-to-replace placeholder: move future builds into `projects` above when ready.
+  upcomingProject: {
+    id: 'upcoming-project',
+    number: '02',
+    badge: 'Coming Soon',
+    title: 'Coming Soon — Currently Building',
+    subtitle: 'Next Project in Active Development',
+    message: 'Currently working on something exciting. Stay tuned!',
+    statusLabel: 'In Development'
+  } as UpcomingProjectPlaceholder,
+
+  upcomingOpportunity: {
+    badge: 'Currently Exploring Opportunities',
+    title: 'Internship Opportunities — Coming Soon',
+    message:
+      'Actively working towards gaining industry experience and contributing to real-world projects.',
+    focus: 'AI / Machine Learning · Data Science · Web Development Internships'
+  },
 
   education: {
     institution: 'Zeal College of Engineering & Research, Narhe, Pune',
@@ -224,67 +245,174 @@ export const portfolioConfig = {
     schooling: [
       {
         level: 'CLASS X (SECONDARY)',
-        board: 'Maharashtra State Board (SSC)',
+        board: 'Maharashtra State Board',
         year: '2024',
         score: '91%'
       },
       {
         level: 'CLASS XII (HIGHER SECONDARY)',
-        board: 'Maharashtra State Board (HSC)',
+        board: 'Maharashtra State Board',
         year: '2026',
         score: '75%'
       }
     ] as SchoolingEntry[]
   },
 
+  // Organized into the 5 core engineering categories. Skill levels reflect verified coursework/projects only.
   skillGroups: [
     {
-      category: 'PROGRAMMING',
+      category: 'Programming Languages',
       skills: [
-        { name: 'Python', label: 'Python', description: 'Actively learning Python for programming, automation and AI/ML foundations.', highlight: true },
-        { name: 'C', label: 'C', description: 'Programming language covered in first-year engineering coursework.' },
-        { name: 'C++', label: 'C++', description: 'Developing problem-solving and data structures foundations.' },
-        { name: 'HTML', label: 'HTML', description: 'Markup fundamentals used while working on web pages.' },
-        { name: 'CSS', label: 'CSS', description: 'Styling and layout fundamentals for web interfaces.' }
+        {
+          name: 'Python',
+          label: 'Python',
+          level: 'Active Foundation',
+          description: 'Primary language for programming fundamentals, automation, and AI/ML exploration.',
+          highlight: true
+        },
+        {
+          name: 'C',
+          label: 'C',
+          level: 'Academic Foundation',
+          description: 'Structured programming fundamentals covered in undergraduate coursework.'
+        },
+        {
+          name: 'C++',
+          label: 'C++',
+          level: 'Academic Foundation',
+          description: 'Developing problem-solving, OOP concepts, and data structures foundations.'
+        },
+        {
+          name: 'HTML',
+          label: 'HTML',
+          level: 'Project Applied',
+          description: 'Semantic markup and accessible structure for web interfaces.'
+        },
+        {
+          name: 'CSS',
+          label: 'CSS',
+          level: 'Project Applied',
+          description: 'Responsive styling and layout workflows for web applications.'
+        }
       ]
     },
     {
-      category: 'AI & DATA SCIENCE',
+      category: 'AI & Machine Learning',
       skills: [
-        { name: 'Artificial Intelligence', label: 'AI', description: 'Exploring AI concepts and practical AI-powered application workflows.', highlight: true },
-        { name: 'Generative AI', label: 'GenAI', description: 'Completed Google certifications in Generative AI and applied AI workflows.', highlight: true },
-        { name: 'Prompt Engineering', label: 'Prompting', description: 'Completed Google Prompting Essentials and prompt design coursework.' },
-        { name: 'Machine Learning', label: 'ML', description: 'Building foundational knowledge of machine learning concepts.' },
-        { name: 'Data Analysis', label: 'Data', description: 'Learning data analysis concepts, Looker models, and presentation workflows.' },
-        { name: 'Google AI Studio', label: 'AI Studio', description: 'Used to build and iterate on the Pushkar Career OS application.' }
+        {
+          name: 'Artificial Intelligence',
+          label: 'AI',
+          level: 'Certified Coursework',
+          description: 'Completed IndiaAI / TCS iON, NIELIT, Intel, Microsoft, and Google AI foundations.',
+          highlight: true
+        },
+        {
+          name: 'Generative AI',
+          label: 'GenAI',
+          level: 'Certified Coursework',
+          description: 'Completed Google Introduction to Generative AI and applied AI workflow training.',
+          highlight: true
+        },
+        {
+          name: 'Prompt Engineering',
+          label: 'Prompting',
+          level: 'Certified Coursework',
+          description: 'Completed Google Prompting Essentials specialization and AI Prompt War participation.'
+        },
+        {
+          name: 'Machine Learning',
+          label: 'ML',
+          level: 'Workshop & Learning',
+          description: 'Completed ML UNLOCKED workshop and building foundational ML concepts.'
+        },
+        {
+          name: 'Google AI Studio',
+          label: 'AI Studio',
+          level: 'Project Applied',
+          description: 'Used to design, prototype, and iterate on Pushkar Career OS.'
+        }
       ]
     },
     {
-      category: 'WEB DEVELOPMENT',
+      category: 'Data Science',
       skills: [
-        { name: 'Web Application Development', label: 'Web Apps', description: 'Building and improving personal web application projects.' },
-        { name: 'Progressive Web Apps', label: 'PWA', description: 'Implemented installable PWA behavior and service-worker functionality in Pushkar Career OS.' },
-        { name: 'Web Notifications', label: 'Notifications', description: 'Implemented browser notification functionality in a personal application.' }
+        {
+          name: 'Data Analysis',
+          label: 'Data',
+          level: 'Certified Coursework',
+          description: 'Studied data analysis workflows and Looker data modeling with Google Cloud credentials.'
+        }
       ]
     },
     {
-      category: 'TOOLS & PLATFORMS',
+      category: 'Web Development',
       skills: [
-        { name: 'Git', label: 'Git', description: 'Version control in development workflows.' },
-        { name: 'GitHub', label: 'GitHub', description: 'Code hosting and developer collaboration; GitHub Student Developer Pack access.' },
-        { name: 'Firebase', label: 'Firebase', description: 'Used while working with Firebase database services.' },
-        { name: 'Vercel', label: 'Vercel', description: 'Deployment platform used for the personal portfolio website.' },
-        { name: 'Canva', label: 'Canva', description: 'Visual design and presentation work.' },
-        { name: 'Notion', label: 'Notion', description: 'Planning and organizing learning and project work.' }
+        {
+          name: 'Web Application Development',
+          label: 'Web Apps',
+          level: 'Project Applied',
+          description: 'Building responsive personal web applications and interactive user interfaces.'
+        },
+        {
+          name: 'Progressive Web Apps',
+          label: 'PWA',
+          level: 'Project Applied',
+          description: 'Implemented installable PWA manifests and service workers in Pushkar Career OS.'
+        },
+        {
+          name: 'Web Notifications',
+          label: 'Notify',
+          level: 'Project Applied',
+          description: 'Implemented browser notification delivery and startup catch-up sweeps.'
+        }
+      ]
+    },
+    {
+      category: 'Tools & Platforms',
+      skills: [
+        {
+          name: 'Git',
+          label: 'Git',
+          level: 'Project Applied',
+          description: 'Version control across personal repositories and project builds.'
+        },
+        {
+          name: 'GitHub',
+          label: 'GitHub',
+          level: 'Project Applied',
+          description: 'Source hosting and collaboration; active GitHub Student Developer Pack member.'
+        },
+        {
+          name: 'Firebase',
+          label: 'Firebase',
+          level: 'Project Applied',
+          description: 'Used while working with cloud database and web hosting workflows.'
+        },
+        {
+          name: 'Vercel',
+          label: 'Vercel',
+          level: 'Project Applied',
+          description: 'Frontend deployment workflows for web builds.'
+        },
+        {
+          name: 'Canva',
+          label: 'Canva',
+          description: 'Visual communication and presentation asset preparation.'
+        },
+        {
+          name: 'Notion',
+          label: 'Notion',
+          description: 'Academic note organization and project planning workflows.'
+        }
       ]
     }
   ] as SkillCategory[],
 
   statTiles: [
     {
-      value: 2,
+      value: 1,
       suffix: '',
-      label: 'PROJECTS SHOWCASED',
+      label: 'FEATURED PROJECT',
       isDecimal: false
     },
     {
@@ -296,39 +424,88 @@ export const portfolioConfig = {
     {
       value: 91,
       suffix: '%',
-      label: 'CLASS X (SSC) SCORE',
+      label: 'CLASS X SCORE',
       isDecimal: false
     },
     {
       value: 75,
       suffix: '%',
-      label: 'CLASS XII (HSC) SCORE',
+      label: 'CLASS XII SCORE',
       isDecimal: false
     }
   ],
-
-  experiences: [] as Experience[],
 
   achievements: [
     {
       id: 'github-student-pack',
       title: 'GitHub Student Developer Pack',
-      metric: 'Access',
-      subtitle: 'Student developer benefits',
-      description: 'Access to the GitHub Student Developer Pack, recorded in September 2026.',
+      metric: 'Verified Access',
+      subtitle: 'GitHub Education · Sep 2026',
+      description: 'Granted verified student access to the GitHub Student Developer Pack for developer tools and cloud workflows.',
       category: 'Coding',
       proofUrl: 'https://education.github.com/pack'
     },
     {
       id: 'hack2skill-indiaruns',
       title: 'Hack2Skill Indiaruns LinkedIn Article Challenge',
-      metric: 'Participant',
-      subtitle: 'LinkedIn Pulse Technical Publication (2026)',
-      description: 'Published "Level Up Your Life: How AI Became My Personal Productivity Multiplier" on LinkedIn Pulse as part of the Hack2Skill Indiaruns challenge.',
+      metric: 'Published Article',
+      subtitle: 'LinkedIn Pulse Technical Publication · 2026',
+      description:
+        'Published "Level Up Your Life: How AI Became My Personal Productivity Multiplier" on LinkedIn Pulse as part of the Hack2Skill Indiaruns challenge.',
       category: 'Coding',
-      proofUrl: 'https://www.linkedin.com/pulse/level-up-your-life-how-ai-became-my-personal-multiplier-pushkar-patil-ilidf'
+      proofUrl:
+        'https://www.linkedin.com/pulse/level-up-your-life-how-ai-became-my-personal-multiplier-pushkar-patil-ilidf'
     }
   ] as Achievement[],
+
+  codingProfiles: [
+    {
+      id: 'github',
+      platform: 'GitHub',
+      handle: '@pushkarnpatil2009',
+      note: 'Repositories, Pushkar Career OS source (MAKE), and open builds.',
+      url: 'https://github.com/pushkarnpatil2009'
+    },
+    {
+      id: 'linkedin',
+      platform: 'LinkedIn',
+      handle: 'Pushkar Patil',
+      note: 'Academic updates, certifications, and technical Pulse articles.',
+      url: 'https://www.linkedin.com/in/pushkar-patil-229b6b40b/'
+    },
+    {
+      id: 'career-os',
+      platform: 'Google AI Studio App',
+      handle: 'Pushkar Career OS',
+      note: 'Live AI-enabled productivity and career workspace deployment.',
+      url: 'https://pushkarpatil09.ai.studio'
+    }
+  ] as ProfileLink[],
+
+  currentlyLearning: [
+    {
+      topic: 'Python & C++ Problem Solving',
+      detail: 'Strengthening core syntax, algorithms, and data structures alongside B.Tech coursework.'
+    },
+    {
+      topic: 'Machine Learning & Data Science',
+      detail: 'Building mathematical and analytical foundations from workshops and Looker / AI coursework.'
+    },
+    {
+      topic: 'Generative AI & Prompt Systems',
+      detail: 'Applying structured prompting and practical AI studio workflows inside real web apps.'
+    },
+    {
+      topic: 'Modern Web Engineering',
+      detail: 'Improving responsive React, TypeScript, and Progressive Web App reliability.'
+    }
+  ] as LearningFocus[],
+
+  professionalGoals: [
+    'Build strong engineering fundamentals across B.Tech AI & Data Science coursework.',
+    'Ship practical, well-tested AI and web software projects that solve real workflow needs.',
+    'Gain hands-on industry experience through internships, open collaborations, and technical challenges.'
+  ],
 
   workProcess: [
     {
@@ -361,16 +538,18 @@ export const portfolioConfig = {
   quote: {
     text: 'Learn by building. Improve by experimenting. Create with purpose.',
     author: 'Pushkar Patil',
-    callout: 'LET’S BUILD SOMETHING MEANINGFUL TOGETHER +'
+    callout: 'LET’S BUILD SOMETHING MEANINGFUL TOGETHER'
   },
 
   aiBuddyKnowledge: {
-    systemPrompt: `You are Pushkar's portfolio assistant. Answer questions strictly and factually using the portfolio data. Pushkar Patil is a first-year B.Tech student in Artificial Intelligence & Data Science at Zeal College of Engineering & Research, Pune (2026–Present). He scored 91% in Class X (SSC, Maharashtra State Board, 2024) and 75% in Class XII (HSC, Maharashtra State Board, 2026). He is learning Python, C, C++, Generative AI, Prompt Engineering, Machine Learning, Data Analysis, and Web Development. His listed projects are Pushkar Career OS (AI-enabled career and productivity PWA workspace) and his Personal Portfolio Website. He has 27 listed certificates and badges from Google, TCS iON / IndiaAI Mission, NIELIT, Intel, Microsoft, Unstop, Zeal College, IDC ZCOER, and CampusCrew, plus GitHub Student Developer Pack access and a LinkedIn Pulse article ("Level Up Your Life: How AI Became My Personal Productivity Multiplier") for the Hack2Skill Indiaruns challenge. Do not invent internships or grades not listed in the portfolio.`,
+    systemPrompt: `You are Pushkar's portfolio assistant. Answer questions strictly and factually using the portfolio data. Pushkar Patil is a first-year B.Tech student in Artificial Intelligence & Data Science at Zeal College of Engineering & Research, Pune (2026–Present). He scored 91% in Class X (Maharashtra State Board, 2024) and 75% in Class XII (Maharashtra State Board, 2026). His skill areas include Programming Languages (Python, C, C++, HTML, CSS), AI & Machine Learning (AI, Generative AI, Prompt Engineering, Machine Learning, Google AI Studio), Data Science (Data Analysis), Web Development (Web Apps, PWA, Web Notifications), and Tools & Platforms (Git, GitHub, Firebase, Vercel, Canva, Notion). His featured project is Pushkar Career OS (AI-enabled career and productivity PWA workspace), and a second project is marked Coming Soon — Currently Building. He has no prior corporate internships listed yet and is currently exploring internship opportunities. He has 27 listed certificates/badges, GitHub Student Developer Pack access, and a LinkedIn Pulse article ("Level Up Your Life: How AI Became My Personal Productivity Multiplier"). Do not invent internships or grades not listed in the portfolio.`,
     suggestedQuestions: [
-      'What are Pushkar’s 10th, 12th, and B.Tech details?',
       'Tell me about Pushkar Career OS',
-      'Which certifications has Pushkar earned?',
-      'Which technologies and areas is Pushkar learning?'
+      'What is his education background?',
+      'Which technical skills does he have?',
+      'Show his certificates and verification links',
+      'Is he open to internships?',
+      'How can I contact Pushkar?'
     ]
   },
 
@@ -378,50 +557,50 @@ export const portfolioConfig = {
     {
       year: '2024',
       title: 'Class 10 Completed',
-      board: 'Maharashtra State Board (SSC)',
+      board: 'Maharashtra State Board',
       score: '91%',
-      scoreLabel: 'Class X (SSC) score',
-      summary: 'Completed Class 10 under the Maharashtra State Board with 91%.',
+      scoreLabel: 'Class X score',
+      summary: 'Completed Class X under the Maharashtra State Board in 2024 with 91%.',
       facts: [
-        'Qualification: Secondary School Certificate (SSC).',
+        'Qualification: Secondary School Certificate (Class X).',
         'Board: Maharashtra State Board.',
-        'Scored 91% in Class 10.'
+        'Score achieved: 91%.'
       ]
     },
     {
       year: '2026',
       title: 'Class 12 Completed',
-      board: 'Maharashtra State Board (HSC)',
+      board: 'Maharashtra State Board',
       score: '75%',
       scoreLabel: 'Class XII score',
-      summary: 'Completed Class 12 under the Maharashtra State Board in 2026.',
+      summary: 'Completed Class XII under the Maharashtra State Board in 2026 with 75%.',
       facts: [
-        'Completed Higher Secondary education under the Maharashtra State Board.',
-        'Scored 75% in Class XII.',
-        'Moved forward to undergraduate engineering studies.'
-      ]
-    },
-    {
-      year: '2026',
-      title: 'B.Tech Journey Begins',
-      institution: 'Zeal College of Engineering & Research, Narhe, Pune',
-      tag: 'SEPTEMBER 2026',
-      summary: 'Started B.Tech in Artificial Intelligence & Data Science at Zeal College of Engineering & Research, Pune.',
-      facts: [
-        'Programme: B.Tech in Artificial Intelligence & Data Science.',
-        'Institution: Zeal College of Engineering & Research, Pune.',
-        'Building foundations in programming, engineering mathematics and AI/DS.'
+        'Qualification: Higher Secondary Certificate (Class XII).',
+        'Board: Maharashtra State Board.',
+        'Score achieved: 75%.'
       ]
     },
     {
       year: '2026 – Present',
-      title: 'Learning Through Projects',
-      tag: 'ONGOING',
-      summary: 'Started developing personal digital products while learning programming, AI/ML and web development.',
+      title: 'B.Tech in AI & Data Science',
+      institution: 'Zeal College of Engineering & Research, Narhe, Pune',
+      tag: '2026 – PRESENT',
+      summary: 'Pursuing B.Tech in Artificial Intelligence & Data Science at Zeal College of Engineering & Research, Pune.',
       facts: [
-        'Created Pushkar Career OS as an AI-enabled personal workspace.',
-        'Published a personal portfolio website.',
-        'Continuing to develop skills through coursework and hands-on practice.'
+        'Programme: B.Tech in Artificial Intelligence & Data Science.',
+        'Institution: Zeal College of Engineering & Research, Pune.',
+        'Building core foundations in Python, C++, AI/ML, Data Science, and Web Development.'
+      ]
+    },
+    {
+      year: 'Ongoing',
+      title: 'Building Real Projects & Credentials',
+      tag: 'ACTIVE',
+      summary: 'Shipping practical applications like Pushkar Career OS while earning verified AI & cloud credentials.',
+      facts: [
+        'Built Pushkar Career OS as an installable AI-enabled personal workspace.',
+        'Earned 27 certificates & badges across Google, TCS iON, NIELIT, Intel, Microsoft, and ZCOER.',
+        'Actively exploring internships and collaborative software/AI projects.'
       ]
     }
   ] as JourneyEntry[],
@@ -436,7 +615,106 @@ export const portfolioConfig = {
       image: '/assets/certificates/yuva-ai-for-all-tcs.webp',
       verifyUrl: '',
       description: "Completed the YUVA AI For All course offered by the IndiaAI Mission through TCS iON.",
+      covers: ["Artificial Intelligence", "IndiaAI Mission"]
+    },
+    {
+      id: 'certificate-25',
+      title: "AI Prompt War – Certificate of Participation",
+      issuer: "Zeal College of Engineering & Research, Pune",
+      date: "Oct 31, 2026",
+      category: "Prompt Engineering",
+      image: "/assets/certificates/ai-prompt-war.webp",
+      verifyUrl: '',
+      description: "Participation certificate for AI Prompt War, organized by Zeal College of Engineering & Research, Pune, on October 31, 2026.",
+      covers: ["Prompt Engineering", "Artificial Intelligence", "Event Participation"]
+    },
+    {
+      id: 'certificate-26',
+      title: "ML UNLOCKED – Certificate of Completion",
+      issuer: "Indian Data Club (IDC) – ZCOER Chapter",
+      date: "Oct 14, 2026",
+      category: "AI & Machine Learning",
+      image: "/assets/certificates/ml-unlocked.webp",
+      verifyUrl: '',
+      description: "Certificate of completion for ML UNLOCKED, organized by the Indian Data Club (IDC) – ZCOER Chapter.",
+      covers: ["Machine Learning", "Artificial Intelligence", "Technical Workshop"]
+    },
+    {
+      id: 'certificate-27',
+      title: "Fund My Crazy: Grand Ideation Night – Certificate of Participation",
+      issuer: "Google Gemini / CampusCrew",
+      date: "Sep 5, 2026",
+      category: "Innovation & AI",
+      image: "/assets/certificates/fund-my-crazy.webp",
+      verifyUrl: '',
+      description: "Participation certificate recognizing Pushkar's participation in Fund My Crazy: Grand Ideation Night, hosted by CampusCrew in recognition of a selected student idea.",
+      covers: ["Innovation", "Ideation", "Google Gemini"]
+    },
+    {
+      id: 'certificate-13',
+      title: "Introduction to Generative AI",
+      issuer: "Google",
+      date: "May 29, 2026",
+      category: "AI & Machine Learning",
+      image: '/assets/certificates/google-introduction-generative-ai.webp',
+      verifyUrl: '',
+      description: "Credential ID: 24508712.",
+      covers: ["Generative AI", "Google Cloud"]
+    },
+    {
+      id: 'certificate-12',
+      title: "Deploy Kubernetes Applications on Google Cloud",
+      issuer: "Google",
+      date: "May 30, 2026",
+      category: "Cloud & DevOps",
+      image: '/assets/certificates/google-deploy-kubernetes.webp',
+      verifyUrl: '',
+      description: "Credential ID: 24543925.",
+      covers: ["Kubernetes", "Google Cloud"]
+    },
+    {
+      id: 'certificate-05',
+      title: "Certificate of Participation in Main Quiz (15 Questions) of QuizOff 2026 by CampusCrew",
+      issuer: "Unstop",
+      date: "Jul 19, 2026",
+      category: "Professional Development",
+      image: '/assets/certificates/quizoff-2026.webp',
+      verifyUrl: '',
+      description: "Participation certificate. Credential ID: 2d4186ac-6c1c-4869-a46c-01d7bcccc115.",
       covers: []
+    },
+    {
+      id: 'certificate-14',
+      title: "Google AI Essentials Specialization",
+      issuer: "Google",
+      date: "May 2026",
+      category: "AI & Machine Learning",
+      image: '',
+      verifyUrl: 'https://coursera.org/verify/specialization/JLTL2QK83A6J',
+      description: "Credential ID: JLTL2QK83A6J.",
+      covers: ["AI Essentials", "Productivity", "Prompting"]
+    },
+    {
+      id: 'certificate-19',
+      title: "Introduction to AI",
+      issuer: "Google",
+      date: "May 2026",
+      category: "AI & Machine Learning",
+      image: '',
+      verifyUrl: 'https://coursera.org/verify/8TDXII1L7VN0',
+      description: "Credential ID: 8TDXII1L7VN0.",
+      covers: ["Artificial Intelligence"]
+    },
+    {
+      id: 'certificate-20',
+      title: "Google Prompting Essentials",
+      issuer: "Google",
+      date: "May 2026",
+      category: "Prompt Engineering",
+      image: '',
+      verifyUrl: 'https://coursera.org/verify/E55K8UN1YD9M',
+      description: "Credential ID: E55K8UN1YD9M.",
+      covers: ["Prompt Engineering"]
     },
     {
       id: 'certificate-02',
@@ -469,17 +747,6 @@ export const portfolioConfig = {
       image: '',
       verifyUrl: '',
       description: "Intel AI For All badge.",
-      covers: []
-    },
-    {
-      id: 'certificate-05',
-      title: "Certificate of Participation in Main Quiz (15 Questions) of QuizOff 2026 by CampusCrew",
-      issuer: "Unstop",
-      date: "Jul 19, 2026",
-      category: "Professional Development",
-      image: '/assets/certificates/quizoff-2026.webp',
-      verifyUrl: '',
-      description: "Participation certificate. Credential ID: 2d4186ac-6c1c-4869-a46c-01d7bcccc115.",
       covers: []
     },
     {
@@ -546,40 +813,7 @@ export const portfolioConfig = {
       image: '',
       verifyUrl: '',
       description: "Credential ID: 24619269.",
-      covers: []
-    },
-    {
-      id: 'certificate-12',
-      title: "Deploy Kubernetes Applications on Google Cloud",
-      issuer: "Google",
-      date: "May 30, 2026",
-      category: "Cloud & DevOps",
-      image: '/assets/certificates/google-deploy-kubernetes.webp',
-      verifyUrl: '',
-      description: "Credential ID: 24543925.",
-      covers: []
-    },
-    {
-      id: 'certificate-13',
-      title: "Introduction to Generative AI",
-      issuer: "Google",
-      date: "May 29, 2026",
-      category: "AI & Machine Learning",
-      image: '/assets/certificates/google-introduction-generative-ai.webp',
-      verifyUrl: '',
-      description: "Credential ID: 24508712.",
-      covers: []
-    },
-    {
-      id: 'certificate-14',
-      title: "Google AI Essentials Specialization",
-      issuer: "Google",
-      date: "May 2026",
-      category: "AI & Machine Learning",
-      image: '',
-      verifyUrl: 'https://coursera.org/verify/specialization/JLTL2QK83A6J',
-      description: "Credential ID: JLTL2QK83A6J.",
-      covers: []
+      covers: ["Data Modeling", "Looker"]
     },
     {
       id: 'certificate-15',
@@ -626,28 +860,6 @@ export const portfolioConfig = {
       covers: []
     },
     {
-      id: 'certificate-19',
-      title: "Introduction to AI",
-      issuer: "Google",
-      date: "May 2026",
-      category: "AI & Machine Learning",
-      image: '',
-      verifyUrl: 'https://coursera.org/verify/8TDXII1L7VN0',
-      description: "Credential ID: 8TDXII1L7VN0.",
-      covers: []
-    },
-    {
-      id: 'certificate-20',
-      title: "Google Prompting Essentials",
-      issuer: "Google",
-      date: "May 2026",
-      category: "Prompt Engineering",
-      image: '',
-      verifyUrl: 'https://coursera.org/verify/E55K8UN1YD9M',
-      description: "Credential ID: E55K8UN1YD9M.",
-      covers: []
-    },
-    {
       id: 'certificate-21',
       title: "Use AI as a Creative or Expert Partner",
       issuer: "Google",
@@ -690,39 +902,6 @@ export const portfolioConfig = {
       verifyUrl: '',
       description: "Credential ID: K7UFTP90V5TT.",
       covers: []
-    },
-    {
-      id: 'certificate-25',
-      title: "AI Prompt War – Certificate of Participation",
-      issuer: "Zeal College of Engineering & Research, Pune",
-      date: "Oct 31, 2026",
-      category: "Prompt Engineering",
-      image: "/assets/certificates/ai-prompt-war.webp",
-      verifyUrl: '',
-      description: "Participation certificate for AI Prompt War, organized by Zeal College of Engineering & Research, Pune, on October 31, 2026.",
-      covers: ["Prompt Engineering", "Artificial Intelligence", "Event Participation"]
-    },
-    {
-      id: 'certificate-26',
-      title: "ML UNLOCKED – Certificate of Completion",
-      issuer: "Indian Data Club (IDC) – ZCOER Chapter",
-      date: "Oct 14, 2026",
-      category: "AI & Machine Learning",
-      image: "/assets/certificates/ml-unlocked.webp",
-      verifyUrl: '',
-      description: "Certificate of completion for ML UNLOCKED, organized by the Indian Data Club (IDC) – ZCOER Chapter.",
-      covers: ["Machine Learning", "Artificial Intelligence", "Technical Workshop"]
-    },
-    {
-      id: 'certificate-27',
-      title: "Fund My Crazy: Grand Ideation Night – Certificate of Participation",
-      issuer: "Google Gemini / CampusCrew",
-      date: "Sep 5, 2026",
-      category: "Innovation & AI",
-      image: "/assets/certificates/fund-my-crazy.webp",
-      verifyUrl: '',
-      description: "Participation certificate recognizing Pushkar's participation in Fund My Crazy: Grand Ideation Night, hosted by CampusCrew in recognition of a selected student idea.",
-      covers: ["Innovation", "Ideation", "Google Gemini"]
     }
   ] as Certificate[],
 
@@ -734,6 +913,12 @@ export const portfolioConfig = {
     resumeUrl: '',
     socials: [
       {
+        label: 'Email',
+        value: 'pushkarnpatil2009@gmail.com',
+        href: 'mailto:pushkarnpatil2009@gmail.com',
+        external: true
+      },
+      {
         label: 'LinkedIn',
         value: 'linkedin.com/in/pushkar-patil-229b6b40b',
         href: 'https://www.linkedin.com/in/pushkar-patil-229b6b40b/',
@@ -743,12 +928,6 @@ export const portfolioConfig = {
         label: 'GitHub',
         value: 'github.com/pushkarnpatil2009',
         href: 'https://github.com/pushkarnpatil2009',
-        external: true
-      },
-      {
-        label: 'Portfolio',
-        value: 'pushkar-patil-ai-ml-engineer-builde.vercel.app',
-        href: 'https://pushkar-patil-ai-ml-engineer-builde.vercel.app/',
         external: true
       },
       {
@@ -763,7 +942,7 @@ export const portfolioConfig = {
   closing: {
     name: 'Pushkar Patil',
     headline: 'Curious by nature. Building with purpose.',
-    subline: 'AI & Data Science · Zeal College of Engineering & Research, Pune',
+    subline: 'B.Tech AI & Data Science · Zeal College of Engineering & Research, Pune',
     instagram: ''
   }
 };

@@ -390,19 +390,19 @@ export const JourneySection: React.FC = () => {
   return (
     <>
       <section
-        id="journey"
+        id="education"
         ref={sectionRef}
         data-slide=""
         data-active={revealActive}
-        className="slide-section relative z-20 w-full pt-20 pb-10 px-6 sm:px-8 lg:px-12 bg-transparent"
+        className="slide-section relative z-20 w-full py-12 lg:!h-auto lg:!overflow-visible lg:py-16 px-6 sm:px-8 lg:px-12 bg-transparent"
       >
         <div className="max-w-7xl mx-auto w-full">
 
           {/* Section Header */}
           <SectionHeader
-            label="03. JOURNEY"
-            title="MY JOURNEY"
-            caption="EDUCATION & MILESTONES"
+            label="03. EDUCATION"
+            title="EDUCATION"
+            caption="ACADEMIC TIMELINE · CLASS X TO B.TECH AI & DATA SCIENCE"
           />
 
           {/* ── DESKTOP / TABLET: Wavy SVG Timeline (≥ 768px) ── */}

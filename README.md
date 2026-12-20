@@ -5,7 +5,7 @@ Personal portfolio website for **Pushkar Patil** — B.Tech Artificial Intellige
 ## Features
 
 - **Full-Screen Slide Navigation**: Smooth scroll-snap slides with a right-edge dot indicator and keyboard (`PageUp` / `PageDown` / Arrow) navigation.
-- **Projects**: Showcases Pushkar Career OS and Personal Portfolio Website with detail modals and live links.
+- **Projects**: Showcases Pushkar Career OS with detail modal and live links.
 - **Interactive Skills Arc**: Orbiting skill showcase across Programming, AI & Data Science, Web Development, and Tools & Platforms, paired with highlight stat tiles.
 - **Journey Timeline**: Wavy SVG milestone timeline with modal details.
 - **Experience**: Chronological horizontal timeline with detail modals (ready for future entries).
