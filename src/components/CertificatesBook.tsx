@@ -585,7 +585,7 @@ export const CertificatesBook: React.FC = () => {
                       </div>
 
                       <span className="relative z-10 font-mono text-xs uppercase tracking-[0.25em] text-[#F5F2ED]/80 mb-4">
-                        Vanshika Motwani
+                        Pushkar Patil
                       </span>
                       <div className="relative z-10 w-14 h-[1px] bg-[#C9A96A]/70 mb-5" />
                       <h3
@@ -795,7 +795,7 @@ export const CertificatesBook: React.FC = () => {
                   className="absolute left-0 top-0 bottom-0 w-3 bg-[#8B0D1A]"
                 />
                 <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#F5F2ED]/65 mb-4">
-                  Vanshika Motwani
+                  Pushkar Patil
                 </span>
                 <div className="w-12 h-[2px] bg-[#8B0D1A] mb-5" />
                 <h3 className="font-display font-black text-4xl uppercase tracking-tight text-[#F5F2ED]">
