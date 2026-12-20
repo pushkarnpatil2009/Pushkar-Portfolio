@@ -3,6 +3,7 @@ import { Mail, Code2, ArrowUp } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { portfolioConfig } from '../data/portfolioData';
 import { useSlideReveal } from '../hooks/useSlideReveal';
+import thankYouBanner from '../assets/images/thank_you_banner_1797770412443.jpg';
 
 export const ClosingSection: React.FC = () => {
   const { closing, contact, urls } = portfolioConfig;
@@ -75,7 +76,7 @@ export const ClosingSection: React.FC = () => {
       ref={sectionRef}
       data-slide=""
       data-active={revealActive}
-      className="slide-section relative z-20 w-full px-6 sm:px-8 lg:px-12 py-12 bg-transparent overflow-hidden"
+      className="slide-section relative z-20 w-full px-6 sm:px-8 lg:px-12 py-12 lg:!h-auto lg:!overflow-visible bg-transparent overflow-hidden"
     >
       <div className="max-w-7xl mx-auto w-full flex flex-col items-center justify-between min-h-[70dvh] relative">
         {/* Soft Crimson Radial Glow behind the name */}
@@ -184,6 +185,23 @@ export const ClosingSection: React.FC = () => {
           >
             {closing.subline}
           </p>
+
+          {/* Closing Thank You Visual */}
+          <figure
+            data-reveal=""
+            style={{ '--i': 9 } as React.CSSProperties}
+            className="mt-8 mb-6 w-full max-w-xl mx-auto rounded-2xl overflow-hidden border border-[#F5F2ED]/10 bg-[#0B0B0B] shadow-[0_20px_50px_rgba(139,13,26,0.22)]"
+          >
+            <img
+              src={thankYouBanner}
+              alt="Thank you for visiting Pushkar Patil's portfolio"
+              width={1280}
+              height={720}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="w-full h-auto aspect-video object-cover block"
+            />
+          </figure>
         </div>
 
         {/* Bottom Copyright & Back to Top */}
