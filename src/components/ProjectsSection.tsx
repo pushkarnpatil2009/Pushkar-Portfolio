@@ -226,7 +226,7 @@ export const ProjectsSection: React.FC = () => {
                   </div>
 
                   {/* Right Preview (5 cols) */}
-                  <div className="lg:col-span-5 relative rounded-xl overflow-hidden border border-[#F5F2ED]/10 group-hover:border-[#8B0D1A]/50 transition-colors shadow-2xl bg-[#0E0E0E] aspect-[16/10]">
+                  <div className="lg:col-span-5 relative rounded-xl overflow-hidden border border-[#F5F2ED]/10 group-hover:border-[#8B0D1A]/50 transition-colors shadow-2xl bg-[#0B0B0B] aspect-video">
                     {featuredProject.image && !brokenImages[featuredProject.id] ? (
                       <picture>
                         {featuredProject.imageWebp && (
@@ -235,10 +235,10 @@ export const ProjectsSection: React.FC = () => {
                         <img
                           src={featuredProject.image}
                           alt={`${featuredProject.title} preview`}
-                          width={1200}
-                          height={750}
+                          width={1280}
+                          height={720}
                           onError={() => markImageBroken(featuredProject.id)}
-                          className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
+                          className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500"
                           loading="lazy"
                         />
                       </picture>
@@ -432,7 +432,7 @@ export const ProjectsSection: React.FC = () => {
                   src={selectedProject.image}
                   alt={selectedProject.title}
                   onError={() => markImageBroken(selectedProject.id)}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               ) : (
                 <ProjectWireframePreview project={selectedProject} />

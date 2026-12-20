@@ -6,7 +6,7 @@ test('getBuddyReply answers project queries with Pushkar Career OS and upcoming 
   const careerOsReply = getBuddyReply('Tell me about Pushkar Career OS');
   assert.match(careerOsReply, /Pushkar Career OS/);
   assert.match(careerOsReply, /https:\/\/github\.com\/pushkarnpatil2009\/MAKE/);
-  assert.match(careerOsReply, /https:\/\/pushkarpatil09\.ai\.studio/);
+  assert.doesNotMatch(careerOsReply, /pushkarpatil09\.ai\.studio/);
 
   const projectsReply = getBuddyReply('What projects has Pushkar built?');
   assert.match(projectsReply, /Pushkar Career OS/);
@@ -44,7 +44,7 @@ test('getBuddyReply shares certificates count and verification links', () => {
 
 test('getBuddyReply provides contact links and unknown fallback cleanly', () => {
   const contactReply = getBuddyReply('How can I contact Pushkar?');
-  assert.match(contactReply, /pushkarnpatil2009@gmail\.com/);
+  assert.match(contactReply, /officialpushkar09@gmail\.com/);
   assert.match(contactReply, /linkedin\.com\/in\/pushkar-patil/);
 
   const fallback = getBuddyReply('xyzzy unknown prompt');

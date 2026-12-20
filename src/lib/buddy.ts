@@ -11,7 +11,7 @@ export function getBuddyReply(rawQuery: string): string {
     return [
       "Hi! I'm Pushkar's AI Buddy.",
       'You can ask me about:',
-      '• Featured project: Pushkar Career OS (https://pushkarpatil09.ai.studio)',
+      '• Featured project: Pushkar Career OS',
       '• Education: B.Tech AI & DS at Zeal College, Pune (Class XII 75%, Class X 91%)',
       '• Skills, 27 certificates, internship status, or contact info',
     ].join('\n');
@@ -54,9 +54,16 @@ export function getBuddyReply(rawQuery: string): string {
     return [
       `Featured Project: ${featured.title} (${featured.type})`,
       featured.summary,
-      `Live Demo: ${featured.liveUrl} | GitHub: ${featured.githubUrl}`,
+      [
+        featured.liveUrl ? `Live Demo: ${featured.liveUrl}` : '',
+        featured.githubUrl ? `GitHub: ${featured.githubUrl}` : '',
+      ]
+        .filter(Boolean)
+        .join(' | '),
       `Next Project: ${portfolioConfig.upcomingProject.title} — ${portfolioConfig.upcomingProject.message}`,
-    ].join('\n');
+    ]
+      .filter(Boolean)
+      .join('\n');
   }
 
   // Education / College / Zeal / B.Tech / 10th / 12th / Scores
@@ -142,7 +149,9 @@ export function getBuddyReply(rawQuery: string): string {
       `• Email: ${portfolioConfig.contact.email}`,
       `• LinkedIn: ${portfolioConfig.urls.linkedin}`,
       `• GitHub: ${portfolioConfig.urls.github}`,
-      `• Featured App (Pushkar Career OS): ${portfolioConfig.urls.careerOsLive}`,
+      ...(portfolioConfig.urls.careerOsLive
+        ? [`• Featured App (Pushkar Career OS): ${portfolioConfig.urls.careerOsLive}`]
+        : []),
     ].join('\n');
   }
 

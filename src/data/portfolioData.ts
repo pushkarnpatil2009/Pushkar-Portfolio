@@ -133,7 +133,7 @@ export const portfolioConfig = {
     name: 'Pushkar Patil',
     roleTagline: 'AI & ML Engineer',
     location: 'Pune, Maharashtra, India',
-    email: 'pushkarnpatil2009@gmail.com',
+    email: 'officialpushkar09@gmail.com',
     phone: '',
     summary:
       'First-year B.Tech student in Artificial Intelligence & Data Science at Zeal College of Engineering & Research, Pune (2026–Present). Focused on Python, C++, machine learning foundations, generative AI workflows, and modern web applications.',
@@ -162,7 +162,7 @@ export const portfolioConfig = {
     leetcode: '',
     resumePdf: '',
     careerOsGithub: 'https://github.com/pushkarnpatil2009/MAKE',
-    careerOsLive: 'https://pushkarpatil09.ai.studio'
+    careerOsLive: ''
   },
 
   editorialPillars: [
@@ -202,9 +202,7 @@ export const portfolioConfig = {
       category: 'AI / Machine Learning',
       isFeatured: true,
       githubUrl: 'https://github.com/pushkarnpatil2009/MAKE',
-      liveUrl: 'https://pushkarpatil09.ai.studio',
-      image: '/assets/projects/pushkar-career-os.png',
-      imageWebp: '/assets/projects/pushkar-career-os.webp',
+      image: '/assets/aistudio/Pushkar_Career_OS_Command_Center_ccdbc2a1.png',
       tags: ['Google AI Studio', 'AI Workflows', 'Progressive Web App', 'Service Worker', 'Web Notifications'],
       summary:
         'A personal AI-enabled workspace created to bring career planning, study planning and productivity workflows together. Includes an installable Progressive Web App experience and browser notification workflow to surface updates when the workspace opens.',
@@ -472,13 +470,6 @@ export const portfolioConfig = {
       handle: 'Pushkar Patil',
       note: 'Academic updates, certifications, and technical Pulse articles.',
       url: 'https://www.linkedin.com/in/pushkar-patil-229b6b40b/'
-    },
-    {
-      id: 'career-os',
-      platform: 'Google AI Studio App',
-      handle: 'Pushkar Career OS',
-      note: 'Live AI-enabled productivity and career workspace deployment.',
-      url: 'https://pushkarpatil09.ai.studio'
     }
   ] as ProfileLink[],
 
@@ -908,14 +899,14 @@ export const portfolioConfig = {
   experience: [] as ExperienceItem[],
 
   contact: {
-    email: 'pushkarnpatil2009@gmail.com',
+    email: 'officialpushkar09@gmail.com',
     formspreeId: '',
     resumeUrl: '',
     socials: [
       {
         label: 'Email',
-        value: 'pushkarnpatil2009@gmail.com',
-        href: 'mailto:pushkarnpatil2009@gmail.com',
+        value: 'officialpushkar09@gmail.com',
+        href: 'mailto:officialpushkar09@gmail.com',
         external: true
       },
       {
@@ -928,12 +919,6 @@ export const portfolioConfig = {
         label: 'GitHub',
         value: 'github.com/pushkarnpatil2009',
         href: 'https://github.com/pushkarnpatil2009',
-        external: true
-      },
-      {
-        label: 'Career OS',
-        value: 'pushkarpatil09.ai.studio',
-        href: 'https://pushkarpatil09.ai.studio',
         external: true
       }
     ]
