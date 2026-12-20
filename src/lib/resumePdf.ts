@@ -1,4 +1,4 @@
-import { portfolioConfig } from '../data/portfolioData';
+import { portfolioConfig } from '../data/portfolioData.ts';
 
 function toPdfAscii(input: string): string {
   return input

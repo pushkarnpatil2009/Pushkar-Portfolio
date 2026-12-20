@@ -1,9 +1,9 @@
 # Dependencies
-node_modules/
+/node_modules/
 
 # Build output
-dist/
-coverage/
+/dist/
+/coverage/
 
 # Local environment files (keep the example template)
 .env
@@ -13,8 +13,10 @@ coverage/
 # Logs and temporary files
 *.log
 npm-debug.log*
-.playwright-cli/
-data/
+/.playwright-cli/
+/data/
+!/src/data/
+!/src/data/**
 
 # Operating system files
 .DS_Store

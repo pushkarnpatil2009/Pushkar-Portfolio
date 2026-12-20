@@ -1,4 +1,4 @@
-import { getBuddyReply } from '../src/lib/buddy';
+import { getBuddyReply } from '../src/lib/buddy.ts';
 
 const DEFAULT_ALLOWED_ORIGINS = [
   'https://pushkar-patil.onrender.com',

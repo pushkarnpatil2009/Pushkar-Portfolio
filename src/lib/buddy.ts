@@ -1,4 +1,4 @@
-import { portfolioConfig } from '../data/portfolioData';
+import { portfolioConfig } from '../data/portfolioData.ts';
 
 export function getBuddyReply(rawQuery: string): string {
   const q = rawQuery.toLowerCase().trim();

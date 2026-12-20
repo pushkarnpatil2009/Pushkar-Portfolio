@@ -1,11 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { Request, Response } from 'express';
-import { validateContactSubmission } from '../src/lib/contactValidation';
+import { validateContactSubmission } from '../src/lib/contactValidation.ts';
 import {
   contactSecurityMiddleware,
   getAllowedContactOrigins,
-} from './middleware/contactSecurity';
+} from './middleware/contactSecurity.ts';
 
 export interface ApiRequest {
   method?: string;
