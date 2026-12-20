@@ -5,7 +5,7 @@ import { getBuddyReply } from './buddy.ts';
 test('getBuddyReply answers project queries with Pushkar Career OS and upcoming build', () => {
   const careerOsReply = getBuddyReply('Tell me about Pushkar Career OS');
   assert.match(careerOsReply, /Pushkar Career OS/);
-  assert.match(careerOsReply, /https:\/\/github\.com\/pushkarnpatil2009\/MAKE/);
+  assert.doesNotMatch(careerOsReply, /github\.com\/pushkarnpatil2009\/(MAKE|Pushkar-Portfolio)/);
   assert.doesNotMatch(careerOsReply, /pushkarpatil09\.ai\.studio/);
 
   const projectsReply = getBuddyReply('What projects has Pushkar built?');
