@@ -96,8 +96,8 @@ The portfolio presents this project through a summary and available project medi
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/pushkarnpatil2009/MAKE.git
-cd MAKE
+git clone https://github.com/pushkarnpatil2009/Pushkar-Portfolio.git
+cd Pushkar-Portfolio
 ```
 
 ### 2. Install dependencies
@@ -126,8 +126,14 @@ Available variables:
 |---|---|
 | `PORT` | Local Express server port |
 | `VITE_BUDDY_LLM` | Set to `true` to enable the optional server-side AI Buddy route; otherwise local responses are used |
-| `ANTHROPIC_API_KEY` | Server-side key for the optional Anthropic-powered route |
-| `ALLOWED_ORIGIN` | Optional origin restriction for the server |
+| `GEMINI_API_KEY` | Optional server-side key for Gemini-powered AI Buddy replies |
+| `ANTHROPIC_API_KEY` | Optional server-side key for Anthropic-powered replies |
+| `ALLOWED_ORIGIN` | Optional origin restriction for the server and API routes |
+| `RESEND_API_KEY` | Optional Resend API key for contact-form email delivery |
+| `RESEND_FROM_EMAIL` | Verified sender address used by Resend |
+| `CONTACT_TO_EMAIL` | Inbox that receives contact-form submissions |
+| `CONTACT_WEBHOOK_URL` | Optional webhook destination for contact submissions |
+| `FORMSPREE_ENDPOINT` | Optional Formspree relay endpoint (used when no webhook is set) |
 
 The default AI Buddy experience uses local portfolio data and does not require an API key. The optional LLM route requires a valid server-side provider key.
 
@@ -158,7 +164,7 @@ npm start
 ## Project Structure
 
 ```text
-MAKE/
+Pushkar-Portfolio/
 ├── .github/
 │   └── workflows/       # Automated build workflow
 ├── api/
@@ -220,7 +226,7 @@ To deploy:
 3. Add only the environment variables required for the selected features.
 4. Deploy and verify the health endpoint and portfolio in a browser.
 
-A Vercel-compatible configuration is also included. Hosting behavior should be verified against the selected provider's current settings.
+The repository includes a Render Blueprint. Configure any additional hosting provider separately using its current deployment requirements.
 
 ---
 
@@ -228,7 +234,7 @@ A Vercel-compatible configuration is also included. Hosting behavior should be v
 
 A GitHub Actions workflow is included to install dependencies and run the production build when source files are updated on `main`.
 
-The workflow also refreshes the generated `dist/` output. The generated output is deployment material, not the primary source of truth.
+The workflow checks the source with TypeScript and creates a production build in `dist/`. The generated output is deployment material, not the primary source of truth.
 
 ---
 
