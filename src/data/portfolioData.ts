@@ -365,6 +365,19 @@ export const portfolioConfig = {
 
   journey: [
     {
+      year: '2024',
+      title: 'Class 10 Completed',
+      board: 'Maharashtra State Board (SSC)',
+      score: '91%',
+      scoreLabel: 'Class X (SSC) score',
+      summary: 'Completed Class 10 under the Maharashtra State Board with 91%.',
+      facts: [
+        'Qualification: Secondary School Certificate (SSC).',
+        'Board: Maharashtra State Board.',
+        'Scored 91% in Class 10.'
+      ]
+    },
+    {
       year: '2026',
       title: 'Class 12 Completed',
       board: 'Maharashtra State Board (HSC)',
@@ -407,7 +420,7 @@ export const portfolioConfig = {
       id: 'certificate-01',
       title: "YUVA AI For All",
       issuer: "TCS iON / IndiaAI Mission",
-      date: "Oct 2026",
+      date: "Oct 23, 2026",
       category: "AI & Machine Learning",
       image: '/assets/certificates/yuva-ai-for-all-tcs.webp',
       verifyUrl: '',
@@ -451,7 +464,7 @@ export const portfolioConfig = {
       id: 'certificate-05',
       title: "Certificate of Participation in Main Quiz (15 Questions) of QuizOff 2026 by CampusCrew",
       issuer: "Unstop",
-      date: "Jun 2026",
+      date: "Jul 19, 2026",
       category: "Professional Development",
       image: '/assets/certificates/quizoff-2026.webp',
       verifyUrl: '',
@@ -528,7 +541,7 @@ export const portfolioConfig = {
       id: 'certificate-12',
       title: "Deploy Kubernetes Applications on Google Cloud",
       issuer: "Google",
-      date: "May 2026",
+      date: "May 30, 2026",
       category: "Cloud & DevOps",
       image: '/assets/certificates/google-deploy-kubernetes.webp',
       verifyUrl: '',
@@ -539,7 +552,7 @@ export const portfolioConfig = {
       id: 'certificate-13',
       title: "Introduction to Generative AI",
       issuer: "Google",
-      date: "May 2026",
+      date: "May 29, 2026",
       category: "AI & Machine Learning",
       image: '/assets/certificates/google-introduction-generative-ai.webp',
       verifyUrl: '',
