@@ -221,7 +221,7 @@ export default async function contactHandler(req: ApiRequest, res: ApiResponse) 
     }
   }
 
-  // 3. Server inbox fallback (always reliable even before configuring external mail keys)
+  // 3. Best-effort local inbox fallback. Hosts with ephemeral filesystems may not retain this data across restarts.
   await persistInquiry({
     id: inquiryId,
     name,
@@ -236,6 +236,6 @@ export default async function contactHandler(req: ApiRequest, res: ApiResponse) 
     ok: true,
     id: inquiryId,
     deliveredVia: 'inbox',
-    message: `Message saved on server (${inquiryId}). You can also send via Gmail below for instant inbox delivery.`,
+    message: `Message accepted by the temporary server inbox (${inquiryId}). For reliable delivery, also use the pre-filled Gmail draft below.`,
   });
 }
