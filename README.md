@@ -1,13 +1,14 @@
-# Vanshika Motwani — Portfolio
+# Pushkar Patil — Portfolio
 
-Personal portfolio website for **Vanshika Motwani** (Full-Stack Developer & CS Undergraduate at VIT Bhopal).
+Personal portfolio website for **Pushkar Patil** ().B.Tech Artificial Intelligence & Data Science
 
-**Live Site:** [https://vanshika-portfolio-hntx.onrender.com](https://vanshika-portfolio-hntx.onrender.com)
+Zeal College of Engineering & Research, Pune
+
 
 ## Features
 
 - **Full-Screen Slide Navigation**: Smooth scroll-snap slides with a right-edge dot indicator and keyboard (`PageUp` / `PageDown` / Arrow) navigation.
-- **Projects**: Featured flagship (**Vitalis**) and grid projects (**Hisaab360**, **Pothole Detection**, **Buildora**, **Parkinson's Disease Prediction**) with detail modals.
+- **Projects**: 
 - **Interactive Skills Arc**: Orbiting skill showcase across Languages, Frontend, Backend, Databases, AI/ML, Testing, and Tools, paired with highlight stat tiles.
 - **Journey Timeline**: Wavy SVG milestone timeline with modal details.
 - **Experience**: Chronological horizontal timeline with detail modals.
