@@ -32,16 +32,4 @@ npm run build
 NODE_ENV=production npm start
 ```
 
-## Deploy on Render
-
-1. Push this repository to GitHub.
-2. In the Render dashboard, click **New + → Blueprint** and select the repository (Render automatically detects `render.yaml`), **or** create a **Web Service** manually with:
-   - **Runtime**: `Node`
-   - **Build Command**: `npm install --include=dev && npm run build`
-   - **Start Command**: `npm start`
-   - **Health Check Path**: `/healthz`
-3. Optional environment variables (for LLM mode in AI Buddy):
-   - `NODE_ENV=production`
-   - `VITE_BUDDY_LLM=true`
-   - `ANTHROPIC_API_KEY=<your-anthropic-key>`
 
