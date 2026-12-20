@@ -32,7 +32,7 @@ I am a B.Tech student in **Artificial Intelligence & Data Science at Zeal Colleg
 
 **Visit:** [https://pushkar-patil.onrender.com/](https://pushkar-patil.onrender.com/)
 
-The public portfolio is the primary place to explore the current presentation. This repository contains the implementation.
+The public portfolio is the primary place to explore the current presentation. This repository contains the implementation. The separate Pushkar Career OS workspace is not linked as a public source repository.
 
 ---
 
@@ -81,7 +81,7 @@ The portfolio presents this project through a summary and available project medi
 - Git and GitHub
 - GitHub Actions
 - Render
-- Vercel configuration
+- Render Blueprint
 
 ---
 
