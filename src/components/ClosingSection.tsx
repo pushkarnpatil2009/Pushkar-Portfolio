@@ -107,13 +107,13 @@ export const ClosingSection: React.FC = () => {
                 className="block md:inline"
                 style={{ fontSize: 'clamp(3rem, 8.6vw, 8.2rem)' }}
               >
-                VANSHIKA{' '}
+                PUSHKAR{' '}
               </span>
               <span
                 className="block md:inline"
                 style={{ fontSize: 'clamp(3rem, 8.6vw, 8.2rem)' }}
               >
-                MOTWANI
+                PATIL
               </span>
             </span>
 
@@ -125,8 +125,8 @@ export const ClosingSection: React.FC = () => {
               } as React.CSSProperties}
               className="relative font-display font-black uppercase tracking-tight text-[#F5F2ED] leading-[0.92]"
             >
-              <span className="block md:inline">VANSHIKA </span>
-              <span className="block md:inline">MOTWANI</span>
+              <span className="block md:inline">PUSHKAR </span>
+              <span className="block md:inline">PATIL</span>
             </h2>
           </div>
 
