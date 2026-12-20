@@ -108,7 +108,7 @@ export const portfolioConfig = {
     name: 'Pushkar Patil',
     roleTagline: 'AI & ML Engineer',
     location: 'Pune, Maharashtra, India',
-    email: '',
+    email: 'pushkarnpatil2009@gmail.com',
     phone: '',
     summary:
       'First-year B.Tech student in Artificial Intelligence and Data Science at Zeal College of Engineering & Research, Pune. Interested in building practical AI-powered products and web applications, while developing foundations in Python, C++, machine learning, data analysis and full-stack development.',
@@ -133,12 +133,12 @@ export const portfolioConfig = {
 
   urls: {
     github: 'https://github.com/pushkarnpatil2009',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/pushkar-patil-229b6b40b/',
     leetcode: '',
     resumePdf: '',
-    careerOsGithub: '',
+    careerOsGithub: 'https://github.com/pushkarnpatil2009/MAKE',
     careerOsLive: 'https://pushkarpatil09.ai.studio',
-    portfolioGithub: '',
+    portfolioGithub: 'https://github.com/pushkarnpatil2009/MAKE',
     portfolioLive: 'https://pushkar-patil-ai-ml-engineer-builde.vercel.app/'
   },
 
@@ -178,7 +178,7 @@ export const portfolioConfig = {
       type: 'AI Productivity Application',
       category: 'AI / Machine Learning',
       isFeatured: true,
-      githubUrl: '',
+      githubUrl: 'https://github.com/pushkarnpatil2009/MAKE',
       liveUrl: 'https://pushkarpatil09.ai.studio',
       image: '/assets/projects/pushkar-career-os.png',
       imageWebp: '/assets/projects/pushkar-career-os.webp',
@@ -199,7 +199,7 @@ export const portfolioConfig = {
       type: 'Personal Website',
       category: 'Web Application',
       isFeatured: false,
-      githubUrl: '',
+      githubUrl: 'https://github.com/pushkarnpatil2009/MAKE',
       liveUrl: 'https://pushkar-patil-ai-ml-engineer-builde.vercel.app/',
       image: '/assets/projects/pushkar-portfolio.png',
       imageWebp: '/assets/projects/pushkar-portfolio.webp',
@@ -222,6 +222,12 @@ export const portfolioConfig = {
     summary:
       'First-year B.Tech student building foundations in programming, mathematics, data science and artificial intelligence while developing practical projects.',
     schooling: [
+      {
+        level: 'CLASS X (SECONDARY)',
+        board: 'Maharashtra State Board (SSC)',
+        year: '2024',
+        score: '91%'
+      },
       {
         level: 'CLASS XII (HIGHER SECONDARY)',
         board: 'Maharashtra State Board (HSC)',
@@ -396,15 +402,286 @@ export const portfolioConfig = {
     }
   ] as JourneyEntry[],
 
-  certificates: [] as Certificate[],
+  certificates: [
+    {
+      id: 'certificate-01',
+      title: "YUVA AI For All",
+      issuer: "TCS iON / IndiaAI Mission",
+      date: "Oct 2026",
+      category: "AI & Machine Learning",
+      image: '',
+      verifyUrl: '',
+      description: "Completed the YUVA AI For All course offered by the IndiaAI Mission through TCS iON.",
+      covers: []
+    },
+    {
+      id: 'certificate-02',
+      title: "Yuva AI for All",
+      issuer: "NIELIT",
+      date: "Sep 2026",
+      category: "AI & Machine Learning",
+      image: '',
+      verifyUrl: '',
+      description: "Certificate of completion. Credential ID: 2026092776229992-112459.",
+      covers: []
+    },
+    {
+      id: 'certificate-03',
+      title: "AI Appreciate Badge - AI For All",
+      issuer: "Intel",
+      date: "Jul 2026",
+      category: "AI & Machine Learning",
+      image: '',
+      verifyUrl: '',
+      description: "Intel AI For All badge.",
+      covers: []
+    },
+    {
+      id: 'certificate-04',
+      title: "AI Aware Badge - AI For All",
+      issuer: "Intel",
+      date: "Jul 2026",
+      category: "AI & Machine Learning",
+      image: '',
+      verifyUrl: '',
+      description: "Intel AI For All badge.",
+      covers: []
+    },
+    {
+      id: 'certificate-05',
+      title: "Certificate of Participation in Main Quiz (15 Questions) of QuizOff 2026 by CampusCrew",
+      issuer: "Unstop",
+      date: "Jun 2026",
+      category: "Professional Development",
+      image: '',
+      verifyUrl: '',
+      description: "Participation certificate. Credential ID: 2d4186ac-6c1c-4869-a46c-01d7bcccc115.",
+      covers: []
+    },
+    {
+      id: 'certificate-06',
+      title: "AI Skills Fest 2026",
+      issuer: "Microsoft",
+      date: "Jun 2026",
+      category: "AI & Machine Learning",
+      image: '',
+      verifyUrl: '',
+      description: "Microsoft-issued AI Skills Fest 2026 credential.",
+      covers: []
+    },
+    {
+      id: 'certificate-07',
+      title: "Color Your Skills",
+      issuer: "Google Cloud Skills Boost",
+      date: "Mar 2025",
+      category: "Cloud & DevOps",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: 14322628.",
+      covers: []
+    },
+    {
+      id: 'certificate-08',
+      title: "Skills Boost Arcade Trivia March 2025 Week 1",
+      issuer: "Google Cloud Skills Boost",
+      date: "Mar 2025",
+      category: "Cloud & DevOps",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: 14506230.",
+      covers: []
+    },
+    {
+      id: 'certificate-09',
+      title: "Work Meets Play: Expressive Efficiency",
+      issuer: "Google Cloud Skills Boost",
+      date: "May 2026",
+      category: "Professional Development",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: 24543853.",
+      covers: []
+    },
+    {
+      id: 'certificate-10',
+      title: "Arcade Adventure: Modern App Deployment",
+      issuer: "Google Cloud Skills Boost",
+      date: "May 2026",
+      category: "Cloud & DevOps",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: 24549624.",
+      covers: []
+    },
+    {
+      id: 'certificate-11',
+      title: "Manage Data Models in Looker",
+      issuer: "Google",
+      date: "Jun 2026",
+      category: "Data Analytics",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: 24619269.",
+      covers: []
+    },
+    {
+      id: 'certificate-12',
+      title: "Deploy Kubernetes Applications on Google Cloud",
+      issuer: "Google",
+      date: "May 2026",
+      category: "Cloud & DevOps",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: 24543925.",
+      covers: []
+    },
+    {
+      id: 'certificate-13',
+      title: "Introduction to Generative AI",
+      issuer: "Google",
+      date: "May 2026",
+      category: "AI & Machine Learning",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: 24508712.",
+      covers: []
+    },
+    {
+      id: 'certificate-14',
+      title: "Google AI Essentials Specialization",
+      issuer: "Google",
+      date: "May 2026",
+      category: "AI & Machine Learning",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: JLTL2QK83A6J.",
+      covers: []
+    },
+    {
+      id: 'certificate-15',
+      title: "Stay Ahead of the AI Curve",
+      issuer: "Google",
+      date: "May 2026",
+      category: "AI & Machine Learning",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: LWXUZ84A57UH.",
+      covers: []
+    },
+    {
+      id: 'certificate-16',
+      title: "Use AI Responsibly",
+      issuer: "Google",
+      date: "May 2026",
+      category: "AI & Machine Learning",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: K0L99KJK6FB6.",
+      covers: []
+    },
+    {
+      id: 'certificate-17',
+      title: "Discover the Art of Prompting",
+      issuer: "Google",
+      date: "May 2026",
+      category: "Prompt Engineering",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: 0SRZSL9I7L1I.",
+      covers: []
+    },
+    {
+      id: 'certificate-18',
+      title: "Maximize Productivity With AI Tools",
+      issuer: "Google",
+      date: "May 2026",
+      category: "Professional Development",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: CNKSZVTAV6QG.",
+      covers: []
+    },
+    {
+      id: 'certificate-19',
+      title: "Introduction to AI",
+      issuer: "Google",
+      date: "May 2026",
+      category: "AI & Machine Learning",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: 8TDXII1L7VN0.",
+      covers: []
+    },
+    {
+      id: 'certificate-20',
+      title: "Google Prompting Essentials",
+      issuer: "Google",
+      date: "May 2026",
+      category: "Prompt Engineering",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: E55K8UN1YD9M.",
+      covers: []
+    },
+    {
+      id: 'certificate-21',
+      title: "Use AI as a Creative or Expert Partner",
+      issuer: "Google",
+      date: "May 2026",
+      category: "Prompt Engineering",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: O0R32V4PHL1D.",
+      covers: []
+    },
+    {
+      id: 'certificate-22',
+      title: "Speed Up Data Analysis and Presentation Building",
+      issuer: "Google",
+      date: "May 2026",
+      category: "Data Analytics",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: RQJU8JH20R8D.",
+      covers: []
+    },
+    {
+      id: 'certificate-23',
+      title: "Design Prompts for Everyday Work Tasks",
+      issuer: "Google",
+      date: "May 2026",
+      category: "Prompt Engineering",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: 783C22IK08YM.",
+      covers: []
+    },
+    {
+      id: 'certificate-24',
+      title: "Start Writing Prompts Like a Pro",
+      issuer: "Google",
+      date: "May 2026",
+      category: "Prompt Engineering",
+      image: '',
+      verifyUrl: '',
+      description: "Credential ID: K7UFTP90V5TT.",
+      covers: []
+    }
+  ] as Certificate[],
 
   experience: [] as ExperienceItem[],
 
   contact: {
-    email: '',
+    email: 'pushkarnpatil2009@gmail.com',
     formspreeId: '',
     resumeUrl: '',
     socials: [
+      {
+        label: 'LinkedIn',
+        value: 'linkedin.com/in/pushkar-patil-229b6b40b',
+        href: 'https://www.linkedin.com/in/pushkar-patil-229b6b40b/',
+        external: true
+      },
       {
         label: 'GitHub',
         value: 'github.com/pushkarnpatil2009',
