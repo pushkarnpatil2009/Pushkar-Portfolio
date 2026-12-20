@@ -1,23 +1,24 @@
-# Vanshika Motwani — Portfolio
+# Pushkar Patil — Portfolio
 
-Personal portfolio website for **Vanshika Motwani** (Full-Stack Developer & CS Undergraduate at VIT Bhopal).
-
-**Live Site:** [https://vanshika-portfolio-hntx.onrender.com](https://vanshika-portfolio-hntx.onrender.com)
+Personal portfolio website for **Pushkar Patil**, a B.Tech Artificial Intelligence & Data Science student at Zeal College of Engineering & Research, Pune.
 
 ## Features
 
-- **Full-Screen Slide Navigation**: Smooth scroll-snap slides with a right-edge dot indicator and keyboard (`PageUp` / `PageDown` / Arrow) navigation.
-- **Projects**: Featured flagship (**Vitalis**) and grid projects (**Hisaab360**, **Pothole Detection**, **Buildora**, **Parkinson's Disease Prediction**) with detail modals.
-- **Interactive Skills Arc**: Orbiting skill showcase across Languages, Frontend, Backend, Databases, AI/ML, Testing, and Tools, paired with highlight stat tiles.
-- **Journey Timeline**: Wavy SVG milestone timeline with modal details.
-- **Experience**: Chronological horizontal timeline with detail modals.
-- **Certificates Book**: Interactive 3D hardcover book with 10 certificates and a full-screen lightbox.
-- **Contact & AI Buddy**: Validated contact form (Formspree + Gmail fallback), resume view/download, and an interactive **AI Buddy** chat widget.
+- Full-screen slide navigation with smooth scroll snapping and keyboard navigation.
+- Project showcase with interactive project details.
+- Interactive skills visualization.
+- Journey timeline with milestone details.
+- Experience timeline.
+- Interactive 3D certificates book and certificate lightbox.
+- Contact form and AI Buddy chat widget.
+- Responsive layouts and motion preferences.
 
 ## Tech Stack
 
-- **Frontend**: React, TypeScript, Vite, Tailwind CSS, Lucide React, React Icons
-- **Deployment**: Render
+- React 19, TypeScript and Vite
+- Tailwind CSS
+- Lucide React and React Icons
+- Lenis smooth scrolling
 
 ## Local Development
 
@@ -26,8 +27,9 @@ npm install
 npm run dev
 ```
 
-## Build
+## Production Build
 
 ```bash
 npm run build
+npm run preview
 ```
