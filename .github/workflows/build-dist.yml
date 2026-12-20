@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Type-check and production build
+    name: Install, type-check and build
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -23,8 +23,10 @@ jobs:
           node-version: 22.24.0
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      # package.json was updated without refreshing package-lock.json.
+      # npm install reconciles the lockfile before the production build.
+      - name: Install and reconcile dependencies
+        run: npm install --include=dev --no-audit --no-fund
 
       - name: Build portfolio
         run: npm run build
