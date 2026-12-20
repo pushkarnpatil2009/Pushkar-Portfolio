@@ -21,12 +21,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22.24.0
-          cache: npm
 
-      # package.json was updated without refreshing package-lock.json.
-      # npm install reconciles the lockfile before the production build.
-      - name: Install and reconcile dependencies
-        run: npm install --include=dev --no-audit --no-fund
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
 
       - name: Build portfolio
-        run: npm run build
+        run: bun run build
