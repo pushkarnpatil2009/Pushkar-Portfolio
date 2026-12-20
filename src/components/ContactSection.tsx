@@ -13,12 +13,15 @@ import { portfolioConfig } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 import { useSlideReveal } from '../hooks/useSlideReveal';
 import { ResumeModal } from './ResumeModal';
+import { validateContactSubmission } from '../lib/contactValidation';
+import { downloadResumePdf } from '../lib/resumePdf';
 
 export const ContactSection: React.FC = () => {
   const { contact } = portfolioConfig;
   const [reducedMotion, setReducedMotion] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const formStartedAtRef = useRef<number>(Date.now());
   const revealActive = useSlideReveal(sectionRef);
 
   const [name, setName] = useState('');
@@ -67,25 +70,41 @@ export const ContactSection: React.FC = () => {
         return <Briefcase className="w-4 h-4" />;
       case 'github':
         return <SiGithub className="w-4 h-4" />;
+      case 'instagram':
+        return (
+          <svg
+            className="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+          </svg>
+        );
       default:
         return <Code2 className="w-4 h-4" />;
     }
   };
 
-  const validate = () => {
-    const nextErrors: { name?: string; email?: string; message?: string } = {};
-    if (!name.trim()) {
-      nextErrors.name = 'Name is required.';
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email.trim() || !emailRegex.test(email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.';
-    }
-    if (message.trim().length < 10) {
-      nextErrors.message = 'Message must be at least 10 characters.';
-    }
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
+  const buildGmailDraftHref = (
+    senderName: string,
+    senderEmail: string,
+    subj: string,
+    msg: string
+  ) => {
+    const mailSubject = encodeURIComponent(
+      subj.trim() || `Portfolio Inquiry from ${senderName.trim()}`
+    );
+    const mailBody = encodeURIComponent(
+      `Name: ${senderName.trim()}\nEmail: ${senderEmail.trim()}\n\n${msg.trim()}`
+    );
+    return `${gmailBaseUrl}&su=${mailSubject}&body=${mailBody}`;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -93,71 +112,100 @@ export const ContactSection: React.FC = () => {
     setStatus(null);
     setComposeHref('');
 
-    if (honeypot.trim()) {
+    const validation = validateContactSubmission({
+      name,
+      email,
+      subject,
+      message,
+      website: honeypot,
+    });
+
+    if (validation.isSpam) {
       return;
     }
 
-    if (!validate()) {
+    if (!validation.ok || !validation.data) {
+      setErrors({
+        name: validation.errors.name,
+        email: validation.errors.email,
+        message: validation.errors.message,
+      });
       return;
     }
 
-    if (contact.formspreeId) {
-      setSending(true);
-      try {
-        const res = await fetch(
-          `https://formspree.io/f/${contact.formspreeId}`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
-            body: JSON.stringify({
-              name: name.trim(),
-              email: email.trim(),
-              subject: subject.trim() || 'Portfolio Inquiry',
-              message: message.trim(),
-            }),
-          }
-        );
+    setErrors({});
+    const clean = validation.data;
+    const draftUrl = buildGmailDraftHref(clean.name, clean.email, clean.subject, clean.message);
 
-        if (res.ok) {
-          setStatus({
-            type: 'success',
-            text: 'Thanks, your message is on its way.',
-          });
-          setName('');
-          setEmail('');
-          setSubject('');
-          setMessage('');
-          setErrors({});
-        } else {
-          setStatus({
-            type: 'error',
-            text: `Something went wrong. Please email me directly at ${contact.email}.`,
-          });
+    setSending(true);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: clean.name,
+          email: clean.email,
+          subject: clean.subject,
+          message: clean.message,
+          website: honeypot,
+          formStartedAt: formStartedAtRef.current,
+        }),
+      });
+
+      const data = await res.json().catch(() => null);
+
+      if (res.ok && data?.ok) {
+        setStatus({
+          type: 'success',
+          text:
+            data.message ||
+            'Your message has been received. Pushkar will reply to your email soon.',
+        });
+        if (data.deliveredVia === 'inbox') {
+          setComposeHref(draftUrl);
         }
-      } catch {
+        setName('');
+        setEmail('');
+        setSubject('');
+        setMessage('');
+        formStartedAtRef.current = Date.now();
+      } else if (res.status === 429) {
+        const retryHeader = res.headers.get('Retry-After');
+        const waitSec =
+          typeof data?.retryAfterSec === 'number'
+            ? data.retryAfterSec
+            : retryHeader
+              ? Number.parseInt(retryHeader, 10)
+              : null;
+        setComposeHref(draftUrl);
         setStatus({
           type: 'error',
-          text: `Unable to send right now. Please email me directly at ${contact.email}.`,
+          text:
+            data?.error ||
+            (waitSec && Number.isFinite(waitSec)
+              ? `Too many requests right now. Please wait ${waitSec}s or use the Gmail draft link.`
+              : `Too many requests right now. Please wait a moment or email ${contact.email}.`),
         });
-      } finally {
-        setSending(false);
+      } else {
+        setComposeHref(draftUrl);
+        setStatus({
+          type: 'error',
+          text:
+            data?.error ||
+            `Could not submit automatically right now. Open a pre-filled Gmail draft or email ${contact.email}.`,
+        });
       }
-    } else {
-      const mailSubject = encodeURIComponent(
-        subject.trim() || `Portfolio Inquiry from ${name.trim()}`
-      );
-      const mailBody = encodeURIComponent(
-        `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
-      );
-      const url = `${gmailBaseUrl}&su=${mailSubject}&body=${mailBody}`;
-      setComposeHref(url);
+    } catch {
+      setComposeHref(draftUrl);
       setStatus({
-        type: 'info',
-        text: 'Draft ready — click Open Email Draft below or use your default mail app.',
+        type: 'error',
+        text: `Unable to reach the server right now. Open a pre-filled Gmail draft or email ${contact.email}.`,
       });
+    } finally {
+      setSending(false);
     }
   };
 
@@ -168,7 +216,7 @@ export const ContactSection: React.FC = () => {
         ref={sectionRef}
         data-slide=""
         data-active={revealActive}
-        className="slide-section relative z-20 w-full py-12 lg:!h-auto lg:!overflow-visible lg:py-16 px-6 sm:px-8 lg:px-12 bg-transparent"
+        className="slide-section relative z-20 w-full py-10 lg:!h-auto lg:!overflow-visible lg:py-12 px-6 sm:px-8 lg:px-12 bg-transparent"
       >
         <div className="max-w-7xl mx-auto w-full">
           <SectionHeader
@@ -177,14 +225,14 @@ export const ContactSection: React.FC = () => {
             caption="OPEN TO INTERNSHIPS & COLLABORATIVE PROJECTS"
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
             {/* Left Column */}
             <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
                 <p
                   data-reveal=""
                   style={{ '--i': 4 } as React.CSSProperties}
-                  className="font-sans text-sm sm:text-base text-[#F5F2ED]/85 leading-relaxed mb-6"
+                  className="font-sans text-sm sm:text-base text-[#F5F2ED]/85 leading-relaxed mb-5"
                 >
                   I&apos;m actively looking to contribute to practical AI, machine learning, and web software projects or internships. Reach out directly anytime.
                 </p>
@@ -192,7 +240,7 @@ export const ContactSection: React.FC = () => {
                 <div
                   data-reveal=""
                   style={{ '--i': 6 } as React.CSSProperties}
-                  className="inline-flex items-center gap-2.5 mb-7 px-3.5 py-2 rounded-full border border-[#F5F2ED]/10 bg-[#111]"
+                  className="inline-flex items-center gap-2.5 mb-6 px-3.5 py-2 rounded-full border border-[#F5F2ED]/10 bg-[#111]"
                 >
                   <span
                     className={`w-2 h-2 rounded-full bg-[#E03A4E] ${
@@ -204,7 +252,7 @@ export const ContactSection: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="space-y-3 mb-7">
+                <div className="space-y-3 mb-6">
                   {contact.socials.map((item, sIdx) => {
                     const isEmail = item.label.toLowerCase() === 'email';
                     const href = isEmail ? `mailto:${contact.email}` : item.href;
@@ -250,7 +298,7 @@ export const ContactSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Resume Summary / PDF */}
+              {/* Resume Summary / One-Click PDF */}
               <div className="flex flex-wrap items-center gap-3">
                 {contact.resumeUrl ? (
                   <a
@@ -263,14 +311,24 @@ export const ContactSection: React.FC = () => {
                     DOWNLOAD RESUME
                   </a>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => setResumeOpen(true)}
-                    className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl border border-[#F5F2ED]/20 hover:border-[#8B0D1A] bg-[#111] hover:bg-[#8B0D1A]/15 text-[#F5F2ED] font-mono text-xs uppercase tracking-widest font-semibold transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    <FileText className="w-4 h-4 text-[#E03A4E]" />
-                    VIEW / PRINT RESUME
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => downloadResumePdf()}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#8B0D1A] hover:bg-[#A8111F] text-[#F5F2ED] font-mono text-xs uppercase tracking-widest font-semibold transition-colors cursor-pointer whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>DOWNLOAD RESUME PDF</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setResumeOpen(true)}
+                      className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-[#F5F2ED]/20 hover:border-[#8B0D1A] bg-[#111] hover:bg-[#8B0D1A]/15 text-[#F5F2ED] font-mono text-xs uppercase tracking-widest font-semibold transition-colors cursor-pointer whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+                    >
+                      <FileText className="w-4 h-4 text-[#E03A4E]" />
+                      <span>PREVIEW RESUME</span>
+                    </button>
+                  </>
                 )}
               </div>
             </div>
@@ -385,7 +443,7 @@ export const ContactSection: React.FC = () => {
                     disabled={sending}
                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#8B0D1A] hover:bg-[#A8111F] disabled:opacity-50 text-[#F5F2ED] font-mono text-xs uppercase tracking-widest font-semibold transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <span>{sending ? 'SENDING...' : 'PREPARE MESSAGE'}</span>
+                    <span>{sending ? 'SENDING...' : 'SEND MESSAGE'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
 

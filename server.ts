@@ -3,6 +3,9 @@ import path from 'node:path';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import chatHandler from './api/chat.ts';
+import contactHandler from './api/contact.ts';
+import { contactSecurityMiddleware } from './api/middleware/contactSecurity.ts';
+import { generateResumePdfBytes } from './src/lib/resumePdf.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
@@ -16,9 +19,42 @@ async function startServer() {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
 
+  // Baseline security headers (preserve iframe embed compatibility)
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
+
   // Render health check endpoint
   app.get('/healthz', (_req: Request, res: Response) => {
-    res.status(200).json({ status: 'ok' });
+    res.status(200).json({
+      status: 'ok',
+      uptimeSec: Math.round(process.uptime()),
+      contactEmailConfigured: Boolean(
+        process.env.RESEND_API_KEY ||
+          process.env.CONTACT_WEBHOOK_URL ||
+          process.env.FORMSPREE_ENDPOINT
+      ),
+    });
+  });
+
+  // One-click PDF resume download route
+  app.get('/api/resume.pdf', (_req: Request, res: Response) => {
+    try {
+      const pdfBytes = generateResumePdfBytes();
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', 'attachment; filename="Pushkar_Patil_Resume.pdf"');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.status(200).send(Buffer.from(pdfBytes));
+    } catch {
+      res.status(500).json({ error: 'Unable to generate resume PDF' });
+    }
+  });
+
+  // Portfolio Contact API endpoint with IP rate limiting & spam protection middleware
+  app.all('/api/contact', ...contactSecurityMiddleware, async (req: Request, res: Response) => {
+    await contactHandler(req, res);
   });
 
   // Portfolio AI Buddy API endpoint
@@ -53,10 +89,7 @@ async function startServer() {
 
     // SPA fallback for non-API GET/HEAD requests
     app.use((req: Request, res: Response, next: NextFunction) => {
-      if (
-        (req.method === 'GET' || req.method === 'HEAD') &&
-        !req.path.startsWith('/api/')
-      ) {
+      if ((req.method === 'GET' || req.method === 'HEAD') && !req.path.startsWith('/api/')) {
         return res.sendFile(indexHtmlPath);
       }
       return next();
@@ -69,6 +102,14 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   }
+
+  // Handle malformed JSON payloads cleanly
+  app.use((err: Error, _req: Request, res: Response, next: NextFunction) => {
+    if (err instanceof SyntaxError && 'body' in err) {
+      return res.status(400).json({ ok: false, error: 'Invalid JSON request body' });
+    }
+    return next(err);
+  });
 
   const server = app.listen(PORT, HOST, () => {
     console.log(`Server listening on http://${HOST}:${PORT}`);

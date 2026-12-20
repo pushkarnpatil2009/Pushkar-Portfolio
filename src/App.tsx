@@ -27,6 +27,7 @@ const SLIDES = [
 
 export const App: React.FC = () => {
   const [activeSlide, setActiveSlide] = useState('hero');
+  const [buddyOpen, setBuddyOpen] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -90,7 +91,7 @@ export const App: React.FC = () => {
 
       <CustomCursor />
       <BackgroundFX />
-      <Navbar />
+      <Navbar onOpenAiBuddy={() => setBuddyOpen(true)} />
 
       {/* Right-edge Vertical Dot Indicator */}
       <nav
@@ -127,7 +128,7 @@ export const App: React.FC = () => {
         <ContactSection />
         <ClosingSection />
       </main>
-      <AiBuddy />
+      <AiBuddy isOpen={buddyOpen} onOpenChange={setBuddyOpen} />
     </div>
   );
 };

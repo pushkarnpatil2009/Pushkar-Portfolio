@@ -46,6 +46,10 @@ test('getBuddyReply provides contact links and unknown fallback cleanly', () => 
   const contactReply = getBuddyReply('How can I contact Pushkar?');
   assert.match(contactReply, /officialpushkar09@gmail\.com/);
   assert.match(contactReply, /linkedin\.com\/in\/pushkar-patil/);
+  assert.match(contactReply, /instagram\.com\/pushkar_patil95/);
+
+  const instaReply = getBuddyReply('Share his Instagram');
+  assert.match(instaReply, /instagram\.com\/pushkar_patil95/);
 
   const fallback = getBuddyReply('xyzzy unknown prompt');
   assert.match(fallback, /Pushkar Career OS/);

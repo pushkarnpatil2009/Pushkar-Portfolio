@@ -1,6 +1,20 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { portfolioConfig, Project } from '../data/portfolioData';
-import { ArrowUpRight, ExternalLink, X, ShieldAlert, Sparkles, Layers, Bell, Cpu } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ExternalLink,
+  X,
+  ShieldAlert,
+  Sparkles,
+  Layers,
+  Bell,
+  Cpu,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  CheckCircle2,
+} from 'lucide-react';
 import { useSlideReveal } from '../hooks/useSlideReveal';
 
 const GithubIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
@@ -15,7 +29,6 @@ const GithubIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' })
 
 const ProjectWireframePreview: React.FC<{ project: Project }> = ({ project }) => (
   <div className="w-full h-full flex flex-col justify-between p-5 sm:p-6 bg-gradient-to-br from-[#19090B] via-[#101010] to-[#0B0B0B] relative overflow-hidden">
-    {/* Subtle grid lines */}
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 opacity-20"
@@ -25,7 +38,6 @@ const ProjectWireframePreview: React.FC<{ project: Project }> = ({ project }) =>
         backgroundSize: '28px 28px',
       }}
     />
-    {/* Header bar mockup */}
     <div className="relative z-10 flex items-center justify-between border-b border-[#F5F2ED]/10 pb-3">
       <div className="flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-[#E03A4E]" />
@@ -38,7 +50,6 @@ const ProjectWireframePreview: React.FC<{ project: Project }> = ({ project }) =>
       </span>
     </div>
 
-    {/* Wireframe Feature Modules */}
     <div className="relative z-10 grid grid-cols-3 gap-2.5 my-3">
       <div className="rounded-lg border border-[#8B0D1A]/35 bg-[#150A0C]/80 p-2.5">
         <Sparkles className="w-3.5 h-3.5 text-[#E03A4E] mb-1.5" />
@@ -60,7 +71,6 @@ const ProjectWireframePreview: React.FC<{ project: Project }> = ({ project }) =>
       </div>
     </div>
 
-    {/* Bottom title */}
     <div className="relative z-10">
       <p className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#F5F2ED] leading-none">
         {project.title}
@@ -71,6 +81,382 @@ const ProjectWireframePreview: React.FC<{ project: Project }> = ({ project }) =>
     </div>
   </div>
 );
+
+interface ProjectModalProps {
+  project: Project;
+  brokenImage: boolean;
+  onMarkBroken: (id: string) => void;
+  onClose: () => void;
+}
+
+const ProjectDetailModal: React.FC<ProjectModalProps> = ({
+  project,
+  brokenImage,
+  onMarkBroken,
+  onClose,
+}) => {
+  const steps = project.walkthrough ?? [];
+  const [stepIdx, setStepIdx] = useState(0);
+  const [activeTab, setActiveTab] = useState<'walkthrough' | 'preview'>(
+    steps.length > 0 ? 'walkthrough' : 'preview'
+  );
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setStepIdx(0);
+    setActiveTab(steps.length > 0 ? 'walkthrough' : 'preview');
+  }, [project.id, steps.length]);
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (steps.length > 0 && activeTab === 'walkthrough') {
+        if (e.key === 'ArrowRight') {
+          setStepIdx((prev) => Math.min(prev + 1, steps.length - 1));
+          return;
+        }
+        if (e.key === 'ArrowLeft') {
+          setStepIdx((prev) => Math.max(prev - 1, 0));
+          return;
+        }
+      }
+      if (e.key === 'Tab' && panelRef.current) {
+        const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+          'button:not(:disabled), [href], [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [onClose, steps.length, activeTab]);
+
+  const activeStep = steps[stepIdx];
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${project.title} interactive details`}
+      className="fixed inset-0 z-[1050] flex items-start justify-center overflow-y-auto p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
+      onClick={onClose}
+    >
+      <div
+        ref={panelRef}
+        className="relative w-full max-w-4xl my-auto rounded-2xl border border-[#8B0D1A]/50 bg-[#111] p-5 sm:p-7 shadow-[0_25px_60px_rgba(0,0,0,0.9)]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          ref={closeBtnRef}
+          type="button"
+          onClick={onClose}
+          className="absolute top-5 right-5 p-2 rounded-full bg-[#1C1C1C] hover:bg-[#8B0D1A] text-[#F5F2ED] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+          aria-label="Close project modal"
+        >
+          <X className="w-5 h-5" />
+        </button>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 pr-12 mb-3">
+          <div className="flex items-center gap-3">
+            <span className="font-display font-black text-3xl text-[#E03A4E]">
+              {project.number}
+            </span>
+            <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E]">
+              {project.type}
+            </span>
+          </div>
+
+          {steps.length > 0 && (
+            <div className="inline-flex items-center p-1 rounded-full border border-[#F5F2ED]/15 bg-[#0B0B0B]">
+              <button
+                type="button"
+                onClick={() => setActiveTab('walkthrough')}
+                className={`px-3.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
+                  activeTab === 'walkthrough'
+                    ? 'bg-[#8B0D1A] text-[#F5F2ED] font-semibold'
+                    : 'text-[#F5F2ED]/65 hover:text-[#F5F2ED]'
+                }`}
+              >
+                Module Tour ({steps.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('preview')}
+                className={`px-3.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
+                  activeTab === 'preview'
+                    ? 'bg-[#8B0D1A] text-[#F5F2ED] font-semibold'
+                    : 'text-[#F5F2ED]/65 hover:text-[#F5F2ED]'
+                }`}
+              >
+                Full Screenshot
+              </button>
+            </div>
+          )}
+        </div>
+
+        <h3 className="font-display font-black text-3xl sm:text-4xl text-[#F5F2ED] uppercase tracking-tight mb-1.5">
+          {project.title}
+        </h3>
+        <p className="text-sm text-[#F5F2ED]/75 mb-5 leading-relaxed">{project.tagline}</p>
+
+        {/* Interactive Walkthrough Explorer */}
+        {steps.length > 0 && activeTab === 'walkthrough' && activeStep ? (
+          <div className="mb-6 rounded-2xl border border-[#8B0D1A]/35 bg-[#0B0B0B] overflow-hidden">
+            {/* Top Workspace Chrome */}
+            <div className="px-4 py-2.5 border-b border-[#F5F2ED]/10 bg-[#151515] flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#8B0D1A]" />
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#F5F2ED]/85">
+                  Interactive Walkthrough · {activeStep.module}
+                </span>
+              </div>
+              <span className="font-mono text-[11px] text-[#E03A4E] uppercase tracking-widest">
+                {String(stepIdx + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12">
+              {/* Sidebar Module Switcher */}
+              <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-[#F5F2ED]/10 p-3 space-y-1.5 bg-[#0E0E0E]">
+                <span className="px-2.5 py-1 block font-mono text-[10px] uppercase tracking-widest text-[#F5F2ED]/45">
+                  Workspace Modules
+                </span>
+                {steps.map((step, idx) => {
+                  const isActive = idx === stepIdx;
+                  return (
+                    <button
+                      key={step.id}
+                      type="button"
+                      onClick={() => setStepIdx(idx)}
+                      className={`w-full text-left px-3 py-2.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                        isActive
+                          ? 'bg-[#8B0D1A]/20 border-[#8B0D1A] text-[#F5F2ED]'
+                          : 'bg-transparent border-transparent hover:border-[#F5F2ED]/10 text-[#F5F2ED]/65 hover:text-[#F5F2ED]'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#E03A4E] block">
+                          0{idx + 1} · {step.category}
+                        </span>
+                        <span className="text-xs font-semibold block truncate">
+                          {step.module}
+                        </span>
+                      </div>
+                      <ChevronRight
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          isActive ? 'text-[#E03A4E]' : 'text-[#F5F2ED]/30'
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Active Module Stage */}
+              <div className="md:col-span-8 p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Compass className="w-4 h-4 text-[#E03A4E]" />
+                    <span className="font-mono text-[11px] uppercase tracking-widest text-[#E03A4E]">
+                      {activeStep.category}
+                    </span>
+                  </div>
+
+                  <h4 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#F5F2ED] mb-2.5">
+                    {activeStep.title}
+                  </h4>
+
+                  <p className="text-sm text-[#F5F2ED]/85 leading-relaxed mb-5">
+                    {activeStep.description}
+                  </p>
+
+                  {/* Module Highlights */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5">
+                    {activeStep.highlights.map((h) => (
+                      <div
+                        key={h}
+                        className="rounded-xl border border-[#F5F2ED]/10 bg-[#141414] px-3 py-2.5 flex items-center gap-2"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#E03A4E] shrink-0" />
+                        <span className="font-mono text-[11px] text-[#F5F2ED]/90 leading-snug">
+                          {h}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Workflow Path */}
+                  <div className="rounded-xl border border-[#8B0D1A]/30 bg-[#160A0C]/70 px-4 py-3 mb-5">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#E03A4E] block mb-1">
+                      Workflow Flow
+                    </span>
+                    <p className="font-mono text-xs text-[#F5F2ED]/85">{activeStep.workflow}</p>
+                  </div>
+                </div>
+
+                {/* Step Controls */}
+                <div className="flex items-center justify-between pt-3 border-t border-[#F5F2ED]/10">
+                  <button
+                    type="button"
+                    onClick={() => setStepIdx((i) => Math.max(i - 1, 0))}
+                    disabled={stepIdx === 0}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#F5F2ED]/15 bg-[#151515] font-mono text-xs uppercase tracking-wider text-[#F5F2ED] hover:border-[#8B0D1A] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                    Prev Module
+                  </button>
+
+                  <div className="flex items-center gap-1.5">
+                    {steps.map((s, idx) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setStepIdx(idx)}
+                        aria-label={`Jump to ${s.module}`}
+                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                          idx === stepIdx ? 'w-5 bg-[#E03A4E]' : 'w-1.5 bg-[#F5F2ED]/25'
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setStepIdx((i) => Math.min(i + 1, steps.length - 1))}
+                    disabled={stepIdx === steps.length - 1}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#F5F2ED]/15 bg-[#151515] font-mono text-xs uppercase tracking-wider text-[#F5F2ED] hover:border-[#8B0D1A] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    Next Module
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="relative rounded-xl overflow-hidden border border-[#F5F2ED]/10 mb-6 aspect-video bg-[#0B0B0B]">
+            {project.image && !brokenImage ? (
+              <img
+                src={project.image}
+                alt={project.title}
+                onError={() => onMarkBroken(project.id)}
+                className="w-full h-full object-contain"
+              />
+            ) : (
+              <ProjectWireframePreview project={project} />
+            )}
+          </div>
+        )}
+
+        {project.architectureBreakdown && (
+          <div className="mb-6 p-5 rounded-xl border border-[#8B0D1A]/40 bg-[#1A0A0D]/50">
+            <div className="flex items-center gap-2 text-sm font-mono uppercase tracking-wider text-[#E03A4E] font-bold mb-4">
+              <ShieldAlert className="w-4 h-4 text-[#E03A4E]" />
+              <span>Architecture &amp; Reliability Breakdown</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+              <div className="p-3 rounded-lg bg-[#0B0B0B]/60 border border-[#F5F2ED]/10">
+                <span className="text-[10px] font-mono text-[#E03A4E] uppercase tracking-wider block mb-1">
+                  Role Architecture
+                </span>
+                <ul className="text-xs text-[#F5F2ED]/80 space-y-1">
+                  {project.architectureBreakdown.roles.map((r, i) => (
+                    <li key={i}>• {r}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="p-3 rounded-lg bg-[#0B0B0B]/60 border border-[#F5F2ED]/10 sm:col-span-2">
+                <span className="text-[10px] font-mono text-[#E03A4E] uppercase tracking-wider block mb-1">
+                  LLM Retry &amp; Deterministic Fallback
+                </span>
+                <p className="text-xs text-[#F5F2ED]/80 leading-relaxed">
+                  {project.architectureBreakdown.llmLogic}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div className="mb-5">
+          <h4 className="font-mono text-xs uppercase tracking-widest text-[#F5F2ED]/55 mb-2.5">
+            Key Features
+          </h4>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {project.bullets.map((b, i) => (
+              <div
+                key={i}
+                className="flex items-start gap-2 rounded-xl border border-[#F5F2ED]/10 bg-[#0B0B0B]/70 p-3 text-xs text-[#F5F2ED]/85 leading-relaxed"
+              >
+                <span className="text-[#E03A4E] font-bold">•</span>
+                <span>{b}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#F5F2ED]/10">
+          <div className="flex flex-wrap gap-1.5">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full border border-[#F5F2ED]/15 text-[#F5F2ED]/75 bg-[#0B0B0B]"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#F5F2ED]/25 hover:border-[#8B0D1A] text-[#F5F2ED] text-xs font-mono uppercase tracking-wider hover:bg-[#8B0D1A]/10 transition-all"
+              >
+                <GithubIcon className="w-4 h-4" />
+                <span>View on GitHub</span>
+              </a>
+            )}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#8B0D1A] hover:bg-[#A8111F] text-[#F5F2ED] text-xs font-mono uppercase tracking-wider font-semibold transition-all"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>Launch Live Demo</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+};
 
 export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -94,11 +480,11 @@ export const ProjectsSection: React.FC = () => {
         ref={slide1Ref}
         data-slide=""
         data-active={active1}
-        className="slide-section relative z-10 w-full py-12 lg:!h-auto lg:!overflow-visible lg:py-16 px-6 sm:px-8 lg:px-12 bg-transparent"
+        className="slide-section relative z-10 w-full py-10 lg:!h-auto lg:!overflow-visible lg:py-12 px-6 sm:px-8 lg:px-12 bg-transparent"
       >
         <div className="max-w-7xl mx-auto w-full">
           {/* Section Header */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 pb-4 border-b border-[#F5F2ED]/10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-4 border-b border-[#F5F2ED]/10">
             <div>
               <span
                 data-reveal=""
@@ -126,22 +512,13 @@ export const ProjectsSection: React.FC = () => {
 
           {/* 1. Featured Flagship Card: Pushkar Career OS */}
           {featuredProject && (
-            <div data-reveal="" style={{ '--i': 3 } as React.CSSProperties} className="mb-7">
-              <div
-                role="button"
-                tabIndex={0}
+            <div data-reveal="" style={{ '--i': 3 } as React.CSSProperties} className="mb-6">
+              <article
                 onClick={() => setSelectedProject(featuredProject)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setSelectedProject(featuredProject);
-                  }
-                }}
-                aria-label={`Open architecture details for ${featuredProject.title}`}
-                className="group relative rounded-2xl border border-[#F5F2ED]/10 bg-[#121212]/85 hover:border-[#8B0D1A] transition-all duration-300 hover:-translate-y-1 p-5 sm:p-6 lg:p-7 cursor-pointer overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_40px_rgba(139,13,26,0.22)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+                className="group relative rounded-2xl border border-[#F5F2ED]/10 bg-[#121212]/85 hover:border-[#8B0D1A] transition-all duration-300 hover:-translate-y-1 p-5 sm:p-6 cursor-pointer overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_40px_rgba(139,13,26,0.22)]"
               >
-                {/* Top Bar inside card */}
-                <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#F5F2ED]/10">
+                {/* Top Bar */}
+                <div className="flex items-center justify-between mb-5 pb-3.5 border-b border-[#F5F2ED]/10">
                   <div className="flex items-center gap-3">
                     <span className="font-display font-black text-3xl sm:text-4xl text-[#E03A4E]">
                       {featuredProject.number}
@@ -151,30 +528,33 @@ export const ProjectsSection: React.FC = () => {
                     </span>
                   </div>
                   <div className="flex items-center gap-2 text-xs font-mono text-[#F5F2ED]/65 group-hover:text-[#F5F2ED] transition-colors">
-                    <span className="hidden sm:inline uppercase tracking-wider">View Details</span>
+                    <span className="hidden sm:inline uppercase tracking-wider">Module Tour</span>
                     <ArrowUpRight className="w-5 h-5 text-[#E03A4E] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
                   </div>
                 </div>
 
                 {/* Content & Preview Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
                   {/* Left Details (7 cols) */}
                   <div className="lg:col-span-7 flex flex-col justify-between">
                     <div>
-                      <h3 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#F5F2ED] uppercase tracking-tight mb-2">
+                      <h3 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#F5F2ED] uppercase tracking-tight mb-1.5">
                         {featuredProject.title}
                       </h3>
-                      <p className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] mb-4">
+                      <p className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] mb-3.5">
                         {featuredProject.type}
                       </p>
-                      <p className="text-sm sm:text-base text-[#F5F2ED]/80 leading-relaxed mb-5">
+                      <p className="text-sm sm:text-base text-[#F5F2ED]/80 leading-relaxed mb-4">
                         {featuredProject.summary}
                       </p>
 
                       {/* Key Features */}
-                      <div className="flex flex-col gap-2.5 mb-6">
+                      <div className="flex flex-col gap-2 mb-5">
                         {featuredProject.bullets.map((bullet, idx) => (
-                          <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F5F2ED]/75 leading-relaxed">
+                          <div
+                            key={idx}
+                            className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F5F2ED]/75 leading-relaxed"
+                          >
                             <span className="text-[#E03A4E] font-bold mt-0.5">•</span>
                             <span>{bullet}</span>
                           </div>
@@ -184,7 +564,7 @@ export const ProjectsSection: React.FC = () => {
 
                     {/* Technologies & Links */}
                     <div>
-                      <div className="flex flex-wrap gap-2 mb-6">
+                      <div className="flex flex-wrap gap-2 mb-5">
                         {featuredProject.tags.map((tag) => (
                           <span
                             key={tag}
@@ -196,9 +576,18 @@ export const ProjectsSection: React.FC = () => {
                       </div>
 
                       <div
-                        className="flex flex-wrap items-center gap-3.5 pt-2"
+                        className="flex flex-wrap items-center gap-3 pt-1"
                         onClick={(e) => e.stopPropagation()}
                       >
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(featuredProject)}
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#8B0D1A] hover:bg-[#A8111F] text-[#F5F2ED] text-xs font-mono uppercase tracking-wider font-semibold transition-all shadow-[0_4px_20px_rgba(139,13,26,0.35)] whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+                        >
+                          <Compass className="w-4 h-4" />
+                          <span>Interactive Walkthrough</span>
+                        </button>
+
                         {featuredProject.githubUrl && (
                           <a
                             href={featuredProject.githubUrl}
@@ -208,17 +597,6 @@ export const ProjectsSection: React.FC = () => {
                           >
                             <GithubIcon className="w-4 h-4" />
                             <span>GitHub</span>
-                          </a>
-                        )}
-                        {featuredProject.liveUrl && (
-                          <a
-                            href={featuredProject.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#8B0D1A] hover:bg-[#A8111F] text-[#F5F2ED] text-xs font-mono uppercase tracking-wider font-semibold transition-all shadow-[0_4px_20px_rgba(139,13,26,0.35)] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                            <span>Live Demo</span>
                           </a>
                         )}
                       </div>
@@ -248,13 +626,13 @@ export const ProjectsSection: React.FC = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/50 via-transparent to-transparent pointer-events-none" />
                   </div>
                 </div>
-              </div>
+              </article>
             </div>
           )}
 
-          {/* Extra future projects if added to portfolioConfig.projects */}
+          {/* Extra future projects */}
           {extraProjects.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-7">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
               {extraProjects.map((project, pIdx) => (
                 <div
                   key={project.id}
@@ -300,17 +678,6 @@ export const ProjectsSection: React.FC = () => {
                         <span>GitHub</span>
                       </a>
                     )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#8B0D1A] hover:bg-[#A8111F] text-[#F5F2ED] text-xs font-mono uppercase tracking-wider"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        <span>Live Demo</span>
-                      </a>
-                    )}
                   </div>
                 </div>
               ))}
@@ -319,9 +686,8 @@ export const ProjectsSection: React.FC = () => {
 
           {/* 2. Dedicated Placeholder Card: Coming Soon — Currently Building */}
           <div data-reveal="" style={{ '--i': 4 } as React.CSSProperties}>
-            <div className="group relative rounded-2xl border border-dashed border-[#8B0D1A]/45 bg-[#111]/80 hover:border-[#E03A4E]/70 transition-all duration-300 p-5 sm:p-6 lg:p-7 overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
-              {/* Top Row */}
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-[#F5F2ED]/10">
+            <div className="group relative rounded-2xl border border-dashed border-[#8B0D1A]/45 bg-[#111]/80 hover:border-[#E03A4E]/70 transition-all duration-300 p-5 sm:p-6 overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3.5 border-b border-[#F5F2ED]/10">
                 <div className="flex items-center gap-3">
                   <span className="font-display font-black text-3xl sm:text-4xl text-[#8B0D1A]">
                     {upcomingProject.number}
@@ -332,7 +698,6 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Animated Development Status Pill */}
                 <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[#F5F2ED]/70">
                   <Cpu className="w-3.5 h-3.5 text-[#E03A4E]" />
                   <span>{upcomingProject.statusLabel}</span>
@@ -340,7 +705,6 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                {/* Left Message */}
                 <div className="lg:col-span-7">
                   <h3 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-[#F5F2ED] uppercase tracking-tight mb-2">
                     {upcomingProject.title}
@@ -348,25 +712,21 @@ export const ProjectsSection: React.FC = () => {
                   <p className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] mb-3">
                     {upcomingProject.subtitle}
                   </p>
-                  <p className="text-sm sm:text-base text-[#F5F2ED]/80 leading-relaxed mb-5">
+                  <p className="text-sm sm:text-base text-[#F5F2ED]/80 leading-relaxed mb-4">
                     {upcomingProject.message}
                   </p>
 
-                  {/* Animated progress shimmer bar */}
                   <div className="max-w-md">
                     <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-[#F5F2ED]/50 mb-1.5">
                       <span>Build Pipeline Active</span>
                       <span className="text-[#E03A4E]">Stay Tuned</span>
                     </div>
                     <div className="h-1.5 w-full rounded-full bg-[#1C1C1C] overflow-hidden border border-[#F5F2ED]/10">
-                      <div
-                        className="h-full w-2/5 rounded-full bg-gradient-to-r from-[#8B0D1A] via-[#E03A4E] to-[#8B0D1A] animate-pulse"
-                      />
+                      <div className="h-full w-2/5 rounded-full bg-gradient-to-r from-[#8B0D1A] via-[#E03A4E] to-[#8B0D1A] animate-pulse" />
                     </div>
                   </div>
                 </div>
 
-                {/* Right Futuristic Blurred Preview */}
                 <div className="lg:col-span-5 relative rounded-xl overflow-hidden border border-[#F5F2ED]/10 bg-[#0B0B0B] aspect-[16/9] flex items-center justify-center">
                   <div
                     aria-hidden="true"
@@ -391,143 +751,13 @@ export const ProjectsSection: React.FC = () => {
         </div>
       </section>
 
-      {/* Detail Modal */}
       {selectedProject && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
-          onClick={() => setSelectedProject(null)}
-        >
-          <div
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#8B0D1A]/50 bg-[#121212] p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.9)]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedProject(null)}
-              className="absolute top-5 right-5 p-2 rounded-full bg-[#1C1C1C] hover:bg-[#8B0D1A] text-[#F5F2ED] transition-colors cursor-pointer"
-              aria-label="Close modal"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center gap-3 mb-2">
-              <span className="font-display font-black text-3xl text-[#E03A4E]">
-                {selectedProject.number}
-              </span>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E]">
-                {selectedProject.type}
-              </span>
-            </div>
-
-            <h3 className="font-display font-black text-3xl sm:text-4xl text-[#F5F2ED] uppercase tracking-tight mb-2">
-              {selectedProject.title}
-            </h3>
-            <p className="text-sm text-[#F5F2ED]/75 mb-6 leading-relaxed">
-              {selectedProject.tagline}
-            </p>
-
-            <div className="relative rounded-xl overflow-hidden border border-[#F5F2ED]/10 mb-6 aspect-video bg-[#0E0E0E]">
-              {selectedProject.image && !brokenImages[selectedProject.id] ? (
-                <img
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  onError={() => markImageBroken(selectedProject.id)}
-                  className="w-full h-full object-contain"
-                />
-              ) : (
-                <ProjectWireframePreview project={selectedProject} />
-              )}
-            </div>
-
-            {selectedProject.architectureBreakdown && (
-              <div className="mb-8 p-5 rounded-xl border border-[#8B0D1A]/40 bg-[#1A0A0D]/50">
-                <div className="flex items-center gap-2 text-sm font-mono uppercase tracking-wider text-[#E03A4E] font-bold mb-4">
-                  <ShieldAlert className="w-4 h-4 text-[#E03A4E]" />
-                  <span>Architecture &amp; Reliability Breakdown</span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                  <div className="p-3 rounded-lg bg-[#0B0B0B]/60 border border-[#F5F2ED]/10">
-                    <span className="text-[10px] font-mono text-[#E03A4E] uppercase tracking-wider block mb-1">
-                      Role Architecture
-                    </span>
-                    <ul className="text-xs text-[#F5F2ED]/80 space-y-1">
-                      {selectedProject.architectureBreakdown.roles.map((r, i) => (
-                        <li key={i}>• {r}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="p-3 rounded-lg bg-[#0B0B0B]/60 border border-[#F5F2ED]/10 sm:col-span-2">
-                    <span className="text-[10px] font-mono text-[#E03A4E] uppercase tracking-wider block mb-1">
-                      LLM Retry &amp; Deterministic Fallback
-                    </span>
-                    <p className="text-xs text-[#F5F2ED]/80 leading-relaxed">
-                      {selectedProject.architectureBreakdown.llmLogic}
-                    </p>
-                  </div>
-                </div>
-                <div className="p-3 rounded-lg bg-[#0B0B0B]/60 border border-[#F5F2ED]/10">
-                  <span className="text-[10px] font-mono text-[#E03A4E] uppercase tracking-wider block mb-1">
-                    Concurrency Lock
-                  </span>
-                  <p className="text-xs text-[#F5F2ED]/80 leading-relaxed">
-                    {selectedProject.architectureBreakdown.concurrencyProtection}
-                  </p>
-                </div>
-              </div>
-            )}
-
-            <div className="mb-6">
-              <h4 className="font-mono text-xs uppercase tracking-widest text-[#F5F2ED]/55 mb-3">
-                Key Features
-              </h4>
-              <div className="space-y-2.5">
-                {selectedProject.bullets.map((b, i) => (
-                  <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F5F2ED]/85 leading-relaxed">
-                    <span className="text-[#E03A4E] font-bold">•</span>
-                    <span>{b}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-1.5 mb-8">
-              {selectedProject.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-[10px] font-mono uppercase tracking-wider px-3 py-1 rounded-full border border-[#F5F2ED]/15 text-[#F5F2ED]/75 bg-[#0B0B0B]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-[#F5F2ED]/10">
-              {selectedProject.githubUrl && (
-                <a
-                  href={selectedProject.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#F5F2ED]/25 hover:border-[#8B0D1A] text-[#F5F2ED] text-xs font-mono uppercase tracking-wider hover:bg-[#8B0D1A]/10 transition-all"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  <span>View on GitHub</span>
-                </a>
-              )}
-
-              {selectedProject.liveUrl && (
-                <a
-                  href={selectedProject.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#8B0D1A] hover:bg-[#A8111F] text-[#F5F2ED] text-xs font-mono uppercase tracking-wider font-semibold transition-all shadow-[0_4px_20px_rgba(139,13,26,0.35)]"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  <span>Launch Live Demo</span>
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
+        <ProjectDetailModal
+          project={selectedProject}
+          brokenImage={Boolean(brokenImages[selectedProject.id])}
+          onMarkBroken={markImageBroken}
+          onClose={() => setSelectedProject(null)}
+        />
       )}
     </>
   );

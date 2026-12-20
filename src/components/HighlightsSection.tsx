@@ -16,7 +16,7 @@ export const HighlightsSection: React.FC = () => {
       ref={sectionRef}
       data-slide=""
       data-active={revealActive}
-      className="slide-section relative z-20 w-full py-12 lg:!h-auto lg:!overflow-visible lg:py-16 px-6 sm:px-8 lg:px-12 bg-transparent"
+      className="slide-section relative z-20 w-full py-10 lg:!h-auto lg:!overflow-visible lg:py-12 px-6 sm:px-8 lg:px-12 bg-transparent"
     >
       <div className="max-w-7xl mx-auto w-full">
         <SectionHeader
@@ -25,12 +25,12 @@ export const HighlightsSection: React.FC = () => {
           caption="PUBLICATIONS, PROFILES, LEARNING & GOALS"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* 1. Achievements */}
           <div
             data-reveal=""
             style={{ '--i': 3 } as React.CSSProperties}
-            className="rounded-2xl border border-[#F5F2ED]/10 bg-[#111] p-6 flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+            className="rounded-2xl border border-[#F5F2ED]/10 bg-[#111] p-5 flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
           >
             <div>
               <div className="flex items-center gap-2.5 pb-3.5 mb-4 border-b border-[#F5F2ED]/10">
@@ -81,7 +81,7 @@ export const HighlightsSection: React.FC = () => {
           <div
             data-reveal=""
             style={{ '--i': 4 } as React.CSSProperties}
-            className="rounded-2xl border border-[#F5F2ED]/10 bg-[#111] p-6 flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+            className="rounded-2xl border border-[#F5F2ED]/10 bg-[#111] p-5 flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
           >
             <div>
               <div className="flex items-center gap-2.5 pb-3.5 mb-4 border-b border-[#F5F2ED]/10">
@@ -125,7 +125,7 @@ export const HighlightsSection: React.FC = () => {
           <div
             data-reveal=""
             style={{ '--i': 5 } as React.CSSProperties}
-            className="rounded-2xl border border-[#F5F2ED]/10 bg-[#111] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+            className="rounded-2xl border border-[#F5F2ED]/10 bg-[#111] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
           >
             <div className="flex items-center gap-2.5 pb-3.5 mb-4 border-b border-[#F5F2ED]/10">
               <BookOpen className="w-4 h-4 text-[#E03A4E]" />
@@ -155,7 +155,7 @@ export const HighlightsSection: React.FC = () => {
           <div
             data-reveal=""
             style={{ '--i': 6 } as React.CSSProperties}
-            className="rounded-2xl border border-[#F5F2ED]/10 bg-[#111] p-6 flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+            className="rounded-2xl border border-[#F5F2ED]/10 bg-[#111] p-5 flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
           >
             <div>
               <div className="flex items-center gap-2.5 pb-3.5 mb-4 border-b border-[#F5F2ED]/10">

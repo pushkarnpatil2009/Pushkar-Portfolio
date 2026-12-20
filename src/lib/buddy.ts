@@ -143,12 +143,15 @@ export function getBuddyReply(rawQuery: string): string {
   }
 
   // Coding profiles / Contact / Email / Socials
-  if (/\b(contact|email|mail|reach|github|linkedin|social|profile|profiles|connect|collaborate|collaboration|website|render)\b/.test(q)) {
+  if (/\b(contact|email|mail|reach|github|linkedin|instagram|insta|social|profile|profiles|connect|collaborate|collaboration|website|render)\b/.test(q)) {
     return [
       'Direct Links & Contact:',
       `• Email: ${portfolioConfig.contact.email}`,
       `• LinkedIn: ${portfolioConfig.urls.linkedin}`,
       `• GitHub: ${portfolioConfig.urls.github}`,
+      ...(portfolioConfig.urls.instagram
+        ? [`• Instagram: ${portfolioConfig.urls.instagram}`]
+        : []),
       ...(portfolioConfig.urls.careerOsLive
         ? [`• Featured App (Pushkar Career OS): ${portfolioConfig.urls.careerOsLive}`]
         : []),

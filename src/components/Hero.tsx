@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { portfolioConfig, EditorialPillar } from '../data/portfolioData';
 import { useSlideReveal } from '../hooks/useSlideReveal';
-import { MapPin, ArrowDown, FileText, PlusCircle } from 'lucide-react';
+import { MapPin, ArrowDown, FileText, Download, PlusCircle } from 'lucide-react';
 import { ResumeModal } from './ResumeModal';
+import { downloadResumePdf } from '../lib/resumePdf';
 
 // ---------- Typewriter role hook ----------
 function useTypewriter(roles: string[], reducedMotion: boolean) {
@@ -87,6 +88,23 @@ const GithubIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' })
 const LinkedinIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+  </svg>
+);
+
+const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
   </svg>
 );
 
@@ -314,14 +332,26 @@ export const Hero: React.FC = () => {
                   <span>Resume</span>
                 </a>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => setResumeOpen(true)}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#F5F2ED]/25 hover:border-[#8B0D1A] text-[#F5F2ED] text-xs font-mono tracking-widest uppercase transition-all duration-300 hover:bg-[#8B0D1A]/10 whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
-                >
-                  <FileText className="w-3.5 h-3.5 text-[#E03A4E]" />
-                  <span>Resume</span>
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setResumeOpen(true)}
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-[#F5F2ED]/25 hover:border-[#8B0D1A] text-[#F5F2ED] text-xs font-mono tracking-widest uppercase transition-all duration-300 hover:bg-[#8B0D1A]/10 whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-[#E03A4E]" />
+                    <span>Resume</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => downloadResumePdf()}
+                    aria-label="Download Resume PDF"
+                    title="Download Pushkar_Patil_Resume.pdf"
+                    className="inline-flex items-center gap-2 px-4 py-3.5 rounded-full border border-[#F5F2ED]/25 hover:border-[#8B0D1A] text-[#F5F2ED] text-xs font-mono tracking-widest uppercase transition-all duration-300 hover:bg-[#8B0D1A]/10 whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+                  >
+                    <Download className="w-3.5 h-3.5 text-[#E03A4E]" />
+                    <span>PDF</span>
+                  </button>
+                </>
               )}
             </div>
 
@@ -349,6 +379,18 @@ export const Hero: React.FC = () => {
                 >
                   <LinkedinIcon className="w-4 h-4" />
                   <span>LinkedIn</span>
+                </a>
+              )}
+              {portfolioConfig.urls.instagram && (
+                <a
+                  href={portfolioConfig.urls.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#F5F2ED]/15 hover:border-[#8B0D1A] text-[#F5F2ED]/80 hover:text-[#F5F2ED] hover:bg-[#8B0D1A]/10 transition-all text-[11px] font-mono uppercase tracking-wider whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+                  aria-label="Instagram Profile"
+                >
+                  <InstagramIcon className="w-4 h-4" />
+                  <span>Instagram</span>
                 </a>
               )}
             </div>

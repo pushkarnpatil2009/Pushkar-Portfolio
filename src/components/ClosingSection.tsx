@@ -76,9 +76,9 @@ export const ClosingSection: React.FC = () => {
       ref={sectionRef}
       data-slide=""
       data-active={revealActive}
-      className="slide-section relative z-20 w-full px-6 sm:px-8 lg:px-12 py-12 lg:!h-auto lg:!overflow-visible bg-transparent overflow-hidden"
+      className="slide-section relative z-20 w-full px-6 sm:px-8 lg:px-12 py-10 lg:!h-auto lg:!overflow-visible bg-transparent overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto w-full flex flex-col items-center justify-between min-h-[70dvh] relative">
+      <div className="max-w-7xl mx-auto w-full flex flex-col items-center justify-between min-h-[58dvh] relative">
         {/* Soft Crimson Radial Glow behind the name */}
         <div
           data-reveal=""
@@ -190,7 +190,7 @@ export const ClosingSection: React.FC = () => {
           <figure
             data-reveal=""
             style={{ '--i': 9 } as React.CSSProperties}
-            className="mt-8 mb-6 w-full max-w-xl mx-auto rounded-2xl overflow-hidden border border-[#F5F2ED]/10 bg-[#0B0B0B] shadow-[0_20px_50px_rgba(139,13,26,0.22)]"
+            className="mt-6 mb-4 w-full max-w-xl mx-auto rounded-2xl overflow-hidden border border-[#F5F2ED]/10 bg-[#0B0B0B] shadow-[0_20px_50px_rgba(139,13,26,0.22)]"
           >
             <img
               src={thankYouBanner}

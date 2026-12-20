@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Printer, ExternalLink, Mail, MapPin } from 'lucide-react';
+import { X, Printer, Download, ExternalLink, Mail, MapPin } from 'lucide-react';
 import { portfolioConfig } from '../data/portfolioData';
+import { downloadResumePdf } from '../lib/resumePdf';
 
 interface ResumeModalProps {
   onClose: () => void;
@@ -67,14 +68,22 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ onClose }) => {
           <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold">
             VERIFIED RESUME SUMMARY
           </span>
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => downloadResumePdf()}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#8B0D1A] hover:bg-[#A8111F] text-[#F5F2ED] font-mono text-xs uppercase tracking-wider font-semibold transition-colors whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Download PDF</span>
+            </button>
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#8B0D1A] hover:bg-[#A8111F] text-[#F5F2ED] font-mono text-xs uppercase tracking-wider font-semibold transition-colors whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#F5F2ED]/20 hover:border-[#8B0D1A] bg-[#181818] text-[#F5F2ED]/85 hover:text-[#F5F2ED] font-mono text-xs uppercase tracking-wider transition-colors whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
             >
-              <Printer className="w-3.5 h-3.5" />
-              <span>Print / Save PDF</span>
+              <Printer className="w-3.5 h-3.5 text-[#E03A4E]" />
+              <span>Print</span>
             </button>
             <button
               ref={closeBtnRef}

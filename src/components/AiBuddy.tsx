@@ -10,6 +10,11 @@ interface ChatMessage {
   text: string;
 }
 
+interface AiBuddyProps {
+  isOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+
 const SUGGESTION_CHIPS = portfolioConfig.aiBuddyKnowledge.suggestedQuestions;
 
 const INITIAL_MESSAGE: ChatMessage = {
@@ -64,8 +69,17 @@ const renderRichText = (text: string): React.ReactNode => {
   );
 };
 
-export const AiBuddy: React.FC = () => {
-  const [open, setOpen] = useState(false);
+export const AiBuddy: React.FC<AiBuddyProps> = ({ isOpen, onOpenChange }) => {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = isOpen ?? internalOpen;
+  const setOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    const resolved = typeof next === 'function' ? next(open) : next;
+    if (isOpen === undefined) {
+      setInternalOpen(resolved);
+    }
+    onOpenChange?.(resolved);
+  };
+
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
@@ -85,11 +99,14 @@ export const AiBuddy: React.FC = () => {
     if (!open) return;
     inputRef.current?.focus();
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        if (isOpen === undefined) setInternalOpen(false);
+        onOpenChange?.(false);
+      }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [open]);
+  }, [open, isOpen, onOpenChange]);
 
   useEffect(() => {
     if (scrollRef.current) {
