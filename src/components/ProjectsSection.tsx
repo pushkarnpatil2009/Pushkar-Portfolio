@@ -25,7 +25,7 @@ export const ProjectsSection: React.FC = () => {
 
   return (
     <>
-      {/* Slide 1: Projects 1 / 3 (Vitalis) */}
+      {/* Slide 1: Projects 1 / 3 (Pushkar Career OS) */}
       <section id="work" ref={slide1Ref} data-slide="" data-active={active1} className="slide-section relative z-10 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
         <div className="max-w-7xl mx-auto w-full">
           {/* Section Header */}
@@ -40,7 +40,7 @@ export const ProjectsSection: React.FC = () => {
             </div>
             <div data-reveal="" style={{ '--i': 2 } as React.CSSProperties} className="flex items-center gap-4 mt-3 sm:mt-0">
               <p className="font-mono text-xs text-[#F5F2ED]/50 max-w-sm sm:text-right uppercase tracking-wider">
-                Production-style full-stack architectures &amp; explainable ML systems
+                AI-powered workspaces &amp; web applications
               </p>
               <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold shrink-0">
                 1 / 3
@@ -48,7 +48,7 @@ export const ProjectsSection: React.FC = () => {
             </div>
           </div>
 
-          {/* 1. Featured Flagship Card: Vitalis */}
+          {/* 1. Featured Flagship Card: Pushkar Career OS */}
           <div data-reveal="" style={{ '--i': 3 } as React.CSSProperties}>
             <div
               onClick={() => setSelectedProject(featuredProject)}
@@ -110,15 +110,17 @@ export const ProjectsSection: React.FC = () => {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-4 pt-2" onClick={(e) => e.stopPropagation()}>
-                    <a
-                      href={featuredProject.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#F5F2ED]/20 hover:border-[#8B0D1A] text-[#F5F2ED] text-xs font-mono uppercase tracking-wider hover:bg-[#8B0D1A]/10 transition-all"
-                    >
-                      <GithubIcon className="w-4 h-4" />
-                      <span>GitHub</span>
-                    </a>
+                    {featuredProject.githubUrl && (
+                      <a
+                        href={featuredProject.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#F5F2ED]/20 hover:border-[#8B0D1A] text-[#F5F2ED] text-xs font-mono uppercase tracking-wider hover:bg-[#8B0D1A]/10 transition-all"
+                      >
+                        <GithubIcon className="w-4 h-4" />
+                        <span>GitHub</span>
+                      </a>
+                    )}
                     {featuredProject.liveUrl && (
                       <a
                         href={featuredProject.liveUrl}
@@ -153,7 +155,7 @@ export const ProjectsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Slide 1 ends after Vitalis */}
+        {/* Slide 1 ends after featured project */}
       </div>
     </section>
 
@@ -246,16 +248,17 @@ export const ProjectsSection: React.FC = () => {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#F5F2ED]/5" onClick={(e) => e.stopPropagation()}>
-                  {/* GitHub button (always enabled, no "link coming soon" disabled state) */}
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#F5F2ED]/20 hover:border-[#8B0D1A] text-[#F5F2ED] text-xs font-mono uppercase tracking-wider hover:bg-[#8B0D1A]/10 transition-all"
-                  >
-                    <GithubIcon className="w-3.5 h-3.5" />
-                    <span>GitHub</span>
-                  </a>
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#F5F2ED]/20 hover:border-[#8B0D1A] text-[#F5F2ED] text-xs font-mono uppercase tracking-wider hover:bg-[#8B0D1A]/10 transition-all"
+                    >
+                      <GithubIcon className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                  )}
 
                   {/* Live demo or Notebook label */}
                   {project.liveUrl ? (
@@ -277,7 +280,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   ) : (
                     <span className="text-[11px] font-mono text-[#F5F2ED]/40 italic pl-1">
-                      Notebook / code on GitHub
+                      Live link not published yet
                     </span>
                   )}
                 </div>
@@ -371,7 +374,7 @@ export const ProjectsSection: React.FC = () => {
                     </a>
                   ) : (
                     <span className="text-[11px] font-mono text-[#F5F2ED]/40 italic pl-1">
-                      Notebook / code on GitHub
+                      Live link not published yet
                     </span>
                   )}
                 </div>
@@ -427,7 +430,7 @@ export const ProjectsSection: React.FC = () => {
               />
             </div>
 
-            {/* Vitalis "How It Works" Breakdown */}
+            {/* Optional Architecture Breakdown */}
             {selectedProject.architectureBreakdown && (
               <div className="mb-8 p-5 rounded-xl border border-[#8B0D1A]/40 bg-[#1A0A0D]/50">
                 <div className="flex items-center gap-2 text-sm font-mono uppercase tracking-wider text-[#8B0D1A] font-bold mb-4">
@@ -492,17 +495,19 @@ export const ProjectsSection: React.FC = () => {
               ))}
             </div>
 
-            {/* Modal Links: GitHub only for Parkinson's, GitHub + Live for others */}
+            {/* Modal Links */}
             <div className="flex items-center gap-4 pt-4 border-t border-[#F5F2ED]/10">
-              <a
-                href={selectedProject.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#F5F2ED]/25 hover:border-[#8B0D1A] text-[#F5F2ED] text-xs font-mono uppercase tracking-wider hover:bg-[#8B0D1A]/10 transition-all"
-              >
-                <GithubIcon className="w-4 h-4" />
-                <span>View on GitHub</span>
-              </a>
+              {selectedProject.githubUrl && (
+                <a
+                  href={selectedProject.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#F5F2ED]/25 hover:border-[#8B0D1A] text-[#F5F2ED] text-xs font-mono uppercase tracking-wider hover:bg-[#8B0D1A]/10 transition-all"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                  <span>View on GitHub</span>
+                </a>
+              )}
 
               {selectedProject.liveUrl ? (
                 <a
@@ -516,7 +521,7 @@ export const ProjectsSection: React.FC = () => {
                 </a>
               ) : (
                 <span className="text-xs font-mono text-[#F5F2ED]/40 italic">
-                  Notebook & code available on GitHub
+                  Live link not published yet
                 </span>
               )}
             </div>

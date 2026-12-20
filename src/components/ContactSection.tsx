@@ -276,26 +276,28 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Download & View Resume Buttons */}
-            <div data-reveal="" style={{ '--i': 11 } as React.CSSProperties} className="flex flex-wrap items-center gap-3">
-              <a
-                href={contact.resumeUrl}
-                download
-                aria-label="Download Resume PDF"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#8B0D1A] hover:bg-[#A8111F] text-[#F5F2ED] font-mono text-xs uppercase tracking-widest font-semibold transition-colors shadow-[0_8px_24px_rgba(139,13,26,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
-              >
-                <Download className="w-4 h-4" />
-                DOWNLOAD RESUME
-              </a>
-              <a
-                href={contact.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View Resume PDF in new tab"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-[#F5F2ED]/15 hover:border-[#8B0D1A] bg-[#111] text-[#F5F2ED] font-mono text-xs uppercase tracking-widest font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
-              >
-                VIEW RESUME
-              </a>
-            </div>
+            {contact.resumeUrl && (
+              <div data-reveal="" style={{ '--i': 11 } as React.CSSProperties} className="flex flex-wrap items-center gap-3">
+                <a
+                  href={contact.resumeUrl}
+                  download
+                  aria-label="Download Resume PDF"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#8B0D1A] hover:bg-[#A8111F] text-[#F5F2ED] font-mono text-xs uppercase tracking-widest font-semibold transition-colors shadow-[0_8px_24px_rgba(139,13,26,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+                >
+                  <Download className="w-4 h-4" />
+                  DOWNLOAD RESUME
+                </a>
+                <a
+                  href={contact.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Resume PDF in new tab"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-[#F5F2ED]/15 hover:border-[#8B0D1A] bg-[#111] text-[#F5F2ED] font-mono text-xs uppercase tracking-widest font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E]"
+                >
+                  VIEW RESUME
+                </a>
+              </div>
+            )}
           </div>
 
           {/* Right: 7 Columns (Contact Form Card) */}

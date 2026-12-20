@@ -71,14 +71,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
         <a
           href="#hero"
           className="flex flex-col group text-left tracking-wider"
-          aria-label="Vanshika Motwani - Home"
+          aria-label="Pushkar Patil - Home"
         >
           <span className="text-[11px] sm:text-xs font-mono font-medium text-[#8B0D1A] group-hover:text-[#A8111F] transition-colors flex items-center gap-1.5">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#8B0D1A] animate-ping" />
             {portfolioConfig.personal.metaHeadline}
           </span>
           <span className="text-sm font-semibold tracking-widest text-[#F5F2ED] uppercase opacity-90">
-            VANSHIKA MOTWANI
+            PUSHKAR PATIL
           </span>
         </a>
 
@@ -172,15 +172,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
           <div className="pt-8 border-t border-[#F5F2ED]/10 flex flex-col gap-3">
             <span className="text-xs font-mono text-[#F5F2ED]/50 uppercase">Connect Directly</span>
             <div className="flex gap-6 text-sm font-mono text-[#F5F2ED]">
-              <a href={portfolioConfig.urls.github} target="_blank" rel="noreferrer" className="hover:text-[#8B0D1A]">
-                GitHub
-              </a>
-              <a href={portfolioConfig.urls.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#8B0D1A]">
-                LinkedIn
-              </a>
-              <a href={portfolioConfig.urls.leetcode} target="_blank" rel="noreferrer" className="hover:text-[#8B0D1A]">
-                LeetCode
-              </a>
+              {portfolioConfig.urls.github && (
+                <a href={portfolioConfig.urls.github} target="_blank" rel="noreferrer" className="hover:text-[#8B0D1A]">
+                  GitHub
+                </a>
+              )}
+              {portfolioConfig.urls.linkedin && (
+                <a href={portfolioConfig.urls.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#8B0D1A]">
+                  LinkedIn
+                </a>
+              )}
+              {portfolioConfig.urls.leetcode && (
+                <a href={portfolioConfig.urls.leetcode} target="_blank" rel="noreferrer" className="hover:text-[#8B0D1A]">
+                  LeetCode
+                </a>
+              )}
             </div>
           </div>
         </div>

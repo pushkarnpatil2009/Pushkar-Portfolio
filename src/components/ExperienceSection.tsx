@@ -99,7 +99,7 @@ const ExperienceModal: React.FC<ExperienceModalProps> = ({
               <span className="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#8B0D1A]/20 border border-[#8B0D1A]/50 text-[#E03A4E]">
                 {item.type}
               </span>
-              {item.id === 'qskill' && (
+              {activeIndex === items.length - 1 && (
                 <span className="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#8B0D1A] text-[#F5F2ED]">
                   LATEST
                 </span>

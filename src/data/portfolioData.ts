@@ -139,19 +139,7 @@ export const portfolioConfig = {
     careerOsGithub: '',
     careerOsLive: 'https://pushkarpatil09.ai.studio',
     portfolioGithub: '',
-    portfolioLive: 'https://pushkar-patil-ai-ml-engineer-builde.vercel.app/',
-    // Retained as empty compatibility keys in case existing UI components use them.
-    vitalisGithub: '',
-    vitalisLive: '',
-    hisaab360Github: '',
-    hisaab360Live: '',
-    potholeGithub: '',
-    potholeLive: '',
-    buildoraGithub: '',
-    buildoraLive: '',
-    parkinsonsGithub: '',
-    hackerrankProof: '',
-    healthhackProof: ''
+    portfolioLive: 'https://pushkar-patil-ai-ml-engineer-builde.vercel.app/'
   },
 
   editorialPillars: [

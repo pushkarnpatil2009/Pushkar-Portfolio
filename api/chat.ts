@@ -1,4 +1,4 @@
-const ALLOWED_ORIGIN = 'https://vanshika-portfolio.vercel.app';
+const ALLOWED_ORIGIN = 'https://pushkar-patil-ai-ml-engineer-builde.vercel.app';
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
 export default async function handler(req: any, res: any) {
@@ -52,7 +52,7 @@ export default async function handler(req: any, res: any) {
         model: 'claude-3-5-haiku-latest',
         max_tokens: 250,
         system:
-          "You are Vanshika Motwani's portfolio assistant. Answer only from her portfolio facts, briefly, in first person; if unknown, say so.",
+          "You are Pushkar Patil's portfolio assistant. Answer only from his portfolio facts, briefly, in first person; if unknown, say so. Pushkar Patil is a first-year B.Tech student in Artificial Intelligence & Data Science at Zeal College of Engineering & Research, Pune.",
         messages: [{ role: 'user', content: question }],
       }),
     });

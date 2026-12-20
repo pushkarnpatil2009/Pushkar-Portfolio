@@ -195,55 +195,55 @@ export const Hero: React.FC = () => {
       ref={heroRef}
       data-slide=""
       data-active={revealActive}
-      className="slide-section relative min-h-[100dvh] w-full flex flex-col justify-between pt-16 pb-12 px-6 sm:px-8 lg:px-12 overflow-hidden bg-[#0B0B0B]"
+      className="slide-section relative min-h-[100dvh] w-full flex flex-col justify-between pt-20 pb-6 px-6 sm:px-8 lg:px-12 overflow-hidden bg-[#0B0B0B]"
     >
-      {/* 1. GIANT BACKGROUND DISPLAY TEXT: "VANSHIKA" (z-0, behind portrait and left text) */}
+      {/* 1. GIANT BACKGROUND DISPLAY TEXT: "PUSHKAR" (z-0, behind portrait and left text) */}
       <div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden -translate-y-[50px]"
+        className="absolute inset-0 flex items-end justify-center pointer-events-none select-none z-0 overflow-hidden pb-[6vh] sm:pb-[8vh]"
         aria-hidden="true"
       >
-        {/* Desktop single line: Scaled ~1.5x taller, positioned so its center sits at chest/shoulder level (~60-65% down portrait) */}
+        {/* Desktop single line: Centered behind chest/shoulders spanning edge-to-edge */}
         <span
-          className="hidden md:block font-display font-black tracking-tighter text-[23vw] leading-none uppercase translate-y-[14%]"
+          className="hidden md:block font-display font-black tracking-tighter text-[25vw] leading-[0.78] uppercase"
           style={{
-            letterSpacing: '-0.04em',
-            transform: 'translateY(12%) scaleY(1.45)',
-            transformOrigin: 'center center',
-            background: 'linear-gradient(to bottom, rgba(139, 13, 26, 0.85) 0%, rgba(139, 13, 26, 0.65) 45%, rgba(139, 13, 26, 0.12) 100%)',
+            letterSpacing: '-0.03em',
+            transform: 'scaleY(1.42)',
+            transformOrigin: 'center bottom',
+            background: 'linear-gradient(to bottom, rgba(162, 18, 30, 0.88) 0%, rgba(139, 13, 26, 0.72) 55%, rgba(139, 13, 26, 0.06) 100%)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
           }}
         >
-          VANSHIKA
+          PUSHKAR
         </span>
         {/* Mobile stacked two lines */}
         <div
-          className="md:hidden flex flex-col items-center justify-center font-display font-black tracking-tighter text-[32vw] leading-[0.8] uppercase translate-y-4"
+          className="md:hidden flex flex-col items-center justify-center font-display font-black tracking-tighter text-[32vw] leading-[0.8] uppercase -translate-y-8"
           style={{
             transform: 'scaleY(1.3)',
-            background: 'linear-gradient(to bottom, rgba(139, 13, 26, 0.85) 0%, rgba(139, 13, 26, 0.50) 50%, rgba(139, 13, 26, 0.12) 100%)',
+            background: 'linear-gradient(to bottom, rgba(162, 18, 30, 0.85) 0%, rgba(139, 13, 26, 0.50) 50%, rgba(139, 13, 26, 0.08) 100%)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
           }}
         >
-          <span>VAN</span>
-          <span>SHIKA</span>
+          <span>PUSH</span>
+          <span>KAR</span>
         </div>
       </div>
 
       {/* Soft dark gradient behind left text column to guarantee 100% readability */}
       <div
-        className="absolute inset-y-0 left-0 w-[55%] pointer-events-none z-10"
+        className="absolute inset-y-0 left-0 w-[52%] pointer-events-none z-10"
         style={{
-          background: 'linear-gradient(to right, rgba(11, 11, 11, 0.88) 0%, rgba(11, 11, 11, 0.65) 40%, transparent 100%)',
+          background: 'linear-gradient(to right, rgba(11, 11, 11, 0.90) 0%, rgba(11, 11, 11, 0.55) 45%, transparent 100%)',
         }}
         aria-hidden="true"
       />
 
-      {/* 2. MAIN HERO CONTENT GRID (z-10, ABOVE BACKGROUND TEXT, shifted up ~50px together with background text) */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-end my-auto min-h-[calc(100vh-170px)] -translate-y-[50px]">
+      {/* 2. MAIN HERO CONTENT GRID (z-10, ABOVE BACKGROUND TEXT) */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-end">
         {/* LEFT COLUMN: Name, Pitch, Role & CTAs (5 cols on lg) */}
-        <div className="lg:col-span-5 flex flex-col justify-center text-left order-2 lg:order-1 pt-4 lg:pt-0 pb-6 lg:pb-10 z-20">
+        <div className="lg:col-span-5 flex flex-col justify-center self-center text-left order-2 lg:order-1 pt-4 lg:pt-0 pb-4 lg:pb-8 z-20">
           {/* Script Greeting */}
           <div data-reveal="" style={{ '--i': 1 } as React.CSSProperties} className="mb-1">
             <span className="font-script text-3xl sm:text-4xl lg:text-5xl text-[#8B0D1A] tracking-wide inline-block">
@@ -252,9 +252,9 @@ export const Hero: React.FC = () => {
           </div>
 
           {/* Full Name in Giant Condensed Display */}
-          <h1 data-reveal="" style={{ '--i': 2 } as React.CSSProperties} className="font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight uppercase text-[#F5F2ED] leading-[0.92] mb-3">
-            VANSHIKA
-            <span className="block text-[#F5F2ED]/90">MOTWANI</span>
+          <h1 data-reveal="" style={{ '--i': 2 } as React.CSSProperties} className="font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-[6.25rem] tracking-tight uppercase text-[#F5F2ED] leading-[0.88] mb-3">
+            PUSHKAR
+            <span className="block text-[#F5F2ED]/92">PATIL</span>
           </h1>
 
           {/* Typewriter Role Line — high contrast crimson-bright (#C8192D) / off-white, reserved fixed height, blinking caret */}
@@ -293,88 +293,96 @@ export const Hero: React.FC = () => {
               View My Work
             </a>
 
-            <a
-              href={portfolioConfig.contact.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#F5F2ED]/25 hover:border-[#F5F2ED] text-[#F5F2ED] text-xs font-mono tracking-widest uppercase transition-all duration-300 hover:bg-[#F5F2ED]/5"
-            >
-              <FileText className="w-3.5 h-3.5 text-[#C8192D]" />
-              <span>Resume</span>
-            </a>
+            {portfolioConfig.contact.resumeUrl && (
+              <a
+                href={portfolioConfig.contact.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#F5F2ED]/25 hover:border-[#F5F2ED] text-[#F5F2ED] text-xs font-mono tracking-widest uppercase transition-all duration-300 hover:bg-[#F5F2ED]/5"
+              >
+                <FileText className="w-3.5 h-3.5 text-[#C8192D]" />
+                <span>Resume</span>
+              </a>
+            )}
           </div>
 
-          {/* Outlined Social Icon Circles: GitHub, LinkedIn, LeetCode only */}
+          {/* Outlined Social Icon Circles */}
           <div className="flex items-center gap-3 pt-2">
-            <a
-              href={portfolioConfig.urls.github}
-              target="_blank"
-              rel="noreferrer"
-              className="w-10 h-10 rounded-full border border-[#F5F2ED]/15 hover:border-[#8B0D1A] flex items-center justify-center text-[#F5F2ED]/70 hover:text-[#F5F2ED] hover:bg-[#8B0D1A]/10 transition-all"
-              aria-label="GitHub Profile"
-            >
-              <GithubIcon className="w-4 h-4" />
-            </a>
-            <a
-              href={portfolioConfig.urls.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="w-10 h-10 rounded-full border border-[#F5F2ED]/15 hover:border-[#8B0D1A] flex items-center justify-center text-[#F5F2ED]/70 hover:text-[#F5F2ED] hover:bg-[#8B0D1A]/10 transition-all"
-              aria-label="LinkedIn Profile"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-            </a>
-            <a
-              href={portfolioConfig.urls.leetcode}
-              target="_blank"
-              rel="noreferrer"
-              className="w-10 h-10 rounded-full border border-[#F5F2ED]/15 hover:border-[#8B0D1A] flex items-center justify-center text-[#F5F2ED]/70 hover:text-[#F5F2ED] hover:bg-[#8B0D1A]/10 transition-all"
-              aria-label="LeetCode Profile"
-            >
-              <Code2 className="w-4 h-4" />
-            </a>
+            {portfolioConfig.urls.github && (
+              <a
+                href={portfolioConfig.urls.github}
+                target="_blank"
+                rel="noreferrer"
+                className="w-10 h-10 rounded-full border border-[#F5F2ED]/15 hover:border-[#8B0D1A] flex items-center justify-center text-[#F5F2ED]/70 hover:text-[#F5F2ED] hover:bg-[#8B0D1A]/10 transition-all"
+                aria-label="GitHub Profile"
+              >
+                <GithubIcon className="w-4 h-4" />
+              </a>
+            )}
+            {portfolioConfig.urls.linkedin && (
+              <a
+                href={portfolioConfig.urls.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="w-10 h-10 rounded-full border border-[#F5F2ED]/15 hover:border-[#8B0D1A] flex items-center justify-center text-[#F5F2ED]/70 hover:text-[#F5F2ED] hover:bg-[#8B0D1A]/10 transition-all"
+                aria-label="LinkedIn Profile"
+              >
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+            )}
+            {portfolioConfig.urls.leetcode && (
+              <a
+                href={portfolioConfig.urls.leetcode}
+                target="_blank"
+                rel="noreferrer"
+                className="w-10 h-10 rounded-full border border-[#F5F2ED]/15 hover:border-[#8B0D1A] flex items-center justify-center text-[#F5F2ED]/70 hover:text-[#F5F2ED] hover:bg-[#8B0D1A]/10 transition-all"
+                aria-label="LeetCode Profile"
+              >
+                <Code2 className="w-4 h-4" />
+              </a>
+            )}
           </div>
         </div>
 
-        {/* CENTER / RIGHT: Cutout Portrait (~92% hero height, whole upper body drawn on top of text) */}
-        <div className="lg:col-span-4 relative flex items-end justify-center order-1 lg:order-2 select-none z-20 h-full">
-          <div className="relative w-full max-w-[420px] sm:max-w-[480px] lg:max-w-[540px] flex items-end justify-center">
-            {/* 3. Compact backlight glow behind head only (~400px at rgba(168,17,31,0.25)) */}
+        {/* CENTER / RIGHT: Large Transparent Cutout Portrait anchored flush at bottom */}
+        <div className="lg:col-span-4 relative flex items-end justify-center order-1 lg:order-2 select-none z-15 pointer-events-none h-full overflow-visible">
+          <div className="relative flex items-end justify-center w-full h-full">
+            {/* Soft crimson backlight halo above & behind the head */}
             <div
-              className="absolute top-0 left-1/2 -translate-x-1/2 w-[380px] h-[350px] rounded-full pointer-events-none -z-10"
+              className="absolute bottom-[36%] left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full pointer-events-none -z-10"
               style={{
-                background: 'radial-gradient(circle, rgba(168, 17, 31, 0.25) 0%, rgba(168, 17, 31, 0.08) 50%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(168, 17, 31, 0.42) 0%, rgba(139, 13, 26, 0.14) 44%, transparent 72%)',
               }}
             />
 
-            <div className="relative overflow-visible flex items-end justify-center w-full">
+            <div className="relative overflow-visible flex items-end justify-center">
               <img
                 src={portfolioConfig.personal.photo.src}
                 alt={portfolioConfig.personal.photo.alt}
-                width={1133}
-                height={1388}
-                className="w-auto h-auto max-h-[600px] sm:max-h-[720px] lg:max-h-[92vh] object-contain mx-auto"
+                width={1021}
+                height={1200}
+                className="w-auto h-[52vh] sm:h-[64vh] lg:h-[74vh] max-w-none object-contain object-bottom mx-auto"
                 style={{
-                  filter: 'grayscale(1) contrast(1.18) brightness(1.04) drop-shadow(0 0 14px rgba(168, 17, 31, 0.35)) drop-shadow(0 20px 30px rgba(0, 0, 0, 0.95))',
+                  filter: 'grayscale(1) contrast(1.16) brightness(1.02) drop-shadow(0 0 18px rgba(168, 17, 31, 0.25)) drop-shadow(0 22px 34px rgba(0, 0, 0, 0.9))',
                 }}
                 loading="eager"
                 fetchPriority="high"
               />
 
-              {/* Shortened bottom fade to only the final 8% */}
-              <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/80 to-transparent pointer-events-none" />
+              {/* Seamless bottom fade into #0B0B0B */}
+              <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/70 to-transparent pointer-events-none" />
             </div>
           </div>
         </div>
 
         {/* RIGHT COLUMN: Editorial Pillars with Staggered Descriptions (3 cols on lg) */}
         <div
-          className="lg:col-span-3 hidden lg:flex flex-col justify-center order-3 pl-4 pb-10 z-20"
+          className="lg:col-span-3 hidden lg:flex flex-col justify-center self-center order-3 pl-4 pb-6 z-20"
           onMouseEnter={() => setIsBulletsHovered(true)}
           onMouseLeave={() => setIsBulletsHovered(false)}
         >
           {/* Tagline Card */}
-          <div data-reveal="" style={{ '--i': 9 } as React.CSSProperties} className="p-4 rounded-xl border border-[#F5F2ED]/10 bg-[#121212]/70 backdrop-blur-sm mb-6">
+          <div data-reveal="" style={{ '--i': 9 } as React.CSSProperties} className="p-4 rounded-xl border border-[#F5F2ED]/10 bg-[#121212]/75 backdrop-blur-sm mb-6">
             <div className="flex items-center gap-2 text-[#8B0D1A] mb-2">
               <PlusCircle className="w-4 h-4" />
               <span className="text-[10px] font-mono tracking-widest uppercase">Philosophy</span>
@@ -401,16 +409,16 @@ export const Hero: React.FC = () => {
       </div>
 
       {/* 3. HERO BOTTOM BAR */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full pt-6 flex items-center justify-between border-t border-[#F5F2ED]/10 text-xs font-mono text-[#F5F2ED]/50">
+      <div className="relative z-20 max-w-7xl mx-auto w-full pt-4 pr-20 lg:pr-24 flex items-center justify-between border-t border-[#F5F2ED]/10 text-xs font-mono text-[#F5F2ED]/50">
         <div className="flex items-center gap-6">
-          <span>VIT Bhopal CSE &apos;27 (CGPA 9.15)</span>
+          <span>Zeal College of Engineering &amp; Research, Pune · B.Tech AI &amp; DS</span>
           <span className="hidden sm:inline text-[#8B0D1A]">•</span>
-          <span className="hidden sm:inline">Tested REST & SQL Architectures</span>
+          <span className="hidden sm:inline">AI, Machine Learning &amp; Web Development</span>
         </div>
 
         <a
-          href="#projects"
-          className="flex items-center gap-2 text-[#F5F2ED]/70 hover:text-[#8B0D1A] transition-colors cursor-pointer group"
+          href="#work"
+          className="flex items-center gap-2 text-[#F5F2ED]/70 hover:text-[#8B0D1A] transition-colors cursor-pointer group shrink-0"
         >
           <span className="uppercase tracking-widest text-[11px]">Explore Selected Works</span>
           <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-1 transition-transform text-[#8B0D1A]" />

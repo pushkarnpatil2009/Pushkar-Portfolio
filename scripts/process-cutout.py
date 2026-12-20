@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Image Processing Script for Vanshika's Portfolio
-Grades the transparent cutout (public/assets/vanshika-cutout.png) with:
+Image Processing Script for Pushkar's Portfolio
+Grades the transparent cutout (public/assets/pushkar-cutout.png) with:
 - High contrast black-and-white
 - Crimson-tinted shadow undertones (#8B0D1A)
 - Soft gradient alpha fade at the waist (bottom 25%)
 - Subtle grain texture
-- Exports to public/assets/vanshika-cutout-graded.png and .webp
+- Exports to public/assets/pushkar-cutout-graded.png and .webp
 """
 
 import os
@@ -17,7 +17,7 @@ from PIL import Image, ImageEnhance, ImageOps
 ASSETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'public', 'assets')
 
 def process_portrait():
-    cutout_path = os.path.join(ASSETS_DIR, 'vanshika-cutout.png')
+    cutout_path = os.path.join(ASSETS_DIR, 'pushkar-cutout.png')
     
     if not os.path.exists(cutout_path):
         print(f"[-] Cutout not found at {cutout_path}")
@@ -82,8 +82,8 @@ def process_portrait():
     alpha_channel = Image.fromarray((final_alpha * 255.0).astype(np.uint8), mode='L')
     out_im.putalpha(alpha_channel)
 
-    graded_png = os.path.join(ASSETS_DIR, 'vanshika-cutout-graded.png')
-    graded_webp = os.path.join(ASSETS_DIR, 'vanshika-cutout-graded.webp')
+    graded_png = os.path.join(ASSETS_DIR, 'pushkar-cutout-graded.png')
+    graded_webp = os.path.join(ASSETS_DIR, 'pushkar-cutout-graded.webp')
     out_im.save(graded_png, 'PNG', optimize=True)
     out_im.save(graded_webp, 'WEBP', quality=90)
     print(f"[✓] Successfully generated graded cutout asset: {graded_png} ({target_w}x{target_h})")
