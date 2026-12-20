@@ -173,7 +173,7 @@ export const portfolioConfig = {
     instagram: 'https://www.instagram.com/pushkar_patil95/',
     leetcode: '',
     resumePdf: '',
-    careerOsGithub: 'https://github.com/pushkarnpatil2009/MAKE',
+    careerOsGithub: '',
     careerOsLive: ''
   },
 
@@ -213,7 +213,7 @@ export const portfolioConfig = {
       type: 'AI Productivity Application',
       category: 'AI / Machine Learning',
       isFeatured: true,
-      githubUrl: 'https://github.com/pushkarnpatil2009/MAKE',
+      githubUrl: '',
       image: '/assets/aistudio/Pushkar_Career_OS_Command_Center_ccdbc2a1.png',
       tags: ['Google AI Studio', 'AI Workflows', 'Progressive Web App', 'Service Worker', 'Web Notifications'],
       summary:
@@ -473,7 +473,7 @@ export const portfolioConfig = {
       id: 'github',
       platform: 'GitHub',
       handle: '@pushkarnpatil2009',
-      note: 'Repositories, portfolio source (Pushkar-Portfolio), and Pushkar Career OS (MAKE).',
+      note: 'Public profile with the portfolio source code, learning repositories, and project updates.',
       url: 'https://github.com/pushkarnpatil2009'
     },
     {
