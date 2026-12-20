@@ -510,13 +510,25 @@ export const JourneySection: React.FC = () => {
                         textAnchor="middle"
                         dominantBaseline="middle"
                         fill={isActive ? '#F5F2ED' : 'rgba(245,242,237,0.7)'}
-                        fontSize={entries[i].year.length > 4 ? 9 : 11}
+                        fontSize={entries[i].year.length > 4 ? 8.5 : 11}
                         fontFamily="monospace"
                         fontWeight="700"
-                        style={{ pointerEvents: 'none', userSelect: 'none', letterSpacing: '0.05em' }}
+                        style={{ pointerEvents: 'none', userSelect: 'none', letterSpacing: '0.04em' }}
                         onClick={() => handleNodeClick(i)}
                       >
-                        {entries[i].year}
+                        {entries[i].year.includes('–') ? (
+                          (() => {
+                            const [startYear, endPart] = entries[i].year.split('–').map((s) => s.trim());
+                            return (
+                              <>
+                                <tspan x={pt.x} dy="-5">{`${startYear} –`}</tspan>
+                                <tspan x={pt.x} dy="11">{endPart}</tspan>
+                              </>
+                            );
+                          })()
+                        ) : (
+                          entries[i].year
+                        )}
                       </text>
                     </g>
                   );
@@ -585,6 +597,11 @@ export const JourneySection: React.FC = () => {
                   <p className="font-mono text-xs text-[#F5F2ED]/60 mb-3">
                     {entries[activeNode].institution}
                     {entries[activeNode].board ? ` · ${entries[activeNode].board}` : ''}
+                  </p>
+                )}
+                {!entries[activeNode].institution && entries[activeNode].board && (
+                  <p className="font-mono text-xs text-[#F5F2ED]/60 mb-3">
+                    {entries[activeNode].board}
                   </p>
                 )}
                 <p className="text-sm text-[#F5F2ED]/80 leading-relaxed">
@@ -681,6 +698,11 @@ export const JourneySection: React.FC = () => {
                         <p className="font-mono text-[11px] text-[#F5F2ED]/60 mb-2">
                           {entry.institution}
                           {entry.board ? ` · ${entry.board}` : ''}
+                        </p>
+                      )}
+                      {!entry.institution && entry.board && (
+                        <p className="font-mono text-[11px] text-[#F5F2ED]/60 mb-2">
+                          {entry.board}
                         </p>
                       )}
                       <p className="text-xs text-[#F5F2ED]/70 leading-relaxed line-clamp-2">

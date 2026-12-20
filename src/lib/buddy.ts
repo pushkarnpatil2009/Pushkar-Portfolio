@@ -42,6 +42,17 @@ export function getBuddyReply(rawQuery: string): string {
     return `Pushkar currently showcases ${count} ${count === 1 ? 'project' : 'projects'}: ${names}. Ask me about either of them for details!`;
   }
 
+  // Education / College / Zeal / B.Tech / 10th / 12th / Scores
+  if (/\b(education|college|university|zeal|pune|cgpa|gpa|degree|school|b\.?tech|studying|study|10th|ssc|class x|12th|hsc|class xii|score|scores|marks|percentage|board)\b/.test(q)) {
+    const { degree, institution, period, cgpa, schooling } = portfolioConfig.education;
+    const schoolingText = schooling
+      .map((s) => `${s.level} (${s.board}, ${s.year}): ${s.score}`)
+      .join('; ');
+    return `Pushkar is pursuing his ${degree} at ${institution} (${period}). CGPA: ${cgpa}.${
+      schoolingText ? ` Schooling scores — ${schoolingText}.` : ''
+    }`;
+  }
+
   // Skills
   if (/\b(skill|skills|tech|stack|language|languages|framework|tool|tools|learning|areas|technologies)\b/.test(q)) {
     const top = portfolioConfig.skillGroups
@@ -61,33 +72,28 @@ export function getBuddyReply(rawQuery: string): string {
     return `Experience listed on the portfolio: ${list}.`;
   }
 
-  // Education / College / Zeal / B.Tech
-  if (/\b(education|college|university|zeal|pune|cgpa|gpa|degree|school|b\.?tech|studying|study|hsc|12th|class xii)\b/.test(q)) {
-    const { degree, institution, period, cgpa, schooling } = portfolioConfig.education;
-    const hsc = schooling[0];
-    const hscText = hsc ? ` He completed ${hsc.level} (${hsc.board}, ${hsc.year}) with ${hsc.score}.` : '';
-    return `Pushkar is pursuing his ${degree} at ${institution} (${period}). CGPA: ${cgpa}.${hscText}`;
-  }
-
   // Certificates
-  if (/\b(cert|certificate|certificates|certification|certifications)\b/.test(q)) {
+  if (/\b(cert|certificate|certificates|certification|certifications|badge|badges|coursera|google)\b/.test(q)) {
     if (portfolioConfig.certificates.length === 0) {
       return "No certificates are listed on Pushkar's portfolio yet.";
     }
     const count = portfolioConfig.certificates.length;
+    const issuers = Array.from(new Set(portfolioConfig.certificates.map((c) => c.issuer))).slice(0, 6).join(', ');
     const sample = portfolioConfig.certificates
       .slice(0, 4)
       .map((c) => c.title)
       .join(', ');
-    return `Pushkar has ${count} certificates listed, including ${sample}.`;
+    return `Pushkar has ${count} certificates and badges listed across ${issuers}, including ${sample}. Open the Certificates book section to browse all ${count}.`;
   }
 
-  // Achievements
-  if (/\b(achievement|achievements|pack|student developer|award|awards)\b/.test(q)) {
+  // Achievements & Publications
+  if (/\b(achievement|achievements|pack|student developer|award|awards|hack2skill|article|publication|blog|pulse)\b/.test(q)) {
     if (portfolioConfig.achievements.length === 0) {
       return "No achievements are listed on Pushkar's portfolio yet.";
     }
-    const list = portfolioConfig.achievements.map((a) => `${a.title} — ${a.description}`).join(' ');
+    const list = portfolioConfig.achievements
+      .map((a) => `${a.title} — ${a.description}${a.proofUrl ? ` (${a.proofUrl})` : ''}`)
+      .join(' ');
     return list;
   }
 

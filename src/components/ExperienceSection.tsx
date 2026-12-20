@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Award, ExternalLink } from 'lucide-react';
 import { portfolioConfig, ExperienceItem } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 import { useSlideReveal } from '../hooks/useSlideReveal';
@@ -291,11 +291,77 @@ export const ExperienceSection: React.FC = () => {
         {/* Section Header */}
         <SectionHeader
           label="04. EXPERIENCE"
-          title="EXPERIENCE"
-          caption="Internships & campus leadership"
+          title={items.length > 0 ? 'EXPERIENCE' : 'HONORS & EXPERIENCE'}
+          caption={
+            items.length > 0
+              ? 'Internships & campus leadership'
+              : 'Achievements, publications & open to internships'
+          }
         />
 
-        {/* Timeline Container (observed for restartable animation) */}
+        {items.length === 0 ? (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {portfolioConfig.achievements.map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-2xl bg-[#111] border border-[#F5F2ED]/10 p-6 flex flex-col justify-between transition-colors duration-300 hover:border-[#8B0D1A] shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full border border-[#8B0D1A]/50 bg-[#8B0D1A]/15 text-[#E03A4E]">
+                        <Award className="w-3 h-3" />
+                        {item.category}
+                      </span>
+                      <span className="font-mono text-[11px] uppercase tracking-widest text-[#F5F2ED]/60">
+                        {item.metric}
+                      </span>
+                    </div>
+                    <h3 className="font-display font-black text-2xl uppercase tracking-tight text-[#F5F2ED] leading-tight">
+                      {item.title}
+                    </h3>
+                    <p className="font-mono text-xs text-[#E03A4E] mt-1 mb-3">
+                      {item.subtitle}
+                    </p>
+                    <p className="font-sans text-sm text-[#F5F2ED]/80 leading-relaxed mb-5">
+                      {item.description}
+                    </p>
+                  </div>
+                  {item.proofUrl && (
+                    <div>
+                      <a
+                        href={item.proofUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#F5F2ED]/20 hover:border-[#8B0D1A] text-xs font-mono uppercase tracking-wider text-[#F5F2ED] hover:bg-[#8B0D1A]/15 transition-colors"
+                      >
+                        <span>View Credential / Article</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div className="rounded-2xl border border-dashed border-[#F5F2ED]/15 bg-[#111]/60 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-widest text-[#E03A4E]">
+                  INTERNSHIPS &amp; CAMPUS ROLES
+                </p>
+                <p className="text-sm text-[#F5F2ED]/70 mt-1">
+                  First-year B.Tech AI &amp; Data Science student at Zeal College of Engineering &amp; Research, Pune — actively open to learning opportunities, projects, and internships.
+                </p>
+              </div>
+              <a
+                href="#contact"
+                className="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-full bg-[#8B0D1A] hover:bg-[#A8111F] text-xs font-mono uppercase tracking-wider text-[#F5F2ED] transition-colors"
+              >
+                Connect
+              </a>
+            </div>
+          </div>
+        ) : (
+        /* Timeline Container (observed for restartable animation) */
         <div ref={timelineRef}>
           <div key={run}>
             {/* ── DESKTOP (1024px+): Alternating Horizontal Timeline ── */}
@@ -559,6 +625,7 @@ export const ExperienceSection: React.FC = () => {
             </div>
           </div>
         </div>
+        )}
       </div>
 
       {/* Detail Modal */}

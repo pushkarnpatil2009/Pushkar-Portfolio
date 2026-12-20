@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { skillCategories } from '../data/portfolioData';
 import {
   SiOpenjdk,
+  SiC,
+  SiHtml5,
   SiPython,
   SiCplusplus,
   SiJavascript,
@@ -21,7 +23,10 @@ import {
   SiPostman,
   SiJupyter,
   SiScikitlearn,
-  SiSocketdotio
+  SiSocketdotio,
+  SiVercel,
+  SiNotion,
+  SiGooglegemini
 } from 'react-icons/si';
 import {
   Database,
@@ -35,7 +40,13 @@ import {
   Link2,
   CheckCircle2,
   Bug,
-  Code2
+  Code2,
+  BrainCircuit,
+  TerminalSquare,
+  Globe,
+  Smartphone,
+  BellRing,
+  Palette
 } from 'lucide-react';
 
 type Skill = { name: string; label?: string; desc: string; icon?: string };
@@ -69,7 +80,10 @@ export const skillIconMap: Record<
 > = {
   Java: SiOpenjdk,
   Python: SiPython,
+  C: SiC,
   'C++': SiCplusplus,
+  HTML: SiHtml5,
+  CSS: Code2,
   JavaScript: SiJavascript,
   TypeScript: SiTypescript,
   SQL: Database,
@@ -85,6 +99,15 @@ export const skillIconMap: Record<
   MongoDB: SiMongodb,
   PostgreSQL: SiPostgresql,
   Firebase: SiFirebase,
+  'Artificial Intelligence': BrainCircuit,
+  'Generative AI': Sparkles,
+  'Prompt Engineering': TerminalSquare,
+  'Machine Learning': Network,
+  'Data Analysis': BarChart3,
+  'Google AI Studio': SiGooglegemini,
+  'Web Application Development': Globe,
+  'Progressive Web Apps': Smartphone,
+  'Web Notifications': BellRing,
   'LLM Integration': Sparkles,
   'Scikit-learn': SiScikitlearn,
   'Model Evaluation': Gauge,
@@ -98,6 +121,9 @@ export const skillIconMap: Record<
   VSCode: Code2,
   Git: SiGit,
   GitHub: SiGithub,
+  Vercel: SiVercel,
+  Canva: Palette,
+  Notion: SiNotion,
   Jupyter: SiJupyter,
   Docker: SiDocker
 };
@@ -245,6 +271,7 @@ export default function SkillsArc() {
 
   return (
     <div
+      ref={arcContainerRef}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onKeyDown={(e) => {

@@ -252,8 +252,10 @@ export const portfolioConfig = {
       category: 'AI & DATA SCIENCE',
       skills: [
         { name: 'Artificial Intelligence', label: 'AI', description: 'Exploring AI concepts and practical AI-powered application workflows.', highlight: true },
+        { name: 'Generative AI', label: 'GenAI', description: 'Completed Google certifications in Generative AI and applied AI workflows.', highlight: true },
+        { name: 'Prompt Engineering', label: 'Prompting', description: 'Completed Google Prompting Essentials and prompt design coursework.' },
         { name: 'Machine Learning', label: 'ML', description: 'Building foundational knowledge of machine learning concepts.' },
-        { name: 'Data Analysis', label: 'Data', description: 'Learning data analysis concepts and workflows.' },
+        { name: 'Data Analysis', label: 'Data', description: 'Learning data analysis concepts, Looker models, and presentation workflows.' },
         { name: 'Google AI Studio', label: 'AI Studio', description: 'Used to build and iterate on the Pushkar Career OS application.' }
       ]
     },
@@ -286,21 +288,21 @@ export const portfolioConfig = {
       isDecimal: false
     },
     {
-      value: 1,
+      value: 27,
       suffix: '',
-      label: 'LIVE AI WORKSPACE',
+      label: 'CERTIFICATES & BADGES',
       isDecimal: false
     },
     {
-      value: 4,
-      suffix: '',
-      label: 'ACTIVE LEARNING AREAS',
+      value: 91,
+      suffix: '%',
+      label: 'CLASS X (SSC) SCORE',
       isDecimal: false
     },
     {
-      value: 2026,
-      suffix: '',
-      label: 'B.TECH JOURNEY STARTED',
+      value: 75,
+      suffix: '%',
+      label: 'CLASS XII (HSC) SCORE',
       isDecimal: false
     }
   ],
@@ -316,6 +318,15 @@ export const portfolioConfig = {
       description: 'Access to the GitHub Student Developer Pack, recorded in September 2026.',
       category: 'Coding',
       proofUrl: 'https://education.github.com/pack'
+    },
+    {
+      id: 'hack2skill-indiaruns',
+      title: 'Hack2Skill Indiaruns LinkedIn Article Challenge',
+      metric: 'Participant',
+      subtitle: 'LinkedIn Pulse Technical Publication (2026)',
+      description: 'Published "Level Up Your Life: How AI Became My Personal Productivity Multiplier" on LinkedIn Pulse as part of the Hack2Skill Indiaruns challenge.',
+      category: 'Coding',
+      proofUrl: 'https://www.linkedin.com/pulse/level-up-your-life-how-ai-became-my-personal-multiplier-pushkar-patil-ilidf'
     }
   ] as Achievement[],
 
@@ -354,12 +365,12 @@ export const portfolioConfig = {
   },
 
   aiBuddyKnowledge: {
-    systemPrompt: `You are Pushkar's portfolio assistant. Answer questions strictly and factually using the portfolio data. Pushkar Patil is a first-year B.Tech student in Artificial Intelligence & Data Science at Zeal College of Engineering & Research, Pune. He is interested in AI/ML, Python, C++, data analysis and web development. His currently listed projects are Pushkar Career OS, an AI-enabled career and productivity workspace with PWA and notification functionality, and his personal portfolio website. Do not invent internships, certifications, awards, grades, project metrics or technical experience that are not listed in the portfolio. Keep answers concise, friendly and professional.`,
+    systemPrompt: `You are Pushkar's portfolio assistant. Answer questions strictly and factually using the portfolio data. Pushkar Patil is a first-year B.Tech student in Artificial Intelligence & Data Science at Zeal College of Engineering & Research, Pune (2026–Present). He scored 91% in Class X (SSC, Maharashtra State Board, 2024) and 75% in Class XII (HSC, Maharashtra State Board, 2026). He is learning Python, C, C++, Generative AI, Prompt Engineering, Machine Learning, Data Analysis, and Web Development. His listed projects are Pushkar Career OS (AI-enabled career and productivity PWA workspace) and his Personal Portfolio Website. He has 27 listed certificates and badges from Google, TCS iON / IndiaAI Mission, NIELIT, Intel, Microsoft, Unstop, Zeal College, IDC ZCOER, and CampusCrew, plus GitHub Student Developer Pack access and a LinkedIn Pulse article ("Level Up Your Life: How AI Became My Personal Productivity Multiplier") for the Hack2Skill Indiaruns challenge. Do not invent internships or grades not listed in the portfolio.`,
     suggestedQuestions: [
+      'What are Pushkar’s 10th, 12th, and B.Tech details?',
       'Tell me about Pushkar Career OS',
-      'What is Pushkar studying at Zeal College?',
-      'Which technologies and areas is Pushkar learning?',
-      'What projects has Pushkar built?'
+      'Which certifications has Pushkar earned?',
+      'Which technologies and areas is Pushkar learning?'
     ]
   },
 
@@ -566,7 +577,7 @@ export const portfolioConfig = {
       date: "May 2026",
       category: "AI & Machine Learning",
       image: '',
-      verifyUrl: '',
+      verifyUrl: 'https://coursera.org/verify/specialization/JLTL2QK83A6J',
       description: "Credential ID: JLTL2QK83A6J.",
       covers: []
     },
@@ -621,7 +632,7 @@ export const portfolioConfig = {
       date: "May 2026",
       category: "AI & Machine Learning",
       image: '',
-      verifyUrl: '',
+      verifyUrl: 'https://coursera.org/verify/8TDXII1L7VN0',
       description: "Credential ID: 8TDXII1L7VN0.",
       covers: []
     },
@@ -632,7 +643,7 @@ export const portfolioConfig = {
       date: "May 2026",
       category: "Prompt Engineering",
       image: '',
-      verifyUrl: '',
+      verifyUrl: 'https://coursera.org/verify/E55K8UN1YD9M',
       description: "Credential ID: E55K8UN1YD9M.",
       covers: []
     },

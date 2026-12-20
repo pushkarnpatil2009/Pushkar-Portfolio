@@ -243,21 +243,23 @@ const CertificateDescriptionPage: React.FC<DescriptionPageProps> = ({
           {cert.description}
         </p>
 
-        <div className="mt-5">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-[#1A1A1A]/60 block mb-2">
-            WHAT IT COVERS
-          </span>
-          <div className="flex flex-wrap gap-1.5">
-            {cert.covers.map((item) => (
-              <span
-                key={item}
-                className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-[#1A1A1A]/20 text-[#1A1A1A]/85"
-              >
-                {item}
-              </span>
-            ))}
+        {cert.covers.length > 0 && (
+          <div className="mt-5">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-[#1A1A1A]/60 block mb-2">
+              WHAT IT COVERS
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {cert.covers.map((item) => (
+                <span
+                  key={item}
+                  className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-[#1A1A1A]/20 text-[#1A1A1A]/85"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div

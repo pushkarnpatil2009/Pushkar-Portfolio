@@ -81,7 +81,7 @@ export const EducationSkills: React.FC = () => {
     setReducedMotion(prefersReduced);
   }, []);
 
-  const { statTiles } = portfolioConfig;
+  const { statTiles, education } = portfolioConfig;
   const skillsRef = useRef<HTMLElement>(null);
   const revealActive = useSlideReveal(skillsRef);
 
@@ -91,7 +91,7 @@ export const EducationSkills: React.FC = () => {
       ref={skillsRef}
       data-slide=""
       data-active={revealActive}
-      className="slide-section relative z-20 w-full py-4 px-6 sm:px-8 lg:px-12 bg-transparent"
+      className="slide-section relative z-20 w-full py-6 lg:!h-auto lg:!overflow-visible px-6 sm:px-8 lg:px-12 bg-transparent"
     >
       <div className="max-w-7xl mx-auto w-full">
         {/* Section Header */}
@@ -99,11 +99,11 @@ export const EducationSkills: React.FC = () => {
           label="02. SKILLS"
           title="SKILLS"
           caption="TECHNOLOGIES & ENGINEERING CAPABILITIES"
-          className="mb-4 pb-3"
+          className="mb-3 pb-3"
         />
 
         {/* Row 1: Full-width Skills Arc */}
-        <div data-reveal="" style={{ '--i': 4 } as React.CSSProperties} className="w-full mb-5">
+        <div data-reveal="" style={{ '--i': 4 } as React.CSSProperties} className="w-full mb-4">
           <SkillsArc />
         </div>
 
@@ -118,11 +118,11 @@ export const EducationSkills: React.FC = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {statTiles.map((tile) => (
               <div
                 key={tile.label}
-                className="p-5 rounded-xl bg-[#0B0B0B]/70 border border-[#F5F2ED]/10 flex flex-col justify-between"
+                className="p-4 rounded-xl bg-[#0B0B0B]/70 border border-[#F5F2ED]/10 flex flex-col justify-between"
               >
                 <CountUpStat
                   target={tile.value}
@@ -132,6 +132,39 @@ export const EducationSkills: React.FC = () => {
                 />
                 <span className="font-mono text-xs uppercase tracking-wider text-[#F5F2ED]/70 leading-snug">
                   {tile.label}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Academic Foundation Strip */}
+          <div className="mt-3.5 pt-3.5 border-t border-[#F5F2ED]/10 grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="px-4 py-3 rounded-xl bg-[#0B0B0B]/60 border border-[#F5F2ED]/10">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[#E03A4E] block mb-1">
+                {education.period} · B.TECH
+              </span>
+              <p className="font-display font-bold text-base uppercase tracking-tight text-[#F5F2ED] leading-snug">
+                {education.degree}
+              </p>
+              <p className="font-mono text-[11px] text-[#F5F2ED]/60 mt-1">
+                {education.institution}
+              </p>
+            </div>
+            {education.schooling.map((entry) => (
+              <div
+                key={entry.level}
+                className="px-4 py-3 rounded-xl bg-[#0B0B0B]/60 border border-[#F5F2ED]/10 flex items-center justify-between gap-3"
+              >
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#E03A4E] block mb-1">
+                    {entry.year} · {entry.level}
+                  </span>
+                  <p className="font-mono text-xs text-[#F5F2ED]/75">
+                    {entry.board}
+                  </p>
+                </div>
+                <span className="font-display font-black text-3xl text-[#F5F2ED] shrink-0">
+                  {entry.score}
                 </span>
               </div>
             ))}

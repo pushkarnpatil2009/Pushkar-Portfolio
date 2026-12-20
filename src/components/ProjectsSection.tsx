@@ -11,10 +11,18 @@ const GithubIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' })
 
 export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
+
+  const markImageBroken = (id: string) => {
+    setBrokenImages((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+  };
 
   const projects = portfolioConfig.projects;
   const featuredProject = projects[0];
   const gridProjects = projects.slice(1);
+  const slide2Projects = gridProjects.slice(0, 2);
+  const slide3Projects = gridProjects.slice(2, 4);
+  const totalSlides = slide3Projects.length > 0 ? 3 : slide2Projects.length > 0 ? 2 : 1;
 
   const slide1Ref = useRef<HTMLElement>(null);
   const slide2Ref = useRef<HTMLElement>(null);
@@ -43,7 +51,7 @@ export const ProjectsSection: React.FC = () => {
                 AI-powered workspaces &amp; web applications
               </p>
               <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold shrink-0">
-                1 / 3
+                1 / {totalSlides}
               </span>
             </div>
           </div>
@@ -137,18 +145,40 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               {/* Right Screenshot (5 cols) */}
-              <div className="lg:col-span-5 relative rounded-xl overflow-hidden border border-[#F5F2ED]/10 group-hover:border-[#8B0D1A]/50 transition-colors shadow-2xl">
-                <picture>
-                  {featuredProject.imageWebp && (
-                    <source srcSet={featuredProject.imageWebp} type="image/webp" />
-                  )}
-                  <img
-                    src={featuredProject.image}
-                    alt={`${featuredProject.title} preview`}
-                    className="w-full h-auto object-cover group-hover:scale-102 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                </picture>
+              <div className="lg:col-span-5 relative rounded-xl overflow-hidden border border-[#F5F2ED]/10 group-hover:border-[#8B0D1A]/50 transition-colors shadow-2xl bg-[#0E0E0E] aspect-[16/10]">
+                {featuredProject.image && !brokenImages[featuredProject.id] ? (
+                  <picture>
+                    {featuredProject.imageWebp && (
+                      <source srcSet={featuredProject.imageWebp} type="image/webp" />
+                    )}
+                    <img
+                      src={featuredProject.image}
+                      alt={`${featuredProject.title} preview`}
+                      onError={() => markImageBroken(featuredProject.id)}
+                      className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                  </picture>
+                ) : (
+                  <div className="w-full h-full flex flex-col justify-between p-6 bg-gradient-to-br from-[#18080A] via-[#101010] to-[#0B0B0B]">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#E03A4E]">
+                        {featuredProject.category}
+                      </span>
+                      <span className="font-display font-black text-2xl text-[#8B0D1A]">
+                        {featuredProject.number}
+                      </span>
+                    </div>
+                    <div>
+                      <p className="font-display font-black text-2xl uppercase tracking-tight text-[#F5F2ED] leading-tight">
+                        {featuredProject.title}
+                      </p>
+                      <p className="font-mono text-[11px] text-[#F5F2ED]/60 mt-1 line-clamp-2">
+                        {featuredProject.tagline}
+                      </p>
+                    </div>
+                  </div>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/80 via-transparent to-transparent pointer-events-none" />
               </div>
             </div>
@@ -159,19 +189,20 @@ export const ProjectsSection: React.FC = () => {
       </div>
     </section>
 
-    {/* Slide 2: Projects 2 / 3 */}
+    {/* Slide 2: Projects 2 */}
+    {slide2Projects.length > 0 && (
     <section id="work-2" ref={slide2Ref} data-slide="" data-active={active2} className="slide-section relative z-10 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
       <div className="max-w-7xl mx-auto w-full">
         <div data-reveal="" style={{ '--i': 0 } as React.CSSProperties} className="flex items-center justify-between mb-6 pb-3 border-b border-[#F5F2ED]/10">
           <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold">
-            PROJECTS 2 / 3
+            PROJECTS 2 / {totalSlides}
           </span>
           <span className="font-mono text-xs text-[#F5F2ED]/50 uppercase tracking-wider">
-            02 — 03
+            {slide2Projects.length === 1 ? '02' : '02 — 03'}
           </span>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {gridProjects.slice(0, 2).map((project, pIdx) => (
+        <div className={`grid grid-cols-1 ${slide2Projects.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl'} gap-6`}>
+          {slide2Projects.map((project, pIdx) => (
             <div
               key={project.id}
               data-reveal=""
@@ -193,17 +224,34 @@ export const ProjectsSection: React.FC = () => {
 
                 {/* Screenshot Tile */}
                 <div className="relative rounded-lg overflow-hidden border border-[#F5F2ED]/10 group-hover:border-[#8B0D1A]/40 transition-colors mb-5 aspect-[16/10] bg-[#0E0E0E]">
-                  <picture>
-                    {project.imageWebp && (
-                      <source srcSet={project.imageWebp} type="image/webp" />
-                    )}
-                    <img
-                      src={project.image}
-                      alt={`${project.title} preview`}
-                      className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                  </picture>
+                  {project.image && !brokenImages[project.id] ? (
+                    <picture>
+                      {project.imageWebp && (
+                        <source srcSet={project.imageWebp} type="image/webp" />
+                      )}
+                      <img
+                        src={project.image}
+                        alt={`${project.title} preview`}
+                        onError={() => markImageBroken(project.id)}
+                        className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                    </picture>
+                  ) : (
+                    <div className="w-full h-full flex flex-col justify-between p-5 bg-gradient-to-br from-[#18080A] via-[#101010] to-[#0B0B0B]">
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#E03A4E]">
+                        {project.category}
+                      </span>
+                      <div>
+                        <p className="font-display font-black text-xl uppercase tracking-tight text-[#F5F2ED]">
+                          {project.title}
+                        </p>
+                        <p className="font-mono text-[11px] text-[#F5F2ED]/60 mt-1 line-clamp-2">
+                          {project.tagline}
+                        </p>
+                      </div>
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/70 via-transparent to-transparent pointer-events-none" />
                 </div>
 
@@ -290,20 +338,22 @@ export const ProjectsSection: React.FC = () => {
         </div>
       </div>
     </section>
+    )}
 
     {/* Slide 3: Projects 3 / 3 */}
+    {slide3Projects.length > 0 && (
     <section id="work-3" ref={slide3Ref} data-slide="" data-active={active3} className="slide-section relative z-10 w-full py-6 px-6 sm:px-8 lg:px-12 bg-transparent">
       <div className="max-w-7xl mx-auto w-full">
         <div data-reveal="" style={{ '--i': 0 } as React.CSSProperties} className="flex items-center justify-between mb-6 pb-3 border-b border-[#F5F2ED]/10">
           <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E] font-semibold">
-            PROJECTS 3 / 3
+            PROJECTS 3 / {totalSlides}
           </span>
           <span className="font-mono text-xs text-[#F5F2ED]/50 uppercase tracking-wider">
             04 — 05
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {gridProjects.slice(2, 4).map((project, pIdx) => (
+          {slide3Projects.map((project, pIdx) => (
             <div
               key={project.id}
               data-reveal=""
@@ -384,6 +434,7 @@ export const ProjectsSection: React.FC = () => {
         </div>
       </div>
     </section>
+    )}
 
       {/* Detail Modal */}
       {selectedProject && (
@@ -423,11 +474,28 @@ export const ProjectsSection: React.FC = () => {
 
             {/* Modal Image */}
             <div className="relative rounded-xl overflow-hidden border border-[#F5F2ED]/10 mb-6 aspect-video bg-[#0E0E0E]">
-              <img
-                src={selectedProject.image}
-                alt={selectedProject.title}
-                className="w-full h-full object-cover"
-              />
+              {selectedProject.image && !brokenImages[selectedProject.id] ? (
+                <img
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  onError={() => markImageBroken(selectedProject.id)}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col justify-between p-6 bg-gradient-to-br from-[#18080A] via-[#101010] to-[#0B0B0B]">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[#E03A4E]">
+                    {selectedProject.category}
+                  </span>
+                  <div>
+                    <p className="font-display font-black text-3xl uppercase tracking-tight text-[#F5F2ED]">
+                      {selectedProject.title}
+                    </p>
+                    <p className="font-mono text-xs text-[#F5F2ED]/65 mt-1">
+                      {selectedProject.tagline}
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Optional Architecture Breakdown */}
