@@ -21,8 +21,14 @@ interface LightboxProps {
 
 const CertificateLightbox: React.FC<LightboxProps> = ({ cert, onClose }) => {
   const [imgError, setImgError] = useState(false);
+  const imageSrc = cert.image?.trim() || '';
+  const hasImage = Boolean(imageSrc);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [imageSrc]);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -101,9 +107,9 @@ const CertificateLightbox: React.FC<LightboxProps> = ({ cert, onClose }) => {
 
         {/* Certificate Image */}
         <div className="w-full rounded-xl bg-[#0B0B0B] border border-[#F5F2ED]/10 overflow-hidden flex items-center justify-center min-h-[260px] sm:min-h-[400px] p-3">
-          {!imgError ? (
+          {hasImage && !imgError ? (
             <img
-              src={cert.image}
+              src={imageSrc}
               alt={`${cert.title} certificate`}
               onError={() => setImgError(true)}
               className="max-h-[70vh] w-auto max-w-full object-contain rounded"
@@ -139,6 +145,12 @@ const CertificateImagePage: React.FC<ImagePageProps> = ({
   onOpenLightbox,
 }) => {
   const [imgError, setImgError] = useState(false);
+  const imageSrc = cert.image?.trim() || '';
+  const hasImage = Boolean(imageSrc);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [imageSrc]);
 
   return (
     <div
@@ -162,9 +174,9 @@ const CertificateImagePage: React.FC<ImagePageProps> = ({
           aria-label={`View ${cert.title} certificate in full screen`}
           className="group relative w-full max-h-full rounded-lg border border-[#C9A96A] bg-[#F3EBDD] p-1.5 flex items-center justify-center overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.16)] transition-all duration-300 hover:border-[#8B0D1A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B0D1A]"
         >
-          {!imgError ? (
+          {hasImage && !imgError ? (
             <img
-              src={cert.image}
+              src={imageSrc}
               alt={`${cert.title} certificate`}
               onError={() => setImgError(true)}
               className="w-full h-auto max-h-full object-contain rounded block"
