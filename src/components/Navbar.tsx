@@ -71,14 +71,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiBuddy }) => {
         <a
           href="#hero"
           className="flex flex-col group text-left tracking-wider"
-          aria-label="Pushkar Patil - Home"
+          aria-label="Vanshika Motwani - Home"
         >
           <span className="text-[11px] sm:text-xs font-mono font-medium text-[#8B0D1A] group-hover:text-[#A8111F] transition-colors flex items-center gap-1.5">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#8B0D1A] animate-ping" />
             {portfolioConfig.personal.metaHeadline}
           </span>
           <span className="text-sm font-semibold tracking-widest text-[#F5F2ED] uppercase opacity-90">
-            PUSHKAR PATIL
+            VANSHIKA MOTWANI
           </span>
         </a>
 

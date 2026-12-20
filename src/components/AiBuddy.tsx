@@ -19,7 +19,7 @@ const SUGGESTION_CHIPS = [
 const INITIAL_MESSAGE: ChatMessage = {
   id: 'welcome',
   sender: 'bot',
-  text: "Hi! I'm Pushkar's AI Buddy. Ask me anything about my projects, skills, learning journey, or contact info.",
+  text: "Hi! I'm Vanshika's AI Buddy. Ask me anything about her projects, skills, internships, or contact info.",
 };
 
 export const AiBuddy: React.FC = () => {
@@ -144,7 +144,7 @@ export const AiBuddy: React.FC = () => {
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
-          aria-label="Ask Pushkar's AI Buddy"
+          aria-label="Ask Vanshika's AI Buddy"
           className="relative w-12 h-12 rounded-full bg-[#8B0D1A] hover:bg-[#A8111F] text-[#F5F2ED] flex items-center justify-center shadow-[0_0_24px_rgba(139,13,26,0.65)] transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03A4E] cursor-pointer"
         >
           {open ? <X className="w-5 h-5" /> : <MessageCircle className="w-5 h-5" />}
@@ -155,7 +155,7 @@ export const AiBuddy: React.FC = () => {
       {open && (
         <div
           role="dialog"
-          aria-label="Pushkar's AI Buddy"
+          aria-label="Vanshika's AI Buddy"
           onWheel={(e) => e.stopPropagation()}
           className="fixed bottom-20 right-3 sm:right-5 z-[900] w-[calc(100vw-24px)] sm:w-[360px] max-h-[70dvh] rounded-2xl bg-[#101010] border border-[#F5F2ED]/10 shadow-[0_24px_60px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden"
         >
@@ -165,7 +165,7 @@ export const AiBuddy: React.FC = () => {
               <span className="w-2 h-2 rounded-full bg-[#E03A4E]" />
               <div>
                 <h3 className="font-mono text-xs uppercase tracking-widest text-[#F5F2ED] font-semibold">
-                  Pushkar&apos;s AI Buddy
+                  Vanshika&apos;s AI Buddy
                 </h3>
                 <span className="font-mono text-[10px] text-[#F5F2ED]/50 uppercase tracking-wider">
                   Online

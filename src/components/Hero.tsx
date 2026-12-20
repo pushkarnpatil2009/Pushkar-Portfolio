@@ -197,7 +197,7 @@ export const Hero: React.FC = () => {
       data-active={revealActive}
       className="slide-section relative min-h-[100dvh] w-full flex flex-col justify-between pt-16 pb-12 px-6 sm:px-8 lg:px-12 overflow-hidden bg-[#0B0B0B]"
     >
-      {/* 1. GIANT BACKGROUND DISPLAY TEXT: "PUSHKAR" (z-0, behind portrait and left text) */}
+      {/* 1. GIANT BACKGROUND DISPLAY TEXT: "VANSHIKA" (z-0, behind portrait and left text) */}
       <div
         className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden -translate-y-[50px]"
         aria-hidden="true"
@@ -214,7 +214,7 @@ export const Hero: React.FC = () => {
             WebkitTextFillColor: 'transparent',
           }}
         >
-          PUSHKAR
+          VANSHIKA
         </span>
         {/* Mobile stacked two lines */}
         <div
@@ -253,8 +253,8 @@ export const Hero: React.FC = () => {
 
           {/* Full Name in Giant Condensed Display */}
           <h1 data-reveal="" style={{ '--i': 2 } as React.CSSProperties} className="font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight uppercase text-[#F5F2ED] leading-[0.92] mb-3">
-            PUSHKAR
-            <span className="block text-[#F5F2ED]/90">PATIL</span>
+            VANSHIKA
+            <span className="block text-[#F5F2ED]/90">MOTWANI</span>
           </h1>
 
           {/* Typewriter Role Line — high contrast crimson-bright (#C8192D) / off-white, reserved fixed height, blinking caret */}
@@ -403,7 +403,7 @@ export const Hero: React.FC = () => {
       {/* 3. HERO BOTTOM BAR */}
       <div className="relative z-10 max-w-7xl mx-auto w-full pt-6 flex items-center justify-between border-t border-[#F5F2ED]/10 text-xs font-mono text-[#F5F2ED]/50">
         <div className="flex items-center gap-6">
-          <span>B.Tech AI &amp; DS · Zeal College, Pune</span>
+          <span>VIT Bhopal CSE &apos;27 (CGPA 9.15)</span>
           <span className="hidden sm:inline text-[#8B0D1A]">•</span>
           <span className="hidden sm:inline">Tested REST & SQL Architectures</span>
         </div>

@@ -1,8 +1,8 @@
-const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN;
+const ALLOWED_ORIGIN = 'https://vanshika-portfolio.vercel.app';
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
 export default async function handler(req: any, res: any) {
-  if (ALLOWED_ORIGIN) res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
+  res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
@@ -52,7 +52,7 @@ export default async function handler(req: any, res: any) {
         model: 'claude-3-5-haiku-latest',
         max_tokens: 250,
         system:
-          "You are Pushkar Patil's portfolio assistant. Answer only from the portfolio facts provided in the application, briefly, in first person; if unknown, say so.",
+          "You are Vanshika Motwani's portfolio assistant. Answer only from her portfolio facts, briefly, in first person; if unknown, say so.",
         messages: [{ role: 'user', content: question }],
       }),
     });

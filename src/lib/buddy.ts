@@ -8,7 +8,7 @@ export function getBuddyReply(rawQuery: string): string {
 
   // Greeting
   if (/^(hi|hello|hey|hola|namaste|yo)\b/.test(q)) {
-    return "Hi! I'm Pushkar's AI Buddy. Ask me about my projects, top skills, education, and learning journey, or how to get in touch.";
+    return "Hi! I'm Vanshika's AI Buddy. Ask me about my projects (like Vitalis), top skills, internships, or how to get in touch.";
   }
 
   // Thanks
@@ -58,8 +58,8 @@ export function getBuddyReply(rawQuery: string): string {
     return `I have experience as: ${list}.`;
   }
 
-  // Education / College
-  if (/\b(education|college|university|zeal|pune|cgpa|gpa|degree|school|b\.?tech)\b/.test(q)) {
+  // Education / CGPA / VIT
+  if (/\b(education|college|university|vit|bhopal|cgpa|gpa|degree|school|b\.?tech)\b/.test(q)) {
     const { degree, institution, period, cgpa } = portfolioConfig.education;
     return `I'm pursuing my ${degree} at ${institution} (${period}) with a current CGPA of ${cgpa}.`;
   }
