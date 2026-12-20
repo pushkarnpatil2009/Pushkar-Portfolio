@@ -76,7 +76,8 @@ The portfolio presents this project through a summary and available project medi
 - TypeScript
 
 **Development & Deployment**
-- npm
+- Bun 1.4.5
+- Node.js 22.24.0 or later
 - Git and GitHub
 - GitHub Actions
 - Render
