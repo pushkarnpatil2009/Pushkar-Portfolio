@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vanshika-portfolio-hntx.onrender.com/sitemap.xml
