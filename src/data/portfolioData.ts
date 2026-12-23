@@ -119,7 +119,7 @@ export interface ExperienceItem {
   bullets: string[];
   tech: string[];
   certificateUrl?: string;
-  linkedinUrl?: string;
+  linkedinUrls?: string[];
 }
 
 export interface EditorialPillar {
@@ -922,7 +922,10 @@ export const portfolioConfig = {
         'Role focused on campus representation, student awareness and community engagement.'
       ],
       tech: ['Student Leadership', 'Campus Representation', 'Community Engagement'],
-      linkedinUrl: 'https://www.linkedin.com/in/pushkar-patil-229b6b40b/'
+      linkedinUrls: [
+        'https://lnkd.in/p/dPCViDt3',
+        'https://lnkd.in/p/dHr56RXN'
+      ]
     }
   ] as ExperienceItem[],
 
