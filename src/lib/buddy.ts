@@ -98,17 +98,15 @@ export function getBuddyReply(rawQuery: string): string {
 
   // Experience / Internships
   if (/\b(intern|internship|internships|experience|work history|company|job|opportunity|opportunities)\b/.test(q)) {
-    if (portfolioConfig.experience.length === 0) {
-      return [
-        `${portfolioConfig.upcomingOpportunity.title} (${portfolioConfig.upcomingOpportunity.badge})`,
-        portfolioConfig.upcomingOpportunity.message,
-        `Contact: ${portfolioConfig.contact.email} | LinkedIn: ${portfolioConfig.urls.linkedin}`,
-      ].join('\n');
-    }
-    const list = portfolioConfig.experience
+    const experience = portfolioConfig.experience
       .map((e) => `• ${e.role} at ${e.company} (${e.dates})`)
       .join('\n');
-    return `Experience listed on the portfolio:\n${list}`;
+    return [
+      experience ? `Experience listed on the portfolio:\n${experience}` : '',
+      `${portfolioConfig.upcomingOpportunity.title} (${portfolioConfig.upcomingOpportunity.badge})`,
+      portfolioConfig.upcomingOpportunity.message,
+      `Contact: ${portfolioConfig.contact.email} | LinkedIn: ${portfolioConfig.urls.linkedin}`,
+    ].filter(Boolean).join('\n');
   }
 
   // Certificates & Verification
