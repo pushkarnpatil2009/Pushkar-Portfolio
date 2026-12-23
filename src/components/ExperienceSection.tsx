@@ -143,17 +143,18 @@ const ExperienceModal: React.FC<ExperienceModalProps> = ({
             ))}
           </div>
 
-          {item.linkedinUrl && (
+          {item.linkedinUrls?.map((url, index) => (
             <a
-              href={item.linkedinUrl}
+              key={url}
+              href={url}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#F5F2ED]/20 hover:border-[#8B0D1A] text-[#F5F2ED] font-mono text-[11px] uppercase tracking-wider"
             >
-              <span>View LinkedIn</span>
+              <span>LinkedIn Post {index + 1}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
-          )}
+          ))}
           {item.certificateUrl && (
             <a
               href={item.certificateUrl}
@@ -284,16 +285,17 @@ export const ExperienceSection: React.FC = () => {
                     >
                       Details
                     </button>
-                    {item.linkedinUrl && (
+                    {item.linkedinUrls?.map((url, index) => (
                       <a
-                        href={item.linkedinUrl}
+                        key={url}
+                        href={url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#F5F2ED]/20 hover:border-[#8B0D1A] font-mono text-[10px] uppercase tracking-wider text-[#F5F2ED]"
                       >
-                        LinkedIn <ExternalLink className="w-3 h-3" />
+                        Post {index + 1} <ExternalLink className="w-3 h-3" />
                       </a>
-                    )}
+                    ))}
                     {item.certificateUrl && (
                       <a
                         href={item.certificateUrl}
