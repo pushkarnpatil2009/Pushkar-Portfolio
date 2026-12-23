@@ -119,6 +119,7 @@ export interface ExperienceItem {
   bullets: string[];
   tech: string[];
   certificateUrl?: string;
+  linkedinUrl?: string;
 }
 
 export interface EditorialPillar {
@@ -908,7 +909,22 @@ export const portfolioConfig = {
     }
   ] as Certificate[],
 
-  experience: [] as ExperienceItem[],
+  experience: [
+    {
+      id: 'campuscrew-ambassador-2026',
+      role: 'CampusCrew Ambassador',
+      company: 'CampusCrew · Zeal College of Engineering & Research, Narhe, Pune',
+      type: 'LEADERSHIP',
+      dates: 'DEC 2026 – PRESENT',
+      bullets: [
+        'Selected as an official CampusCrew Ambassador in December 2026.',
+        'Represents CampusCrew within the Zeal College of Engineering & Research student community.',
+        'Role focused on campus representation, student awareness and community engagement.'
+      ],
+      tech: ['Student Leadership', 'Campus Representation', 'Community Engagement'],
+      linkedinUrl: 'https://www.linkedin.com/in/pushkar-patil-229b6b40b/'
+    }
+  ] as ExperienceItem[],
 
   contact: {
     email: 'officialpushkar09@gmail.com',
